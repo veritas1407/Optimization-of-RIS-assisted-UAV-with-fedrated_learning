@@ -3,48 +3,47 @@
 What would make this project more useful and more realistic, in the order we would do it. Each item says
 what is there today, so nothing here should be read as a finished feature.
 
+Version 10 ([`v10/`](../v10/README.md)) built most of sections 1 to 4. What is left is listed below.
+
 ## 1. Radio that behaves like 5G
 
-**Today:** the published results use 2.4 GHz and one fixed 20 dB loss for any blocked link.
-`v9/scenarios.py` adds wall material and carrier frequency from 0.7 to 3.5 GHz, flown with the policies
-trained on the original scene.
+**Today (v10):** any carrier from 0.7 to 28 GHz and any bandwidth. Links are traced through the actual walls,
+with 3GPP losses per material, and over the roofs. Rates follow a common 5G NR approximation.
 
-- Retrain for each band and material, so policies can use routes the walls open or close.
-- Trace rays through the actual walls a link crosses. The scenario tool charges every blocked link two
-  walls, plus one representative path over the roof.
-- Add mmWave (28 GHz). A 1 m panel then has about 35,000 elements, so it needs beam codebooks and
-  near-field focusing, not just a changed frequency.
-- Use a 5G carrier: 100 MHz bandwidth, real numerology and scheduling instead of a 180 kHz channel.
+- Panels at 28 GHz have thousands of elements. Replace ideal phases with beam codebooks and
+  channel-estimation errors.
+- Model interference between channels, real numerology and scheduling, and Doppler for moving users.
 
 ## 2. One simulator, many situations
 
-**Today:** city layouts, sensors, power, data volume and panel size can be generated at random. There is
-always one panel, three drones and fixed altitude.
+**Today (v10):** one JSON file describes a scenario: buildings with materials, any number of drones, sensors
+and panels, panels that pass signals through walls, flight height, wind, batteries, no-fly zones, moving
+sensors. Building outlines can be imported from map files.
 
-- Describe a scenario in one config file: buildings with materials, any number of drones, sensors and panels.
-- Several panels per area, including panels that pass signals through a wall into a building.
-- Variable altitude, wind, battery limits and no-fly zones.
-- Moving users and vehicles in addition to fixed sensors.
-- Import real building footprints from OpenStreetMap.
+- Fly real cities. The import has only been tested with small made-up files.
+- Keep L-shaped and curved buildings instead of turning them into rectangles; add terrain.
 
 ## 3. A policy that handles any team size
 
-**Today:** the network is tied to three drones and 24 sensors, and it ends about 6 % below a tuned rule-based
-planner.
+**Today (v10):** one policy for any number of drones, sensors and panels. It starts from the rule-based
+planner and beats it by 6.0 % on unseen scenarios, mostly by simulating a few changes of plan before
+choosing one. On teams larger than in training it is 1.7 % ahead, and the network without that
+check falls 1.2 % behind.
 
-- Replace the fixed input with attention or a graph network over sensors, drones and panels.
-- Train one policy across many scenarios and test it on unseen ones.
-- Start training from the rule-based planner and learn corrections to it. This is the most direct way to
-  try to beat it.
+- Train on larger teams, and give larger teams more changes per slot.
+- Repeat the what-if training around the improved policy; so far it was done once, around the planner.
+- Let drones decide with delayed or missing messages from each other.
 
 ## 4. Federated learning closer to deployment
 
-**Today:** 12 different areas, half taking part each round, with 8-bit updates.
+**Today (v10):** eight areas with 1 to 6 drones train one network, with drop-outs, late updates and optional
+privacy noise. After 120 exchanges it predicts better than areas training alone, but flies only about
+0.5 % better, and useful privacy noise ruins it.
 
-- Drop-outs, late updates and lossy links.
+- Many more areas. Privacy noise is shared among them, so its cost falls as their number grows.
+- Fewer exchanges for the same result, for example with a server-side optimiser.
+- Secure aggregation, so the server never sees a single area's update.
 - Personal layers per area. This helps only if areas really differ, so measure against plain FedAvg.
-- Privacy: secure aggregation and differential privacy, with the efficiency cost reported. Keeping raw
-  data local is not a privacy guarantee by itself.
 
 ## 5. From simulation to hardware
 
@@ -60,9 +59,9 @@ them or claiming anything is new.
 | Paper | Why it matters here |
 |---|---|
 | Wu, Du, Qu, *Joint Trajectory, RIS, and Computation Offloading Optimization via Decentralized Model-Based PPO in Urban Multi-UAV Mobile Edge Computing*, [arXiv 2603.20238](https://arxiv.org/abs/2603.20238) | Closest setting: urban, several drones, one shared panel whose controller merges the drones' requests |
-| Wang et al., *Two-Layer Reinforcement Learning-Assisted Joint Beamforming and Trajectory Optimization for Multi-UAV Downlink Communications*, [arXiv 2601.12659](https://arxiv.org/abs/2601.12659) | Graph network with MAPPO, the approach suggested in section 3 |
+| Wang et al., *Two-Layer Reinforcement Learning-Assisted Joint Beamforming and Trajectory Optimization for Multi-UAV Downlink Communications*, [arXiv 2601.12659](https://arxiv.org/abs/2601.12659) | Graph network with MAPPO, an alternative to v10's attention network |
 | Yang, Lyu, Jamalipour, personalised federated reinforcement learning for RIS-assisted aerial relays, [arXiv 2603.04788](https://arxiv.org/abs/2603.04788) | Closest on federated learning with a panel, for a space-air-ground network |
-| Kodra et al., transmissive RIS for outdoor-to-indoor coverage, [doi 10.1017/S1759078726103328](https://doi.org/10.1017/S1759078726103328) | Panels that pass signals into buildings (section 2) |
+| Kodra et al., transmissive RIS for outdoor-to-indoor coverage, [doi 10.1017/S1759078726103328](https://doi.org/10.1017/S1759078726103328) | Panels that pass signals into buildings (built in v10) |
 
 The first and third overlap with parts of this project. What we have not seen in those summaries is a
 measured comparison of federated, local and pooled training on unseen city areas together with a tuned

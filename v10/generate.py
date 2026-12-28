@@ -10,8 +10,8 @@ import math
 import numpy as np
 
 from . import physics as ph
-from .scenario import (CLEARANCE, Building, Fleet, Panel, Radio, Scenario, ScenarioError, SensorGroup,
-                       Zone, _inside, trip_energy_kj)
+from .scenario import (Building, Fleet, Panel, Radio, Scenario, ScenarioError, SensorGroup, Zone, _inside,
+                       trip_energy_kj)
 
 KINDS = ("open", "courtyard", "streets", "campus", "towers")
 VAL, TEST = 1_000_000, 2_000_000

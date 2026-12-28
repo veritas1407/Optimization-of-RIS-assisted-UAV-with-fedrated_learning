@@ -10,7 +10,35 @@ trains it across many city areas with federated learning so raw flight data neve
 
 *Click for the 52 s film. Drone paths, links and counters replay one recorded mission.*
 
-## What we found
+## New: any scenario, any team size
+
+[`v10/`](v10/README.md) generalises the project from one city block to almost any situation. A scenario is one
+JSON file: 1 to 10 drones, up to 80 sensors, any number of panels and buildings, concrete to coated glass,
+0.7 to 28 GHz, indoor and moving sensors, wind, batteries, no-fly zones.
+
+[![Four drones among towers up to 160 m high](media/v10/high-rise.jpg)](v10/README.md)
+
+- **It beats the tuned rule-based planner**, which v9 did not: **+6.0 %** bits per joule [5.2, 6.8] on 240
+  unseen scenarios. The drones simulate a few changes of plan, proposed by a neural network, before
+  choosing one. Most of the gain comes from that look-ahead; the network adds 1.4 %.
+- **It works beyond its training.** With 7 to 10 drones, after training on 1 to 6, it stays 1.7 % ahead [1.2, 2.2].
+- **Panels help most where sensors are indoors:** +10.8 % [7.4, 14.7] on campuses with panels in the
+  walls, +4.9 % [3.6, 6.4] over all kinds of place.
+- **Federated learning matters less here than in v9.** Eight areas with different team sizes can share one
+  network, but it flies only about 0.5 % better than learning alone, because every area starts from a good planner.
+
+```bash
+pip install -r requirements_v10.txt
+```
+
+```bash
+python -m v10 view campus-5g --policy look-ahead
+```
+
+The second command writes a 3D replay you can open in any browser. The rest of this page describes v9, the
+detailed study of one city block, whose numbers can't be compared with v10's.
+
+## What we found (v9)
 
 All numbers are simulated: 5 training seeds, 60 to 100 test missions, ± is a 95 % confidence interval.
 
@@ -45,7 +73,7 @@ always listened to the most urgent sensor, even over a nearly dead link, which h
 Serving the sensor that can deliver the most data (`sched="bits"`) raises learned flight by 15 % and shrinks
 the panel's share. Details are in [`docs/v9_results.md`](docs/v9_results.md).
 
-## Try it
+## Try v9
 
 ```bash
 pip install -r requirements_v9.txt
@@ -61,7 +89,7 @@ python -m v9.scenarios --band 3.5 --material concrete --policy ctde --seed 0
 Training, sweeps and figures are described in [`v9/README.md`](v9/README.md). One training run takes about
 9 minutes on one CPU core; no GPU is needed.
 
-## What you can change
+## What you can change in v9
 
 | Setting | Options today |
 |---|---|
@@ -72,18 +100,20 @@ Training, sweeps and figures are described in [`v9/README.md`](v9/README.md). On
 | Flight policy | Straight line, tuned rules, MAPPO, independent PPO |
 | Training | FedAvg, FedProx, FedPer, partial participation, 8-bit and top-10 % compressed updates |
 
-Not supported yet: several panels at once, moving obstacles, variable altitude, mmWave. The plan is in
-[`docs/ROADMAP.md`](docs/ROADMAP.md).
+Several panels, variable altitude, moving sensors and mmWave are in [`v10/`](v10/README.md). What comes next is
+in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Where things are
 
 | Path | Contents |
 |---|---|
-| `v9/` | Simulator, training code and tests |
+| [`v10/`](v10/README.md) | The general version: any scenario, any team size |
+| `results_v10/` | Its test results |
+| `v9/` | Simulator, training code and tests for one city block |
 | `results_v9/` | Every checkpoint, log and figure behind the results |
 | [`docs/v9_explained.md`](docs/v9_explained.md) | The system explained from the ground up |
 | [`docs/v9_results.md`](docs/v9_results.md) | Full results and limitations |
-| `media/` | The film, its source, and stills |
+| `media/` | The film, its source, stills, and a 3D replay from v10 |
 | `video3d/` | Source of an earlier 146 s explainer. Its numbers use the original scheduler |
 | `ris_uav_mappo_v4.py` to `v8.py` | Earlier versions, kept for history. Their results are **not valid**; [the audit](docs/analysis/01-technical-audit.md) says why. The old README is [here](docs/README_v8_legacy.md) |
 

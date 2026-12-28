@@ -227,8 +227,8 @@ class Learned:
             e, k = np.nonzero(~free & (self.goal >= 0))
             taken[e, self.goal[e, k]] = True
             q = q.masked_fill(~o["sen_m"][..., None], -1e9).numpy()
-            n, E_, D_ = len(q), *np.nonzero(sel)
-            q[taken[E_]] = -1e9
+            n = len(q)
+            q[taken[np.nonzero(sel)[0]]] = -1e9
             flat = np.concatenate([q.reshape(n, -1), hold.numpy()[:, None]], 1)
             best = np.full((w.E, w.D), -1e9, np.float32)
             pick = np.zeros((w.E, w.D), int)

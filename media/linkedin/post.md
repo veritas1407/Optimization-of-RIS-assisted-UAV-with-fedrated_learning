@@ -20,7 +20,9 @@ What we found in simulation:
 And what didn't work:
 
 • We first measured a 13% energy efficiency gain from the panel. Most of it came from a flaw in how our drones chose which sensor to listen to. After the fix it is about 4%, and the whole system collects 15% more data per joule.
-• Our learned policy is still 6% behind a well-tuned rule-based planner. Beating it is next.
+• The policy we trained for this one city block ended 6% behind a well-tuned rule-based planner.
+
+So we built a general version. It takes any layout as one file: 1 to 10 drones, several panels, indoor and moving sensors, wind, no-fly zones, 0.7 to 28 GHz. Here the drones simulate a few changes of plan, suggested by a neural network, before choosing one. On 240 scenarios they had never seen, that beat the rule-based planner by 6%.
 
 The code, trained models and tests are all public, including an audit of the mistakes in our earlier versions:
 github.com/veritas1407/Optimization-of-RIS-assisted-UAV-with-fedrated_learning

@@ -13,7 +13,7 @@ from __future__ import annotations
 import numpy as np
 import torch
 
-from .planner import HOLD, STYLES
+from .planner import HOLD
 from .policy import Learned, observe, rows
 
 

@@ -149,7 +149,7 @@ def _run(a):
         w = World(area_scenarios(i, TEST + 5_000_000, missions))
         s = np.arange(missions)
         gain.append(gain_over(fly(w, Learned(n, margin=margin), s), fly(w, Planner(), s)))
-    return {"how": how, "seed": seed, "noise": noise, "per_area": per_area, "explained": r2, "gain": gain,
+    return {"how": how, "seed": seed, "noise": noise, "per_area": per_area, "rounds": rounds, "explained": r2, "gain": gain,
             "updates": count, "epsilon": epsilon(noise, rounds) if noise else None}
 
 
@@ -161,9 +161,10 @@ def collect_areas(folder, minutes, workers=4, seed=0):
         print(AREAS[i], len(d["y"]), "labels", flush=True)
 
 
-def compare(folder, out, seeds=3, per_area=4000, rounds=30, steps=8, lr=1.5e-3, missions=40, margin=0.4, clip=1.0,
-            noises=(0.1, 0.5, 1.0), workers=4):
-    kinds = [("alone", 0), ("ideal", 0), ("realistic", 0), ("pooled", 0)] + [("private", z) for z in noises]
+def compare(folder, out, seeds=3, per_area=12000, rounds=30, steps=8, lr=1.5e-3, missions=40, margin=0.4, clip=1.0,
+            noises=(0.1, 0.5), workers=4,
+            ways=("alone", "ideal", "realistic", "pooled", "private")):
+    kinds = [(h, 0) for h in ways if h != "private"] + [("private", z) for z in noises if "private" in ways]
     jobs = [(h, s, folder, per_area, rounds, steps, lr, z, clip, missions, margin) for s in range(seeds) for h, z in kinds]
     with ProcessPoolExecutor(workers) as ex, open(out, "w") as f:
         for r in ex.map(_run, jobs):

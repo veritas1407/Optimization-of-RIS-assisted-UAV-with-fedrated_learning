@@ -97,6 +97,13 @@ def cmd_test(a):
     Path(a.out).write_text(text) if a.out else print(text)
 
 
+def cmd_federated(a):
+    from .federated import collect_areas, compare
+    if a.collect:
+        collect_areas(a.folder, a.collect, a.workers)
+    compare(a.folder, a.out, a.seeds, a.labels, a.rounds, noises=a.noise, workers=a.workers)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m v10", description=__doc__)
     sub = ap.add_subparsers(required=True)
@@ -149,6 +156,14 @@ def main(argv=None):
     p.add_argument("--scenarios", type=int, default=240)
     p.add_argument("--large", type=int, default=60)
     p.add_argument("--out")
+    p = add("federated", cmd_federated, "federated against local and pooled training on eight different areas")
+    p.add_argument("folder", help="where the areas keep their data")
+    p.add_argument("--collect", type=float, metavar="MINUTES", help="first collect data, minutes per area")
+    p.add_argument("--labels", type=int, default=12000, help="flights compared per area")
+    p.add_argument("--seeds", type=int, default=3)
+    p.add_argument("--rounds", type=int, default=120)
+    p.add_argument("--noise", type=float, nargs="*", default=[0.1, 0.5], help="privacy noise / clipping norm")
+    p.add_argument("--out", default="federated.jsonl")
     a = ap.parse_args(argv)
     a.f(a)
 
