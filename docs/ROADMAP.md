@@ -29,7 +29,7 @@ always one panel, three drones and fixed altitude.
 
 ## 3. A policy that handles any team size
 
-**Today:** the network is tied to three drones and 24 sensors, and it ends about 1 % below a tuned rule-based
+**Today:** the network is tied to three drones and 24 sensors, and it ends about 6 % below a tuned rule-based
 planner.
 
 - Replace the fixed input with attention or a graph network over sensors, drones and panels.

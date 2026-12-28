@@ -1,0 +1,15 @@
+{"mode": "fedavg_p0.5", "seed": 0, "sched": "bits", "ee": 9905.346164359782, "saved": 7909.176764505933}
+{"mode": "fedavg_p0.5", "seed": 1, "sched": "bits", "ee": 9845.245647851103, "saved": 7951.430129331885}
+{"mode": "fedavg_p0.5", "seed": 2, "sched": "bits", "ee": 9646.098426771272, "saved": 7808.435621801672}
+{"mode": "fedavg_p0.5", "seed": 3, "sched": "bits", "ee": 9734.987749438282, "saved": 7865.045730276822}
+{"mode": "fedavg_p0.5", "seed": 4, "sched": "bits", "ee": 9780.880855398687, "saved": 7940.482675777149}
+{"mode": "local", "seed": 0, "sched": "bits", "ee": 9284.954991140165, "saved": 7341.328861574334}
+{"mode": "local", "seed": 1, "sched": "bits", "ee": 9088.140940108755, "saved": 7167.736276947664}
+{"mode": "local", "seed": 2, "sched": "bits", "ee": 8921.053154560343, "saved": 7097.40013629217}
+{"mode": "local", "seed": 3, "sched": "bits", "ee": 9182.936005578742, "saved": 7212.004996883627}
+{"mode": "local", "seed": 4, "sched": "bits", "ee": 9142.786291317441, "saved": 7179.95501223691}
+{"mode": "pooled", "seed": 0, "sched": "bits", "ee": 9803.527687289421, "saved": 7661.176501256482}
+{"mode": "pooled", "seed": 1, "sched": "bits", "ee": 9626.913310125097, "saved": 7613.519931664621}
+{"mode": "pooled", "seed": 2, "sched": "bits", "ee": 9907.656803013024, "saved": 7840.271471196679}
+{"mode": "pooled", "seed": 3, "sched": "bits", "ee": 9886.140068283916, "saved": 7845.419543991178}
+{"mode": "pooled", "seed": 4, "sched": "bits", "ee": 9861.60306142358, "saved": 7846.392204945871}

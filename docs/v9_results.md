@@ -1,9 +1,34 @@
 # v9.1 Results: RIS-assisted multi-UAV IoT data collection with federated MARL
 
-> **Correction in progress.** Every number below uses the original scheduler (`sched="urgent"`), which can
-> give a drone's only receiver to a nearly dead link. With `sched="bits"` and the same trained policies on
-> the same 100 test missions, the panel's efficiency gain under learned flight is about +3 % (8,989 to
-> 9,267 bit/J), not +12.8 %, and courtyard data delivered rises from 66 % to 81 %. Retraining is under way.
+## 0. Correction: the scheduler (read this first)
+
+**Sections 1 to 11 below use the original scheduler** (`sched="urgent"`). Each slot it gives a drone's only
+receiver to the most urgent sensor whose link exceeds 1 kbit/s, so a nearly dead link can take a slot that
+a strong link needed. Without the panel, courtyard sensors have exactly such links, so the flaw overstates
+the panel's efficiency gain. It showed up when stronger walls *raised* efficiency: straight-line flight
+without a panel at 3.5 GHz gave 4,868 bit/J at 30 dB wall loss and 7,056 bit/J at 60 dB.
+
+`sched="bits"` instead assigns the sensor-drone pair that can deliver the most bits first. Single-scene
+policies were retrained (5 seeds per arm) and heuristics retuned with it. Default 2.4 GHz scene, 100 test
+missions:
+
+| Policy | No panel (bit/J) | Panel (bit/J) | Gain | Courtyard data |
+|---|---|---|---|---|
+| MAPPO-CTDE, retrained | 9,052 | 9,377 | +3.6 ± 3.1 % | 70 % to 81 % (+11.1 ± 9.5 points) |
+| Decentralised greedy, retuned | 9,554 | 9,940 | +4.0 % | 74 % to 87 % |
+| Centralised greedy, retuned | 9,902 | 10,122 | +2.2 % | 78 % to 89 % |
+| Straight line | 7,572 | 8,174 | +7.9 % | 3 % to 46 % |
+
+- Learned flight is now 5.7 % below the decentralised heuristic, not within 1 % of it.
+- **Federated learning across areas** (section 4b models, re-scored with the new scheduler, not retrained):
+  FedAvg 9,783, local 9,124, pooled 9,817 bit/J. FedAvg beats local by 7.2 ± 1.2 %, 5 of 5 seeds, and is
+  level with pooled (-0.3 ± 2.5 %).
+- **Wall materials**: see the README. Raw results are in `results_v9/scenarios/`.
+- **Not rerun:** aerial RIS, federated learning inside one area, compression, fine-tuning and the
+  sensitivity sweeps.
+
+The test missions were also used to compare the two schedulers. The new rule was picked for its logic and
+checked on validation missions first, but it is not a blind test.
 
 *Final results of the v9.1 campaign (2026-11-09). These supersede every v9.0 number (kept
 only in `results_v9/archive_v9.0/`). For the ground-up explanation of the system see

@@ -1,0 +1,196 @@
+{
+  "target": "building_noris_bits",
+  "centralized": true,
+  "params": {
+    "margin": 0.95,
+    "vcap": 12.0,
+    "need_w": 1.0,
+    "dscale": 150.0,
+    "inactive_w": 0.25,
+    "orbit_r": 25.0,
+    "sep_margin": 1.25
+  },
+  "val": {
+    "ee": 9890.903483598662,
+    "reached_final": 1.0,
+    "collisions": 0.1375,
+    "delivered_frac": 0.8407658863318328
+  },
+  "val_default_params": {
+    "ee": 8843.783531643294,
+    "reached_final": 1.0,
+    "collisions": 0.875,
+    "delivered_frac": 0.8179719296183482
+  },
+  "n_candidates": 150,
+  "n_val_stage1": 20,
+  "n_val_stage2": 80,
+  "seconds": 55.56489276885986,
+  "stage2": [
+    {
+      "params": {
+        "margin": 1.3,
+        "vcap": 15.0,
+        "need_w": 1.0,
+        "dscale": 600.0,
+        "inactive_w": 0.5,
+        "orbit_r": 15.0,
+        "sep_margin": 1.5
+      },
+      "ee": 9733.736240248327,
+      "reached_final": 1.0,
+      "collisions": 0.1,
+      "delivered_frac": 0.8519535988722673
+    },
+    {
+      "params": {
+        "margin": 1.0,
+        "vcap": 12.0,
+        "need_w": 1.0,
+        "dscale": 1000.0,
+        "inactive_w": 0.5,
+        "orbit_r": 15.0,
+        "sep_margin": 1.25
+      },
+      "ee": 9752.75107911677,
+      "reached_final": 1.0,
+      "collisions": 0.2,
+      "delivered_frac": 0.8291652344362053
+    },
+    {
+      "params": {
+        "margin": 0.95,
+        "vcap": 12.0,
+        "need_w": 1.0,
+        "dscale": 150.0,
+        "inactive_w": 0.25,
+        "orbit_r": 25.0,
+        "sep_margin": 1.25
+      },
+      "ee": 9890.903483598662,
+      "reached_final": 1.0,
+      "collisions": 0.1375,
+      "delivered_frac": 0.8407658863318328
+    },
+    {
+      "params": {
+        "margin": 1.0,
+        "vcap": 15.0,
+        "need_w": 1.0,
+        "dscale": 1000.0,
+        "inactive_w": 0.5,
+        "orbit_r": 25.0,
+        "sep_margin": 1.5
+      },
+      "ee": 9762.408808091237,
+      "reached_final": 1.0,
+      "collisions": 0.175,
+      "delivered_frac": 0.8511705088350731
+    },
+    {
+      "params": {
+        "margin": 1.3,
+        "vcap": 15.0,
+        "need_w": 0.6,
+        "dscale": 150.0,
+        "inactive_w": 0.25,
+        "orbit_r": 5.0,
+        "sep_margin": 1.25
+      },
+      "ee": 9707.206622002692,
+      "reached_final": 0.9958333333333333,
+      "collisions": 0.2,
+      "delivered_frac": 0.8512193676145223
+    },
+    {
+      "params": {
+        "margin": 1.05,
+        "vcap": 15.0,
+        "need_w": 1.0,
+        "dscale": 3000.0,
+        "inactive_w": 0.5,
+        "orbit_r": 15.0,
+        "sep_margin": 1.5
+      },
+      "ee": 9634.030392034316,
+      "reached_final": 0.9958333333333332,
+      "collisions": 0.1625,
+      "delivered_frac": 0.8397236286609967
+    },
+    {
+      "params": {
+        "margin": 0.95,
+        "vcap": 12.0,
+        "need_w": 1.0,
+        "dscale": 75.0,
+        "inactive_w": 0.25,
+        "orbit_r": 15.0,
+        "sep_margin": 1.25
+      },
+      "ee": 9843.063410230629,
+      "reached_final": 1.0,
+      "collisions": 0.15,
+      "delivered_frac": 0.8384485688309354
+    },
+    {
+      "params": {
+        "margin": 1.0,
+        "vcap": 15.0,
+        "need_w": 1.0,
+        "dscale": 1000.0,
+        "inactive_w": 0.75,
+        "orbit_r": 10.0,
+        "sep_margin": 1.5
+      },
+      "ee": 9556.359245172709,
+      "reached_final": 1.0,
+      "collisions": 0.1375,
+      "delivered_frac": 0.8338309434258466
+    },
+    {
+      "params": {
+        "margin": 0.95,
+        "vcap": 12.0,
+        "need_w": 1.0,
+        "dscale": 1000.0,
+        "inactive_w": 0.25,
+        "orbit_r": 25.0,
+        "sep_margin": 1.25
+      },
+      "ee": 9670.967227197074,
+      "reached_final": 1.0,
+      "collisions": 0.175,
+      "delivered_frac": 0.8197874201428842
+    },
+    {
+      "params": {
+        "margin": 1.0,
+        "vcap": 15.0,
+        "need_w": 1.0,
+        "dscale": 75.0,
+        "inactive_w": 0.25,
+        "orbit_r": 25.0,
+        "sep_margin": 1.25
+      },
+      "ee": 9875.954342663386,
+      "reached_final": 0.9916666666666668,
+      "collisions": 0.2,
+      "delivered_frac": 0.8574616510680684
+    },
+    {
+      "params": {
+        "margin": 1.15,
+        "vcap": 20.0,
+        "need_w": 0.35,
+        "dscale": 150.0,
+        "inactive_w": 0.5,
+        "orbit_r": 15.0,
+        "sep_margin": 1.25
+      },
+      "ee": 8843.783531643294,
+      "reached_final": 1.0,
+      "collisions": 0.875,
+      "delivered_frac": 0.8179719296183482
+    }
+  ]
+}

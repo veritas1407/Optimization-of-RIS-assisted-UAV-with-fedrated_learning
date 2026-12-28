@@ -5,6 +5,9 @@ describes the code on branch `claude/btp-project-analysis-425r7n` (package `v9/`
 quoted are measured, not assumed; where a number will only exist after the campaign, this
 document says so.*
 
+> Results quoted here use the original scheduler. Corrected numbers are in section 0 of
+> [`v9_results.md`](v9_results.md).
+
 How to read this: each part starts with the one-paragraph intuition ("explain it to a
 friend"), then gives the precise version ("explain it to an examiner"). If you only read the
 first paragraph of every part you will understand the project; the rest lets you defend it.

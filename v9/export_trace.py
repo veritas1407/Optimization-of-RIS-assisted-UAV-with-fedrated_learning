@@ -28,7 +28,7 @@ from .env import RISUAVEnv
 def export(case: str, seed: int) -> Path:
     torch.set_num_threads(1)
     preset, policy, *rest = case.split(":")
-    cfg = get_preset(preset)
+    cfg = get_preset(preset, **({"sched": "bits"} if policy.endswith("_bits") else {}))
     env = RISUAVEnv(cfg)
     pol = make_policy(preset, policy, int(rest[0]) if rest else 0, cfg)
     env.reset(seed=seed)

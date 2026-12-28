@@ -67,7 +67,12 @@ during development.
 ## Results (v9.1, 5 seeds, 100 fresh test missions, 95 % CIs)
 
 Full tables, figures and discussion: [`docs/v9_results.md`](../docs/v9_results.md);
-ground-up explanation: [`docs/v9_explained.md`](../docs/v9_explained.md). Headlines:
+ground-up explanation: [`docs/v9_explained.md`](../docs/v9_explained.md).
+
+> These headlines use the original scheduler, which overstates the RIS efficiency gain. Corrected numbers
+> are in section 0 of [`docs/v9_results.md`](../docs/v9_results.md).
+
+Headlines:
 
 * **The RIS matters in the new scene, not in the old one.** Building RIS: +25.8 % EE for
   straight flight, +13.8–14.7 % for tuned heuristics, +12.8 % under learned flight; the
