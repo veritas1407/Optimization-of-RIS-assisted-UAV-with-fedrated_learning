@@ -39,6 +39,9 @@ MAX_COLLISIONS = 0.5    # separation violations per episode allowed (learned age
 
 
 def target_cfgs(target: str):
+    if target.endswith("_bits"):     # same scenario with the bits-first scheduler
+        from dataclasses import replace
+        return [replace(c, sched="bits") for c in target_cfgs(target.removesuffix("_bits"))]
     if target == "multiarea":
         return [random_area(s) for s in VAL_AREAS]
     if target == "fedhet":

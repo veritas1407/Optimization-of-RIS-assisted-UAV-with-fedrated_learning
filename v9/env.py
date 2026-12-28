@@ -396,12 +396,21 @@ class RISUAVEnv:
         if active.any():
             left = np.maximum(self.win_end - t0, cfg.dt)
             urgency = np.where(active, self.remaining / left, -np.inf)
-            for i in np.argsort(-urgency):
+            if cfg.sched == "bits":      # best sensor-UAV pairs first, by bits deliverable this slot
+                val = np.where(active[:, None], np.minimum(self.remaining[:, None], r_est * cfg.dt), 0.0)
+                while free.any():
+                    i, k = np.unravel_index(int(np.argmax(np.where(free > 0, val, 0.0))), val.shape)
+                    if val[i, k] <= cfg.min_rate_bps * cfg.dt:
+                        break
+                    served[i] = k
+                    free[k] -= 1
+                    val[i] = 0.0
+            for i in np.argsort(-urgency) if cfg.sched == "urgent" else ():
                 if not active[i]:
                     break
                 cand = np.where(free > 0, r_est[i], -1.0)
                 k = int(np.argmax(cand))
-                if cand[k] <= 1e3:
+                if cand[k] <= cfg.min_rate_bps:
                     continue
                 served[i] = k
                 free[k] -= 1

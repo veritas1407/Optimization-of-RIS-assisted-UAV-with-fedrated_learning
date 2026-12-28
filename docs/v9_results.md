@@ -1,5 +1,10 @@
 # v9.1 Results: RIS-assisted multi-UAV IoT data collection with federated MARL
 
+> **Correction in progress.** Every number below uses the original scheduler (`sched="urgent"`), which can
+> give a drone's only receiver to a nearly dead link. With `sched="bits"` and the same trained policies on
+> the same 100 test missions, the panel's efficiency gain under learned flight is about +3 % (8,989 to
+> 9,267 bit/J), not +12.8 %, and courtyard data delivered rises from 66 % to 81 %. Retraining is under way.
+
 *Final results of the v9.1 campaign (2026-11-09). These supersede every v9.0 number (kept
 only in `results_v9/archive_v9.0/`). For the ground-up explanation of the system see
 [`docs/v9_explained.md`](v9_explained.md); for the audit that triggered v9.1 see

@@ -94,6 +94,8 @@ class ScenarioConfig:
     n0_dbm_hz: float = -174.0
     nf_db: float = 7.0
     n_sub: int = 1                    # devices served per UAV per slot (one NB-IoT carrier)
+    sched: str = "urgent"           # "urgent": most urgent sensor first (published results) | "bits": most bits first
+    min_rate_bps: float = 1e3       # links slower than this are never scheduled
 
     # Direct device-UAV channel
     clutter: str = "alhourani"        # "alhourani" (elevation-dependent LoS) | "fixed"
