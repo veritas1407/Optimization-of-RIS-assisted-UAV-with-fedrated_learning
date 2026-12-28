@@ -595,7 +595,7 @@ If you use this code, please cite the original paper:
 
 ## License
 
-This project is for academic and research purposes.
+Released under the [MIT License](../LICENSE).
 Please cite the original paper if you build upon this work.
 
 ---

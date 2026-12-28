@@ -93,3 +93,7 @@ Pratyaksh Agrawal and Vibhu Bharadwaj, B.Tech project.
 
 The starting point was the system model of Jiang et al., "RIS-Assisted UAV-Enabled IoT Network,"
 *IEEE Internet of Things Journal*, vol. 12, no. 20, 2025.
+
+## License
+
+[MIT](LICENSE)
