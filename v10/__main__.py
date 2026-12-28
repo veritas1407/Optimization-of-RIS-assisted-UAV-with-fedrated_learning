@@ -7,13 +7,6 @@ from pathlib import Path
 
 import numpy as np
 
-MODEL = Path(__file__).parent / "models" / "policy.pt"
-
-
-def policy_name(p):
-    return str(MODEL) if p == "learned" else p
-
-
 def cmd_list(a):
     from .library import load, names
     for n in names():
@@ -32,7 +25,7 @@ def cmd_run(a):
           f"{'energy kJ':>11s}{'all home':>10s}")
     out = {}
     for label, sc in rows:
-        r = run(policy_name(label.split(",")[0]), [sc] * a.missions, workers=a.workers)
+        r = run(label.split(",")[0], [sc] * a.missions, workers=a.workers)
         m = {k: float(np.nanmean(r[k])) if np.isfinite(r[k]).any() else float("nan") for k in KEYS}
         out[label] = m
         print(f"{label:24s}{m['bits_per_joule']:12,.0f}{m['delivered']:11.1%}{m['hard_delivered']:10.1%}"
@@ -46,8 +39,8 @@ def cmd_view(a):
     from .library import load
     from .view import write
     s = load(a.scenario)
-    out = a.out or f"{s.name}-{a.policy}.html"
-    r = write(out, s, make(policy_name(a.policy)), a.seed)
+    out = a.out or f"{s.name}-{a.policy.split(':')[0]}.html"
+    r = write(out, s, make(a.policy), a.seed)
     print(f"{out}: {r['delivered']:.0%} collected, {r['bits_per_joule']:,.0f} bit/J. Open it in a browser.")
 
 
@@ -93,12 +86,8 @@ def cmd_tune(a):
 
 
 def cmd_train(a):
-    import torch
-    torch.set_num_threads(1)
     from .train import train
-    _, best = train(a.out, a.seed, 10 ** 6 if a.iterations is None else a.iterations, a.batch, a.lr,
-                    minutes=a.minutes if a.iterations is None else None)
-    print(f"{a.out}: {best:+.2%} against the planner on validation scenarios")
+    train(a.folder, a.minutes, a.seeds, a.epochs, a.workers)
 
 
 def cmd_test(a):
@@ -122,13 +111,14 @@ def main(argv=None):
     p = add("run", cmd_run, "fly a scenario many times and print the averages")
     p.add_argument("scenario", help="library name or path of a scenario file")
     p.add_argument("--policy", nargs="+", default=["straight", "planner"],
-                   help="straight, planner, learned or a model file")
+                   metavar="POLICY",
+                   help="straight, planner, network, look-ahead-rules, look-ahead (default: straight planner)")
     p.add_argument("--missions", type=int, default=20)
     p.add_argument("--without-panels", action="store_true", help="also fly it without its panels")
     p.add_argument("--json", help="write the averages to this file")
     p = add("view", cmd_view, "write one mission as a 3D replay (HTML, works offline)")
     p.add_argument("scenario")
-    p.add_argument("--policy", default="planner")
+    p.add_argument("--policy", default="planner", help="as in run")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--out")
     p = add("new", cmd_new, "make a random scenario file to edit")
@@ -149,17 +139,15 @@ def main(argv=None):
     p.add_argument("files", nargs="+")
     p = add("tune", cmd_tune, "tune the planner on validation scenarios")
     p.add_argument("--scenarios", type=int, default=100)
-    p = add("train", cmd_train, "train the policy")
-    p.add_argument("out")
-    p.add_argument("--seed", type=int, default=0)
-    p.add_argument("--minutes", type=float, default=60)
-    p.add_argument("--iterations", type=int)
-    p.add_argument("--batch", type=int, default=48)
-    p.add_argument("--lr", type=float, default=1e-3)
+    p = add("train", cmd_train, "collect what-if flights and train the network on them")
+    p.add_argument("folder")
+    p.add_argument("--minutes", type=float, default=12, help="time for collecting (default 12)")
+    p.add_argument("--seeds", type=int, default=1, help="networks to train")
+    p.add_argument("--epochs", type=float, default=5)
     p = add("test", cmd_test, "the full test on unseen scenarios")
     p.add_argument("models", nargs="*")
-    p.add_argument("--scenarios", type=int, default=250)
-    p.add_argument("--large", type=int, default=100)
+    p.add_argument("--scenarios", type=int, default=240)
+    p.add_argument("--large", type=int, default=60)
     p.add_argument("--out")
     a = ap.parse_args(argv)
     a.f(a)

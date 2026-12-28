@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import copy
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 
 import numpy as np
 
@@ -18,16 +19,27 @@ from .planner import Planner, Straight, fly
 KEYS = ("bits_per_joule", "delivered", "hard_delivered", "energy_kj", "home", "battery_ok", "panel_share")
 
 
+MODEL = Path(__file__).parent / "models" / "seed0.pt"
+
+
 def make(policy):
-    if policy == "planner":
+    """straight | planner | network | look-ahead-rules | look-ahead; the network and the look-ahead
+    take another model as ``network:file.pt`` and ``look-ahead:file.pt``."""
+    name, _, path = str(policy).partition(":")
+    if name == "planner":
         return Planner()
-    if policy == "straight":
+    if name == "straight":
         return Straight()
     import torch
 
+    from .lookahead import LookAhead
     from .policy import Learned
     torch.set_num_threads(1)
-    return Learned.load(policy)
+    if name == "look-ahead-rules":
+        return LookAhead()
+    if name in ("network", "look-ahead"):
+        return (Learned if name == "network" else LookAhead).load(path or MODEL)
+    raise ValueError(f"unknown policy '{policy}': straight, planner, network, look-ahead-rules or look-ahead")
 
 
 def without_panels(s):
@@ -75,37 +87,48 @@ def points(a, b, n=4000):
     return float(d.mean()), float(np.quantile(m, .025)), float(np.quantile(m, .975))
 
 
-def test_sets(n=250, n_large=100):
-    return {"unseen": split("test", n, sizes=SIZES), "larger": split("test", n_large, 10_000, sizes=LARGE)}
+def unseen(n=240):
+    return split("test", n, sizes=SIZES)
 
 
-def full_test(models, n=250, n_large=100, workers=4):
-    """Everything reported in the README. ``models``: checkpoint paths, one per training seed."""
+def larger(n=60):
+    """7-10 drones and 45-80 sensors; training had 1-6 drones and 6-42 sensors."""
+    return split("test", n, 10_000, sizes=LARGE)
+
+
+def full_test(models, n=240, n_large=60, workers=4, log=print):
+    """Everything reported in v10/README.md. ``models``: one file per training seed."""
     out = {}
-    for name, sc in test_sets(n, n_large).items():
-        base = run("planner", sc, workers=workers)
-        line = run("straight", sc, workers=workers)
-        R = {m: run(m, sc, workers=workers) for m in models}
-        d = {"scenarios": len(sc), "planner": _mean(base), "straight": _mean(line),
-             "planner_vs_straight": ratio(base["bits_per_joule"], line["bits_per_joule"])}
+    for name, sc in (("unseen", unseen(n)), ("larger", larger(n_large))):
         kinds = np.array([s.name.split("-")[0] for s in sc])
-        if models:
-            d["learned"] = {m: _mean(r) for m, r in R.items()}
-            d["learned_vs_planner_each_seed"] = [ratio(r["bits_per_joule"], base["bits_per_joule"]) for r in R.values()]
-            avg = np.exp(np.mean([np.log(r["bits_per_joule"]) for r in R.values()], 0))
-            d["learned_vs_planner"] = ratio(avg, base["bits_per_joule"])
-            d["learned_delivered_points"] = points(np.mean([r["delivered"] for r in R.values()], 0), base["delivered"])
-            d["learned_hard_points"] = points(np.mean([r["hard_delivered"] for r in R.values()], 0),
-                                              base["hard_delivered"])
-            d["by_kind"] = {k: ratio(avg[kinds == k], base["bits_per_joule"][kinds == k]) for k in np.unique(kinds)}
+        R = {}
+        for p in ["planner", "straight", "look-ahead-rules"] + [f"{k}:{m}" for k in ("network", "look-ahead") for m in models]:
+            R[p] = run(p, sc, workers=workers, chunk=20)
+            log(name, p, "%+.2f %% [%.2f, %.2f]" % ratio(R[p]["bits_per_joule"], R["planner"]["bits_per_joule"]), flush=True)
+        # the seeds of one method count as one policy: average their results per scenario
+        for k in ("network", "look-ahead"):
+            r = [R.pop(f"{k}:{m}") for m in models]
+            if r:
+                R[k] = {q: np.mean([x[q] for x in r], 0) for q in KEYS}
+                R[k]["bits_per_joule"] = np.exp(np.mean([np.log(x["bits_per_joule"]) for x in r], 0))
+                R[k]["seeds"] = [ratio(x["bits_per_joule"], R["planner"]["bits_per_joule"]) for x in r]
+        base = R["planner"]
+        d = {"scenarios": len(sc), "policies": {}}
+        for p, r in R.items():
+            d["policies"][p] = {"mean": _mean(r), "gain_percent": ratio(r["bits_per_joule"], base["bits_per_joule"]),
+                                "collected_points": points(r["delivered"], base["delivered"]),
+                                "shadowed_points": points(r["hard_delivered"], base["hard_delivered"]),
+                                "by_kind": {k: ratio(r["bits_per_joule"][kinds == k], base["bits_per_joule"][kinds == k])
+                                            for k in np.unique(kinds)}} | ({"seeds": r["seeds"]} if "seeds" in r else {})
+        if "look-ahead" in R:
+            d["learned_against_rule_proposals"] = ratio(R["look-ahead"]["bits_per_joule"],
+                                                        R["look-ahead-rules"]["bits_per_joule"])
         has = np.array([len(s.panels) > 0 for s in sc])
-        some = [s for s in sc if s.panels]
-        seeds = np.flatnonzero(has)
-        off = run("planner", [without_panels(s) for s in some], seeds, workers=workers)
-        d["panels_with_planner"] = {
-            "scenarios": len(some), "bits_per_joule": ratio(base["bits_per_joule"][has], off["bits_per_joule"]),
-            "delivered_points": points(base["delivered"][has], off["delivered"]),
-            "hard_points": points(base["hard_delivered"][has], off["hard_delivered"]),
+        off = run("planner", [without_panels(s) for s in sc if s.panels], np.flatnonzero(has), workers=workers)
+        d["panels"] = {
+            "scenarios": int(has.sum()), "gain_percent": ratio(base["bits_per_joule"][has], off["bits_per_joule"]),
+            "collected_points": points(base["delivered"][has], off["delivered"]),
+            "shadowed_points": points(base["hard_delivered"][has], off["hard_delivered"]),
             "by_kind": {k: ratio(base["bits_per_joule"][has][kinds[has] == k], off["bits_per_joule"][kinds[has] == k])
                         for k in np.unique(kinds[has])}}
         out[name] = d
@@ -113,4 +136,4 @@ def full_test(models, n=250, n_large=100, workers=4):
 
 
 def _mean(r):
-    return {k: float(np.nanmean(v)) for k, v in r.items()}
+    return {k: float(np.nanmean(r[k])) for k in KEYS}

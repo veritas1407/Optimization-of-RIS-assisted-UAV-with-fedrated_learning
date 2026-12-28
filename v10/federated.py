@@ -4,7 +4,7 @@ Every area makes its own what-if flights and keeps them. Only network weights tr
 network accepts any number of drones, sensors and panels, one model serves all areas.
 
 Ways of training, all with the same labels and the same number of local steps:
-  alone      every area only on its own data
+  alone      every area only on its own data, stopped where it does best on a tenth it sets aside
   ideal      FedAvg, every area in every round
   realistic  half of the areas are asked per round; an update is lost with 20 % probability and
              late with 20 %: it then arrives in the next round at half weight
@@ -109,14 +109,21 @@ def federated(datasets, train_idx, how, rounds, steps, lr, seed, noise=0.0, clip
     return net, count
 
 
-def single(data, idx, rounds, steps, lr, seed):
+def single(data, idx, rounds, steps, lr, seed, stop_early=False):
     torch.manual_seed(seed)
     rng = np.random.default_rng([9, seed])
     net = Advantage()
+    aside = np.sort(idx)[-len(idx) // 10:] if stop_early else None       # the newest flights
+    use = np.setdiff1d(idx, aside) if stop_early else idx
+    best, keep = -np.inf, None
     for r in range(rounds):
         rate = lr * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * r / rounds)))
-        local_steps(net, data, idx, steps, rate, rng)
-    return net
+        local_steps(net, data, use, steps, rate, rng)
+        if stop_early:
+            now = explained(net, data, aside)
+            if now > best:
+                best, keep = now, copy.deepcopy(net)
+    return keep or net
 
 
 def _run(a):
@@ -128,7 +135,7 @@ def _run(a):
     train = [rng.choice(t[0], min(per_area, t[0]), replace=False) for t in test]
     count = None
     if how == "alone":
-        nets = [single(d, i, rounds, steps, lr, seed) for d, i in zip(D, train)]
+        nets = [single(d, i, rounds, steps, lr, seed, stop_early=True) for d, i in zip(D, train)]
     elif how == "pooled":
         off = np.cumsum([0] + [len(d["y"]) for d in D])
         both = {k: np.concatenate([d[k] for d in D]) for k in D[0]}

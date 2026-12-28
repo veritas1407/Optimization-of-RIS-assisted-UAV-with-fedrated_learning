@@ -134,11 +134,11 @@ def predict(net, o, base, goal, style):
     return torch.where(style == HOLD, hold, q[torch.arange(len(g)), g, s])
 
 
-def fit(net, data, steps=None, epochs=8, lr=1e-3, size=512, rng=None, idx=None, on_grad=None, opt=None):
+def fit(net, data, steps=None, epochs=5, lr=3e-3, size=512, rng=None, idx=None, on_grad=None, opt=None):
     """Regression on the labels. Returns the mean squared error of the last tenth."""
     rng = rng or np.random.default_rng(0)
     idx = np.arange(len(data["y"])) if idx is None else idx
-    steps = steps or max(1, epochs * len(idx) // size)
+    steps = steps or max(1, int(epochs * len(idx) / size))
     opt = opt or torch.optim.AdamW(net.parameters(), lr=lr, weight_decay=1e-3)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, lr, total_steps=steps + 1, pct_start=.1)
     err = []
@@ -185,22 +185,39 @@ def choose_margin(net, params=None, n=100, start=5000, margins=(.1, .2, .4, .7, 
     return best, g
 
 
-def _fit_seed(a):
-    path, seed, epochs, dim, out, start = a
+def load(files):
+    """What-if data from one or more files, the first file last (its end is the held-out part)."""
+    D = [dict(np.load(f)) for f in files][::-1]
+    return {k: np.concatenate([d[k] for d in D]) for k in D[0]}
+
+
+def fit_seed(files, out, seed=0, epochs=5, dim=64):
+    """Train one network on collected data and save it as a policy."""
     torch.set_num_threads(1)
     torch.manual_seed(seed)
-    data = dict(np.load(path)) if str(path).endswith(".npz") else path
-    rng = np.random.default_rng([3, seed])
+    data = load(files)
     n = len(data["y"])
     cut = int(.95 * n)                                        # the last 5 % are other scenarios
     net = Advantage(dim)
-    if start:
-        net.load_state_dict(torch.load(start, weights_only=True)["net"])
-    mse = fit(net, data, epochs=epochs, rng=rng, idx=np.arange(cut))
+    t0 = time.time()
+    mse = fit(net, data, epochs=epochs, rng=np.random.default_rng([3, seed]), idx=np.arange(cut))
     r2 = explained(net, data, np.arange(cut, n))
     margin, tried = choose_margin(net)
     Learned(net, margin=margin).save(out)
     info = {"seed": seed, "labels": cut, "epochs": epochs, "train_mse": mse, "explained_variance": r2,
-            "margin": margin, "validation_gain": tried}
+            "margin": margin, "validation_gain": tried, "minutes": (time.time() - t0) / 60}
     Path(out).with_suffix(".json").write_text(json.dumps(info, indent=1))
     return info
+
+
+def train(folder, minutes=12.0, seeds=1, epochs=5, workers=4):
+    """Collect what-if flights, then train ``seeds`` networks on them."""
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    d = collect(minutes, seed=1, workers=workers, passes=16)
+    np.savez(folder / "whatif.npz", **d)
+    print(f"{len(d['y'])} labels", flush=True)
+    with ProcessPoolExecutor(min(workers, seeds)) as ex:
+        jobs = [ex.submit(fit_seed, [folder / "whatif.npz"], folder / f"seed{s}.pt", s, epochs) for s in range(seeds)]
+        for j in jobs:
+            print(j.result(), flush=True)

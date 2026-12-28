@@ -27,6 +27,7 @@ from .scenario import CLEARANCE, MATERIALS, Scenario
 RETURN_SPEED = 0.8                 # share of top speed assumed when timing the way home
 PANEL_MIN_GAIN = 1.02              # use a panel only if it adds at least 2 %
 RETURN_SPARE = 5                   # slots kept in hand for the way home (more for fleets over 6)
+MEAN_FADE = 0.95                    # mean fading amplitude, roughly
 PAD_RADIUS = 15.0                  # metres from its own pad that count as home, like the home radius
 # manoeuvres tried in order when the commanded one is unsafe: (share of the move, turn in degrees)
 MOVES = [(1, 0), (.75, 0), (1, 30), (1, -30), (.5, 0), (1, 60), (1, -60), (.5, 60), (.5, -60),
@@ -235,6 +236,7 @@ class World:
         self.returning = np.zeros((E, D), bool)
         self.overridden = np.zeros((E, D), bool)
         self.last_drone = np.full((E, S), -1)
+        self.imagined = False
         self.stats = {k: np.zeros(E) for k in ("overridden", "evasive", "panel_bits")}
         self.bits = np.zeros((E, S), np.float64)
         self.moving = bool(np.any(self.sen_v))
@@ -308,7 +310,7 @@ class World:
     def _links(self):
         """Expected links at the current positions, used by the planner and the policy."""
         amp, kappa, via, self.ob_db = self._amps(self.pos)
-        amp = amp * 0.95                                  # mean of the fading amplitude, roughly
+        amp = amp * MEAN_FADE
         self.r_dir = self._rate(amp)
         best = via.max(-1) if self.P else np.zeros_like(amp)
         self.r_best = np.maximum(self._rate(amp + best), self.r_dir)
@@ -481,6 +483,8 @@ class World:
         amp, kappa, via, _ = self._amps(mid)
         f = self.fade[:, min(self.slot, self.M - 1)]
         h = amp * np.abs(np.sqrt(kappa / (kappa + 1)) + np.sqrt(1 / (kappa + 1)) * f)
+        if self.imagined:                                   # a drone's own forecast: no fading known
+            h = amp * MEAN_FADE
         t = self.slot * self.dt + 0.5 * self.dt
         on = self.active(t)[:, :, None, None] & fly[:, None, :, None]
         cap = np.concatenate([self._rate(h)[..., None], self._rate(h[..., None] + via)], -1)
@@ -518,13 +522,15 @@ class World:
              "r_dir", "r_best", "ob_db")
 
     def snapshot(self):
-        return {k: getattr(self, k).copy() for k in self.STATE} | {"slot": self.slot}
+        return {k: getattr(self, k).copy() for k in self.STATE} | {
+            "slot": self.slot, "stats": {k: v.copy() for k, v in self.stats.items()}}
 
     def restore(self, snap):
-        """Go back to a snapshot of this very mission (statistics are not rewound)."""
+        """Go back to a snapshot of this very mission."""
         for k in self.STATE:
             setattr(self, k, snap[k].copy())
         self.slot = snap["slot"]
+        self.stats = {k: v.copy() for k, v in snap["stats"].items()}
         if self.moving:
             self._sensor_panel()
 
