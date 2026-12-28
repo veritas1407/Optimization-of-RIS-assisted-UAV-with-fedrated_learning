@@ -1,0 +1,5 @@
+numpy>=1.26
+torch>=2.1
+scipy>=1.11
+numba>=0.60        # optional: compiled link model, about 10x faster
+pytest>=8

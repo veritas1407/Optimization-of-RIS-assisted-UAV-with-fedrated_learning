@@ -1,0 +1,118 @@
+{
+ "name": "mmwave-plaza",
+ "area": [
+  400,
+  400
+ ],
+ "duration_s": 75.0,
+ "slot_s": 2.5,
+ "wind": [
+  0.0,
+  0.0
+ ],
+ "fleet": {
+  "count": 3,
+  "start": [
+   30,
+   30
+  ],
+  "home": [
+   370,
+   370
+  ],
+  "home_radius": 40.0,
+  "altitude": [
+   40.0,
+   100.0
+  ],
+  "v_max": 20.0,
+  "climb_max": 4.0,
+  "a_max": 5.0,
+  "separation": 20.0,
+  "battery_kj": null,
+  "channels": 1
+ },
+ "radio": {
+  "ghz": 28.0,
+  "bandwidth_mhz": 100.0,
+  "noise_figure_db": 7.0,
+  "rx_gain_db": 20.0,
+  "rate_model": "nr"
+ },
+ "buildings": [
+  {
+   "x": 120,
+   "y": 200,
+   "w": 40,
+   "d": 120,
+   "h": 45,
+   "angle": 0,
+   "material": "coated_glass"
+  },
+  {
+   "x": 280,
+   "y": 200,
+   "w": 40,
+   "d": 120,
+   "h": 45,
+   "angle": 0,
+   "material": "concrete"
+  },
+  {
+   "x": 200,
+   "y": 300,
+   "w": 90,
+   "d": 30,
+   "h": 25,
+   "angle": 0,
+   "material": "coated_glass"
+  }
+ ],
+ "panels": [
+  {
+   "x": 140.5,
+   "y": 200,
+   "z": 38,
+   "facing": 0,
+   "tilt": -15,
+   "size": 0.5,
+   "bits": 2,
+   "mode": "reflect",
+   "host": null
+  },
+  {
+   "x": 259.5,
+   "y": 180,
+   "z": 38,
+   "facing": 180,
+   "tilt": -15,
+   "size": 0.5,
+   "bits": 2,
+   "mode": "reflect",
+   "host": null
+  }
+ ],
+ "sensors": [
+  {
+   "count": 20,
+   "region": [
+    30,
+    30,
+    370,
+    370
+   ],
+   "positions": null,
+   "indoor": null,
+   "height": 1.0,
+   "data_mb": [
+    150,
+    500
+   ],
+   "power_dbm": 26,
+   "window_s": 30,
+   "speed": 0.0
+  }
+ ],
+ "no_fly": [],
+ "notes": "28 GHz: walls stop almost everything, but a 0.5 m panel holds over 8 000 elements."
+}

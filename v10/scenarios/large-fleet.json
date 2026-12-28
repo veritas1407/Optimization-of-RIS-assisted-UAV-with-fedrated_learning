@@ -1,0 +1,338 @@
+{
+ "name": "large-fleet",
+ "area": [
+  900,
+  900
+ ],
+ "duration_s": 150.0,
+ "slot_s": 2.5,
+ "wind": [
+  0.0,
+  0.0
+ ],
+ "fleet": {
+  "count": 8,
+  "start": [
+   45,
+   45
+  ],
+  "home": [
+   855,
+   855
+  ],
+  "home_radius": 40.0,
+  "altitude": [
+   40,
+   110
+  ],
+  "v_max": 20.0,
+  "climb_max": 4.0,
+  "a_max": 5.0,
+  "separation": 20.0,
+  "battery_kj": null,
+  "channels": 1
+ },
+ "radio": {
+  "ghz": 3.5,
+  "bandwidth_mhz": 1.0,
+  "noise_figure_db": 7.0,
+  "rx_gain_db": 0.0,
+  "rate_model": "nr"
+ },
+ "buildings": [
+  {
+   "x": 150,
+   "y": 150,
+   "w": 55,
+   "d": 55,
+   "h": 20,
+   "angle": 0,
+   "material": "concrete"
+  },
+  {
+   "x": 150,
+   "y": 300,
+   "w": 55,
+   "d": 55,
+   "h": 20,
+   "angle": 0,
+   "material": "coated_glass"
+  },
+  {
+   "x": 150,
+   "y": 450,
+   "w": 55,
+   "d": 55,
+   "h": 20,
+   "angle": 0,
+   "material": "glass"
+  },
+  {
+   "x": 150,
+   "y": 600,
+   "w": 55,
+   "d": 55,
+   "h": 20,
+   "angle": 0,
+   "material": "concrete"
+  },
+  {
+   "x": 150,
+   "y": 750,
+   "w": 55,
+   "d": 55,
+   "h": 20,
+   "angle": 0,
+   "material": "coated_glass"
+  },
+  {
+   "x": 300,
+   "y": 150,
+   "w": 55,
+   "d": 55,
+   "h": 41,
+   "angle": 0,
+   "material": "coated_glass"
+  },
+  {
+   "x": 300,
+   "y": 300,
+   "w": 55,
+   "d": 55,
+   "h": 41,
+   "angle": 0,
+   "material": "glass"
+  },
+  {
+   "x": 300,
+   "y": 450,
+   "w": 55,
+   "d": 55,
+   "h": 41,
+   "angle": 0,
+   "material": "concrete"
+  },
+  {
+   "x": 300,
+   "y": 600,
+   "w": 55,
+   "d": 55,
+   "h": 41,
+   "angle": 0,
+   "material": "coated_glass"
+  },
+  {
+   "x": 300,
+   "y": 750,
+   "w": 55,
+   "d": 55,
+   "h": 41,
+   "angle": 0,
+   "material": "glass"
+  },
+  {
+   "x": 450,
+   "y": 150,
+   "w": 55,
+   "d": 55,
+   "h": 27,
+   "angle": 0,
+   "material": "glass"
+  },
+  {
+   "x": 450,
+   "y": 300,
+   "w": 55,
+   "d": 55,
+   "h": 27,
+   "angle": 0,
+   "material": "concrete"
+  },
+  {
+   "x": 450,
+   "y": 450,
+   "w": 55,
+   "d": 55,
+   "h": 27,
+   "angle": 0,
+   "material": "coated_glass"
+  },
+  {
+   "x": 450,
+   "y": 600,
+   "w": 55,
+   "d": 55,
+   "h": 27,
+   "angle": 0,
+   "material": "glass"
+  },
+  {
+   "x": 450,
+   "y": 750,
+   "w": 55,
+   "d": 55,
+   "h": 27,
+   "angle": 0,
+   "material": "concrete"
+  },
+  {
+   "x": 600,
+   "y": 150,
+   "w": 55,
+   "d": 55,
+   "h": 48,
+   "angle": 0,
+   "material": "concrete"
+  },
+  {
+   "x": 600,
+   "y": 300,
+   "w": 55,
+   "d": 55,
+   "h": 48,
+   "angle": 0,
+   "material": "coated_glass"
+  },
+  {
+   "x": 600,
+   "y": 450,
+   "w": 55,
+   "d": 55,
+   "h": 48,
+   "angle": 0,
+   "material": "glass"
+  },
+  {
+   "x": 600,
+   "y": 600,
+   "w": 55,
+   "d": 55,
+   "h": 48,
+   "angle": 0,
+   "material": "concrete"
+  },
+  {
+   "x": 600,
+   "y": 750,
+   "w": 55,
+   "d": 55,
+   "h": 48,
+   "angle": 0,
+   "material": "coated_glass"
+  },
+  {
+   "x": 750,
+   "y": 150,
+   "w": 55,
+   "d": 55,
+   "h": 34,
+   "angle": 0,
+   "material": "coated_glass"
+  },
+  {
+   "x": 750,
+   "y": 300,
+   "w": 55,
+   "d": 55,
+   "h": 34,
+   "angle": 0,
+   "material": "glass"
+  },
+  {
+   "x": 750,
+   "y": 450,
+   "w": 55,
+   "d": 55,
+   "h": 34,
+   "angle": 0,
+   "material": "concrete"
+  },
+  {
+   "x": 750,
+   "y": 600,
+   "w": 55,
+   "d": 55,
+   "h": 34,
+   "angle": 0,
+   "material": "coated_glass"
+  },
+  {
+   "x": 750,
+   "y": 750,
+   "w": 55,
+   "d": 55,
+   "h": 34,
+   "angle": 0,
+   "material": "glass"
+  }
+ ],
+ "panels": [
+  {
+   "x": 300,
+   "y": 178,
+   "z": 20,
+   "facing": 90,
+   "tilt": -5,
+   "size": 1.0,
+   "bits": 2,
+   "mode": "reflect",
+   "host": null
+  },
+  {
+   "x": 450,
+   "y": 422,
+   "z": 20,
+   "facing": 270,
+   "tilt": -5,
+   "size": 1.0,
+   "bits": 2,
+   "mode": "reflect",
+   "host": null
+  },
+  {
+   "x": 600,
+   "y": 628,
+   "z": 18,
+   "facing": 90,
+   "tilt": -5,
+   "size": 1.0,
+   "bits": 2,
+   "mode": "reflect",
+   "host": null
+  },
+  {
+   "x": 178,
+   "y": 600,
+   "z": 18,
+   "facing": 0,
+   "tilt": -5,
+   "size": 1.0,
+   "bits": 2,
+   "mode": "reflect",
+   "host": null
+  }
+ ],
+ "sensors": [
+  {
+   "count": 80,
+   "region": [
+    30,
+    30,
+    870,
+    870
+   ],
+   "positions": null,
+   "indoor": null,
+   "height": 1.0,
+   "data_mb": [
+    5,
+    14
+   ],
+   "power_dbm": 16,
+   "window_s": 60,
+   "speed": 0.0
+  }
+ ],
+ "no_fly": [],
+ "notes": "8 drones, 80 sensors, 25 buildings, 4 panels: larger than anything in training."
+}

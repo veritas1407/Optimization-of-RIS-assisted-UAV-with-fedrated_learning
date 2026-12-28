@@ -1,0 +1,180 @@
+{
+ "name": "moving-vehicles",
+ "area": [
+  700,
+  700
+ ],
+ "duration_s": 125.0,
+ "slot_s": 2.5,
+ "wind": [
+  0.0,
+  0.0
+ ],
+ "fleet": {
+  "count": 4,
+  "start": [
+   40,
+   660
+  ],
+  "home": [
+   660,
+   40
+  ],
+  "home_radius": 40.0,
+  "altitude": [
+   40.0,
+   100.0
+  ],
+  "v_max": 20.0,
+  "climb_max": 4.0,
+  "a_max": 5.0,
+  "separation": 20.0,
+  "battery_kj": null,
+  "channels": 1
+ },
+ "radio": {
+  "ghz": 2.4,
+  "bandwidth_mhz": 1.0,
+  "noise_figure_db": 7.0,
+  "rx_gain_db": 0.0,
+  "rate_model": "nr"
+ },
+ "buildings": [
+  {
+   "x": 200,
+   "y": 200,
+   "w": 60,
+   "d": 60,
+   "h": 25,
+   "angle": 0,
+   "material": "concrete"
+  },
+  {
+   "x": 200,
+   "y": 350,
+   "w": 60,
+   "d": 60,
+   "h": 25,
+   "angle": 0,
+   "material": "concrete"
+  },
+  {
+   "x": 200,
+   "y": 500,
+   "w": 60,
+   "d": 60,
+   "h": 25,
+   "angle": 0,
+   "material": "concrete"
+  },
+  {
+   "x": 350,
+   "y": 200,
+   "w": 60,
+   "d": 60,
+   "h": 25,
+   "angle": 0,
+   "material": "concrete"
+  },
+  {
+   "x": 350,
+   "y": 350,
+   "w": 60,
+   "d": 60,
+   "h": 25,
+   "angle": 0,
+   "material": "concrete"
+  },
+  {
+   "x": 350,
+   "y": 500,
+   "w": 60,
+   "d": 60,
+   "h": 25,
+   "angle": 0,
+   "material": "concrete"
+  },
+  {
+   "x": 500,
+   "y": 200,
+   "w": 60,
+   "d": 60,
+   "h": 25,
+   "angle": 0,
+   "material": "concrete"
+  },
+  {
+   "x": 500,
+   "y": 350,
+   "w": 60,
+   "d": 60,
+   "h": 25,
+   "angle": 0,
+   "material": "concrete"
+  },
+  {
+   "x": 500,
+   "y": 500,
+   "w": 60,
+   "d": 60,
+   "h": 25,
+   "angle": 0,
+   "material": "concrete"
+  }
+ ],
+ "panels": [
+  {
+   "x": 350,
+   "y": 380.5,
+   "z": 23,
+   "facing": 90,
+   "tilt": -5,
+   "size": 1.2,
+   "bits": 2,
+   "mode": "reflect",
+   "host": null
+  }
+ ],
+ "sensors": [
+  {
+   "count": 18,
+   "region": [
+    30,
+    30,
+    670,
+    670
+   ],
+   "positions": null,
+   "indoor": null,
+   "height": 1.0,
+   "data_mb": [
+    6,
+    16
+   ],
+   "power_dbm": 16,
+   "window_s": 60,
+   "speed": 10.0
+  },
+  {
+   "count": 8,
+   "region": [
+    30,
+    30,
+    670,
+    670
+   ],
+   "positions": null,
+   "indoor": null,
+   "height": 1.0,
+   "data_mb": [
+    6,
+    16
+   ],
+   "power_dbm": 16,
+   "window_s": 60,
+   "speed": 0.0
+  }
+ ],
+ "no_fly": [],
+ "notes": "18 vehicles driving at 36 km/h between buildings, plus 8 fixed sensors."
+}

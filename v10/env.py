@@ -16,6 +16,7 @@ policy alike:
 from __future__ import annotations
 
 import heapq
+import itertools
 import math
 
 import numpy as np
@@ -120,6 +121,9 @@ if ph.njit is not None:
     _dijkstra = ph.njit(cache=True)(_dijkstra)
 
 
+FLIGHTS = itertools.count(1)
+
+
 class World:
     def __init__(self, scenarios):
         self.sc = list(scenarios)
@@ -183,6 +187,7 @@ class World:
 
     def reset(self, seeds):
         E, S, D = self.E, self.S, self.D
+        self.flight = next(FLIGHTS)            # lets policies with a memory notice a new mission
         self.sen = np.zeros((E, S, 3), np.float32)
         self.sen_v = np.zeros((E, S, 2), np.float32)
         self.sen_box = np.zeros((E, S, 4), np.float32)          # where a moving sensor may go
@@ -228,6 +233,7 @@ class World:
         self.slot = 0
         self.energy = np.zeros((E, D), np.float64)
         self.returning = np.zeros((E, D), bool)
+        self.overridden = np.zeros((E, D), bool)
         self.last_drone = np.full((E, S), -1)
         self.stats = {k: np.zeros(E) for k in ("overridden", "evasive", "panel_bits")}
         self.bits = np.zeros((E, S), np.float64)
@@ -505,6 +511,22 @@ class World:
         self.bits += bits
         self.stats["panel_bits"] += (bits * (used >= 0)).sum(1)
         return bits, served, used
+
+    # ------------------------------------------------------------------ rewind
+
+    STATE = ("sen", "sen_v", "left", "pos", "vel", "battery", "landed", "energy", "returning", "overridden", "last_drone", "bits",
+             "r_dir", "r_best", "ob_db")
+
+    def snapshot(self):
+        return {k: getattr(self, k).copy() for k in self.STATE} | {"slot": self.slot}
+
+    def restore(self, snap):
+        """Go back to a snapshot of this very mission (statistics are not rewound)."""
+        for k in self.STATE:
+            setattr(self, k, snap[k].copy())
+        self.slot = snap["slot"]
+        if self.moving:
+            self._sensor_panel()
 
     # ------------------------------------------------------------------ results
 

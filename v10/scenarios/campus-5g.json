@@ -1,0 +1,183 @@
+{
+ "name": "campus-5g",
+ "area": [
+  600,
+  600
+ ],
+ "duration_s": 125.0,
+ "slot_s": 2.5,
+ "wind": [
+  0.0,
+  0.0
+ ],
+ "fleet": {
+  "count": 4,
+  "start": [
+   30,
+   30
+  ],
+  "home": [
+   570,
+   570
+  ],
+  "home_radius": 40.0,
+  "altitude": [
+   40.0,
+   100.0
+  ],
+  "v_max": 20.0,
+  "climb_max": 4.0,
+  "a_max": 5.0,
+  "separation": 20.0,
+  "battery_kj": null,
+  "channels": 2
+ },
+ "radio": {
+  "ghz": 3.5,
+  "bandwidth_mhz": 5.0,
+  "noise_figure_db": 7.0,
+  "rx_gain_db": 0.0,
+  "rate_model": "nr"
+ },
+ "buildings": [
+  {
+   "x": 180,
+   "y": 220,
+   "w": 90,
+   "d": 40,
+   "h": 18,
+   "angle": 15,
+   "material": "coated_glass"
+  },
+  {
+   "x": 330,
+   "y": 330,
+   "w": 70,
+   "d": 45,
+   "h": 22,
+   "angle": 0,
+   "material": "concrete"
+  },
+  {
+   "x": 440,
+   "y": 190,
+   "w": 80,
+   "d": 36,
+   "h": 15,
+   "angle": -20,
+   "material": "glass"
+  },
+  {
+   "x": 210,
+   "y": 450,
+   "w": 60,
+   "d": 60,
+   "h": 20,
+   "angle": 30,
+   "material": "coated_glass"
+  }
+ ],
+ "panels": [
+  {
+   "x": 330,
+   "y": 353,
+   "z": 16,
+   "facing": 90,
+   "tilt": 20,
+   "size": 1.0,
+   "bits": 2,
+   "mode": "transmit",
+   "host": 1
+  },
+  {
+   "x": 174.6946,
+   "y": 239.80095,
+   "z": 13,
+   "facing": 105,
+   "tilt": 20,
+   "size": 1.0,
+   "bits": 2,
+   "mode": "transmit",
+   "host": 0
+  }
+ ],
+ "sensors": [
+  {
+   "count": 8,
+   "region": null,
+   "positions": null,
+   "indoor": 0,
+   "height": 1.0,
+   "data_mb": [
+    15,
+    40
+   ],
+   "power_dbm": 10.0,
+   "window_s": 50,
+   "speed": 0.0
+  },
+  {
+   "count": 8,
+   "region": null,
+   "positions": null,
+   "indoor": 1,
+   "height": 1.0,
+   "data_mb": [
+    15,
+    40
+   ],
+   "power_dbm": 10.0,
+   "window_s": 50,
+   "speed": 0.0
+  },
+  {
+   "count": 4,
+   "region": null,
+   "positions": null,
+   "indoor": 2,
+   "height": 1.0,
+   "data_mb": [
+    15,
+    40
+   ],
+   "power_dbm": 10.0,
+   "window_s": 50,
+   "speed": 0.0
+  },
+  {
+   "count": 4,
+   "region": null,
+   "positions": null,
+   "indoor": 3,
+   "height": 1.0,
+   "data_mb": [
+    15,
+    40
+   ],
+   "power_dbm": 10.0,
+   "window_s": 50,
+   "speed": 0.0
+  },
+  {
+   "count": 12,
+   "region": [
+    30,
+    30,
+    570,
+    570
+   ],
+   "positions": null,
+   "indoor": null,
+   "height": 1.0,
+   "data_mb": [
+    15,
+    40
+   ],
+   "power_dbm": 10.0,
+   "window_s": 50,
+   "speed": 0.0
+  }
+ ],
+ "no_fly": [],
+ "notes": "5G campus: most sensors are indoors. Two panels in the walls let the signal out."
+}

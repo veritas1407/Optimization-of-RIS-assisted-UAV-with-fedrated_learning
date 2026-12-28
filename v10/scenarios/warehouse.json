@@ -1,0 +1,84 @@
+{
+ "name": "warehouse",
+ "area": [
+  400,
+  400
+ ],
+ "duration_s": 100.0,
+ "slot_s": 2.5,
+ "wind": [
+  0.0,
+  0.0
+ ],
+ "fleet": {
+  "count": 2,
+  "start": [
+   30,
+   30
+  ],
+  "home": [
+   30,
+   30
+  ],
+  "home_radius": 40.0,
+  "altitude": [
+   40.0,
+   100.0
+  ],
+  "v_max": 20.0,
+  "climb_max": 4.0,
+  "a_max": 5.0,
+  "separation": 20.0,
+  "battery_kj": null,
+  "channels": 2
+ },
+ "radio": {
+  "ghz": 3.5,
+  "bandwidth_mhz": 5.0,
+  "noise_figure_db": 7.0,
+  "rx_gain_db": 0.0,
+  "rate_model": "nr"
+ },
+ "buildings": [
+  {
+   "x": 210,
+   "y": 210,
+   "w": 150,
+   "d": 90,
+   "h": 14,
+   "angle": 0,
+   "material": "concrete"
+  }
+ ],
+ "panels": [
+  {
+   "x": 210,
+   "y": 255.5,
+   "z": 10,
+   "facing": 90,
+   "tilt": 25,
+   "size": 1.5,
+   "bits": 2,
+   "mode": "transmit",
+   "host": 0
+  }
+ ],
+ "sensors": [
+  {
+   "count": 20,
+   "region": null,
+   "positions": null,
+   "indoor": 0,
+   "height": 1.5,
+   "data_mb": [
+    10,
+    30
+   ],
+   "power_dbm": 10.0,
+   "window_s": null,
+   "speed": 0.0
+  }
+ ],
+ "no_fly": [],
+ "notes": "Everything is behind concrete. One transmitting panel in the north wall."
+}

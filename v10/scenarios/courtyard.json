@@ -1,0 +1,147 @@
+{
+ "name": "courtyard",
+ "area": [
+  500,
+  500
+ ],
+ "duration_s": 100.0,
+ "slot_s": 2.5,
+ "wind": [
+  0.0,
+  0.0
+ ],
+ "fleet": {
+  "count": 3,
+  "start": [
+   20.0,
+   20.0
+  ],
+  "home": [
+   480.0,
+   480.0
+  ],
+  "home_radius": 40.0,
+  "altitude": [
+   40.0,
+   100.0
+  ],
+  "v_max": 20.0,
+  "climb_max": 4.0,
+  "a_max": 5.0,
+  "separation": 20.0,
+  "battery_kj": null,
+  "channels": 1
+ },
+ "radio": {
+  "ghz": 3.5,
+  "bandwidth_mhz": 0.18,
+  "noise_figure_db": 7.0,
+  "rx_gain_db": 0.0,
+  "rate_model": "nr"
+ },
+ "buildings": [
+  {
+   "x": 250,
+   "y": 208,
+   "w": 120,
+   "d": 26,
+   "h": 35,
+   "angle": 0,
+   "material": "concrete"
+  },
+  {
+   "x": 250,
+   "y": 292,
+   "w": 120,
+   "d": 26,
+   "h": 32,
+   "angle": 0,
+   "material": "concrete"
+  },
+  {
+   "x": 176,
+   "y": 250,
+   "w": 28,
+   "d": 110,
+   "h": 30,
+   "angle": 0,
+   "material": "concrete"
+  },
+  {
+   "x": 324,
+   "y": 250,
+   "w": 28,
+   "d": 110,
+   "h": 30,
+   "angle": 0,
+   "material": "concrete"
+  }
+ ],
+ "panels": [
+  {
+   "x": 250,
+   "y": 221.5,
+   "z": 38,
+   "facing": 90,
+   "tilt": -25,
+   "size": 1.2,
+   "bits": 2,
+   "mode": "reflect",
+   "host": null
+  }
+ ],
+ "sensors": [
+  {
+   "count": 24,
+   "region": [
+    20,
+    20,
+    480,
+    480
+   ],
+   "positions": null,
+   "indoor": null,
+   "height": 1.0,
+   "data_mb": [
+    2,
+    5
+   ],
+   "power_dbm": 10.0,
+   "window_s": 35,
+   "speed": 0.0
+  },
+  {
+   "count": 0,
+   "region": null,
+   "positions": [
+    [
+     215,
+     240
+    ],
+    [
+     235,
+     262
+    ],
+    [
+     262,
+     238
+    ],
+    [
+     285,
+     258
+    ]
+   ],
+   "indoor": null,
+   "height": 1.0,
+   "data_mb": [
+    2,
+    5
+   ],
+   "power_dbm": 10.0,
+   "window_s": 45,
+   "speed": 0.0
+  }
+ ],
+ "no_fly": [],
+ "notes": "Sensors inside a closed courtyard; a rooftop panel looks down into it (as in v8 and v9)."
+}

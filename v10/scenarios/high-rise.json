@@ -1,0 +1,191 @@
+{
+ "name": "high-rise",
+ "area": [
+  600,
+  600
+ ],
+ "duration_s": 150.0,
+ "slot_s": 2.5,
+ "wind": [
+  4,
+  2
+ ],
+ "fleet": {
+  "count": 4,
+  "start": [
+   30,
+   30
+  ],
+  "home": [
+   30,
+   570
+  ],
+  "home_radius": 40.0,
+  "altitude": [
+   40,
+   110
+  ],
+  "v_max": 20.0,
+  "climb_max": 4.0,
+  "a_max": 5.0,
+  "separation": 20.0,
+  "battery_kj": null,
+  "channels": 1
+ },
+ "radio": {
+  "ghz": 3.5,
+  "bandwidth_mhz": 1.0,
+  "noise_figure_db": 7.0,
+  "rx_gain_db": 0.0,
+  "rate_model": "nr"
+ },
+ "buildings": [
+  {
+   "x": 180,
+   "y": 180,
+   "w": 38,
+   "d": 38,
+   "h": 130,
+   "angle": 0.0,
+   "material": "coated_glass"
+  },
+  {
+   "x": 290,
+   "y": 170,
+   "w": 38,
+   "d": 38,
+   "h": 90,
+   "angle": 0.0,
+   "material": "coated_glass"
+  },
+  {
+   "x": 410,
+   "y": 190,
+   "w": 38,
+   "d": 38,
+   "h": 150,
+   "angle": 0.0,
+   "material": "coated_glass"
+  },
+  {
+   "x": 180,
+   "y": 300,
+   "w": 38,
+   "d": 38,
+   "h": 70,
+   "angle": 0.0,
+   "material": "coated_glass"
+  },
+  {
+   "x": 300,
+   "y": 300,
+   "w": 38,
+   "d": 38,
+   "h": 160,
+   "angle": 45,
+   "material": "coated_glass"
+  },
+  {
+   "x": 420,
+   "y": 310,
+   "w": 38,
+   "d": 38,
+   "h": 95,
+   "angle": 0.0,
+   "material": "coated_glass"
+  },
+  {
+   "x": 190,
+   "y": 420,
+   "w": 38,
+   "d": 38,
+   "h": 140,
+   "angle": 0.0,
+   "material": "coated_glass"
+  },
+  {
+   "x": 300,
+   "y": 430,
+   "w": 38,
+   "d": 38,
+   "h": 60,
+   "angle": 0.0,
+   "material": "coated_glass"
+  },
+  {
+   "x": 420,
+   "y": 430,
+   "w": 38,
+   "d": 38,
+   "h": 120,
+   "angle": 0.0,
+   "material": "coated_glass"
+  }
+ ],
+ "panels": [
+  {
+   "x": 290,
+   "y": 189.5,
+   "z": 45,
+   "facing": 90,
+   "tilt": -10,
+   "size": 1.2,
+   "bits": 2,
+   "mode": "reflect",
+   "host": null
+  },
+  {
+   "x": 420,
+   "y": 329.5,
+   "z": 45,
+   "facing": 90,
+   "tilt": -10,
+   "size": 1.2,
+   "bits": 2,
+   "mode": "reflect",
+   "host": null
+  },
+  {
+   "x": 209.5,
+   "y": 420,
+   "z": 45,
+   "facing": 0,
+   "tilt": -10,
+   "size": 1.2,
+   "bits": 2,
+   "mode": "reflect",
+   "host": null
+  }
+ ],
+ "sensors": [
+  {
+   "count": 30,
+   "region": [
+    120,
+    120,
+    480,
+    480
+   ],
+   "positions": null,
+   "indoor": null,
+   "height": 1.0,
+   "data_mb": [
+    6,
+    16
+   ],
+   "power_dbm": 10.0,
+   "window_s": 50,
+   "speed": 0.0
+  }
+ ],
+ "no_fly": [
+  {
+   "x": 520,
+   "y": 120,
+   "w": 90,
+   "d": 90,
+   "angle": 0.0
+  }
+ ],
+ "notes": "Towers up to 160 m: the drones fly between them, not over them. Wind and a no-fly zone."
+}

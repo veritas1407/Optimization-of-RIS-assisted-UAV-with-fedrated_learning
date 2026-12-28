@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;font:14px/1.4 system-ui,sans-serif;color:#22292e;background:#e9edf0}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#top{position:fixed;left:16px;top:14px;max-width:min(420px,calc(100% - 32px));pointer-events:none}
+h1{font-size:19px;margin:0 0 2px}p{margin:0;color:#4d565e}
+dl{display:grid;grid-template-columns:auto auto;gap:2px 14px;margin:10px 0 0;justify-content:start}
+dt{color:#4d565e}dd{margin:0;font-variant-numeric:tabular-nums;font-weight:600}
+#key{position:fixed;right:16px;top:14px;color:#4d565e;pointer-events:none}#key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#bar{position:fixed;left:16px;right:16px;bottom:14px;display:flex;gap:12px;align-items:center;background:#fff;padding:8px 12px;border-radius:8px}
+#t{flex:1;min-width:60px;accent-color:#0b7d70}button,select{font:inherit;min-height:32px;padding:2px 12px;border:1px solid #aab4bb;border-radius:6px;background:#fff;color:inherit}
+button{min-width:72px}#time{min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:640px){#key{top:auto;bottom:74px;right:auto;left:16px;display:flex;flex-wrap:wrap;gap:2px 12px}#top p{display:none}}
+</style>
+<canvas id="c" aria-label="3D replay of the mission"></canvas>
+<div id="top"><h1>__TITLE__</h1><p>__NOTES__</p><p id="msg"></p>
+<dl><dt>Data collected</dt><dd id="got"></dd><dt>Sensors finished</dt><dd id="done"></dd><dt>Flight energy</dt><dd id="kj"></dd></dl></div>
+<div id="key"><div><i style="background:#d98324"></i>sensor awake</div><div><i style="background:#b9c0c5"></i>asleep or too late</div><div><i style="background:#2f9e63"></i>finished</div><div><i style="background:#0e9f8e"></i>panel and its link</div></div>
+<div id="bar"><button id="play">Play</button><input id="t" type="range" min="0" value="0" aria-label="Mission time"><span id="time"></span>
+<select id="speed" aria-label="Replay speed"><option value="5">5x</option><option value="10" selected>10x</option><option value="20">20x</option></select></div>
+<script>window.MISSION=__DATA__</script>
+<script>__CODE__</script>
+</html>

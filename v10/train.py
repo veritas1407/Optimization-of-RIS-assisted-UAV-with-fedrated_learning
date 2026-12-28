@@ -1,97 +1,173 @@
-"""PPO on random scenarios, starting from the planner.
+"""Learning from what-if flights.
 
-Every iteration draws new scenarios. The planner flies each one first; its efficiency on that very
-mission is the price of energy, so reward = (bits - price x energy) / planner's bits is positive
-exactly when the policy beats the planner there. All drones share the reward; the critic sees all of
-them during training, the policy only its own view.
+Fly a mission. Rewind it to one moment, let ONE drone do something else for a few slots, and fly
+the rest again with the same fading. The difference in the result is what that change was worth.
+Thousands of such differences, collected on random scenarios, are the training data; the network
+learns to predict them. A second round repeats this around the policy learned in the first.
+
+The result of a flight is (bits - price x energy) / bits of the original flight, in percent, where
+the price of energy is the original flight's bits per joule: positive exactly when the changed
+flight is the more efficient one.
 """
 from __future__ import annotations
 
-import copy
 import json
 import time
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
 import torch
 
 from .env import World
-from .generate import split
-from .planner import Planner, PlannerParams, fly
-from .policy import Actor, Critic, Learned, rows
+from .generate import SIZES, random_scenario, split
+from .planner import HOLD, STYLES, Planner, fly
+from .policy import Advantage, Learned, observe
 
-GAMMA, LAM, CLIP = 0.995, 0.95, 0.2
+PAD = {"sen": 60, "dro": 6, "pan": 4, "obs": 6}
+CLIP = 15.0                        # percent; larger differences are cut off
 
 
-def rollout(w, pol, critic, seeds, price, ref_bits):
-    """One batch of missions flown with exploration. Returns training rows."""
+def finish(w, pol):
+    while w.slot < w.M:
+        w.step(pol(w))
+    return w.bits.sum(1), w.energy.sum(1)
+
+
+def what_if(scenarios, seeds, pol, rng, passes=12):
+    """Labels from ``passes`` changed flights of every mission around policy ``pol``."""
+    w = World(scenarios)
     w.reset(seeds)
-    steps, R, V, live = [], [], [], []
-    for _ in range(w.M):
-        run = w.slot < w.slots
-        cmd, o, sel, g, u = pol.act(w, sample=True)
-        sel = sel & run[:, None]
-        e, d = np.nonzero(sel)
-        t = rows(o, sel)
-        grp = torch.as_tensor(e)
-        ga, ua = torch.as_tensor(g[sel]), torch.as_tensor(u[sel])
-        with torch.no_grad():
-            lp, _ = pol.actor.evaluate(t, ga, ua)
-            v = critic(t, grp, w.E).numpy()
-        val = np.zeros((w.E, w.D), np.float32)
-        val[sel] = v
-        # when the shield flies the drone home, the drone's own choice had no effect
-        bits, energy, _ = w.step(cmd)
-        own = torch.as_tensor(~w.overridden[sel])
-        steps.append(dict(o=t, e=grp, d=torch.as_tensor(d), g=ga, u=ua, lp=lp, own=own))
-        R.append((bits - price * energy) / ref_bits * 10 * run)
-        V.append(val)
-        live.append(sel)
-    V, live = np.stack(V + [np.zeros_like(V[0])]), np.stack(live + [np.zeros_like(live[0])])
-    adv = np.zeros_like(V)
-    for i in range(w.M - 1, -1, -1):
-        nxt = live[i + 1]
-        delta = R[i][:, None] + GAMMA * V[i + 1] * nxt - V[i]
-        adv[i] = (delta + GAMMA * LAM * nxt * adv[i + 1]) * live[i]
-    for i, s in enumerate(steps):
-        e, d = s["e"].numpy(), s["d"].numpy()
-        s["adv"], s["ret"] = torch.as_tensor(adv[i][e, d]), torch.as_tensor((adv[i] + V[i])[e, d])
-    return steps
+    ar, snaps = np.arange(w.E), []
+    while w.slot < w.M:
+        snap = w.snapshot()
+        act = pol(w)
+        snaps.append((snap, pol.state()))
+        w.step(act)
+    b0, e0 = w.bits.sum(1), w.energy.sum(1)
+    price = b0 / e0
+    out = []
+    for t in rng.permutation(w.M)[:passes]:
+        snap, st = snaps[t]
+        w.restore(snap)
+        pol.set_state(snaps[t - 1][1]) if t else pol.start(w)
+        val, goal, free = pol.plan(w)
+        can = free & w.dmask & ~w.landed & ~w.overridden & (w.slot < w.slots)[:, None]
+        k = np.where(can, rng.random(can.shape), -1).argmax(1)
+        v = val[ar, k].copy()
+        e, q = np.nonzero(~free & (pol.goal >= 0))
+        v[e, pol.goal[e, q]] = 0                                # bound to another drone
+        order = np.argsort(-v, 1)
+        near = rng.integers(0, 6, w.E) if w.S >= 6 else np.zeros(w.E, int)
+        g = np.where(rng.random(w.E) < .75, order[ar, near], np.where(v > 0, rng.random(v.shape), -1).argmax(1))
+        m = np.where(rng.random(w.E) < .4, 0, rng.integers(1, HOLD + 1, w.E))
+        base = goal[ar, k]
+        g = np.where((m > 0) & (m < HOLD) & (rng.random(w.E) < .5) & (base >= 0), base, g)   # same target, other way
+        ok = can[ar, k] & ((v[ar, g] > 0) | (m == HOLD)) & ~((g == base) & (m == 0)) & (b0 > 0)
+        i = np.flatnonzero(ok)
+        if not len(i):
+            continue
+        o = observe(w, val, goal, ~free)
+        o = {x: y[i, k[i]] for x, y in o.items()}
+        pol.change(i, k[i], g[i], m[i])
+        net, pol.net = pol.net, None                          # no second change in the same slot
+        act = pol(w)
+        pol.net = net
+        w.step(act)
+        b, en = finish(w, pol)
+        y = 100 * ((b - price * en) / np.maximum(b0, 1))[i]
+        out.append(pack(o) | {"base": base[i], "goal": g[i], "style": m[i], "y": y.astype(np.float32)})
+    return {x: np.concatenate([p[x] for p in out]) for x in out[0]}
 
 
-def update(pol, critic, opt, steps, epochs=3, slots_per_batch=6, clip_grad=0.5, prox=None):
-    adv = torch.cat([s["adv"][s["own"]] for s in steps])
-    mean, std = adv.mean(), adv.std() + 1e-6
-    params = [p for g in opt.param_groups for p in g["params"]]
-    kls = []
-    for _ in range(epochs):
-        for idx in torch.randperm(len(steps)).split(slots_per_batch):
-            B = [steps[i] for i in idx if len(steps[i]["g"])]
-            if not B:
-                continue
-            o = {k: torch.cat([b["o"][k] for b in B]) for k in B[0]["o"]}
-            n = int(max(int(b["e"].max()) for b in B)) + 1
-            grp = torch.cat([b["e"] + i * n for i, b in enumerate(B)])
-            c = lambda k: torch.cat([b[k] for b in B])                            # noqa: E731
-            own = c("own").float()
-            lp, ent = pol.actor.evaluate(o, c("g"), c("u"))
-            ratio = (lp - c("lp")).clamp(-10, 10).exp()
-            a = (c("adv") - mean) / std
-            gain = torch.minimum(ratio * a, ratio.clamp(1 - CLIP, 1 + CLIP) * a)
-            m = own.sum().clamp(min=1)
-            v = critic(o, grp, n * len(B))
-            loss = -(gain * own).sum() / m - .003 * (ent * own).sum() / m \
-                + .5 * torch.nn.functional.smooth_l1_loss(v, c("ret"))
-            if prox is not None:
-                loss = loss + prox()
-            opt.zero_grad()
-            loss.backward()
-            torch.nn.utils.clip_grad_norm_(params, clip_grad)
-            opt.step()
-            kls.append(float((((ratio - 1) - ratio.log()) * own).sum() / m))
-        if np.mean(kls[-3:]) > .03:
-            break
-    return float(np.mean(kls))
+def pack(o):
+    """Pad every set to a fixed size and store in half precision."""
+    r = {}
+    for k, v in o.items():
+        n = PAD.get(k[:3])
+        if n is not None:
+            v = v[:, :n]
+            v = np.concatenate([v, np.zeros((len(v), n - v.shape[1]) + v.shape[2:], v.dtype)], 1)
+        r[k] = v if v.dtype == bool else v.astype(np.float16)
+    return r
+
+
+def _collect(a):
+    seed, minutes, path, passes, kw = a
+    torch.set_num_threads(1)
+    rng = np.random.default_rng([11, seed])
+    pol = Learned.load(path) if path else Learned()
+    parts, t0 = [], time.time()
+    while time.time() - t0 < minutes * 60:
+        start = int(rng.integers(0, 900_000))
+        pool = kw["pool"](rng) if "pool" in kw else [random_scenario(start + i, sizes=SIZES) for i in range(128)]
+        order = np.argsort([s.n_slots * 1000 + s.n_sensors for s in pool])
+        for c in range(0, len(pool), 32):
+            if time.time() - t0 >= minutes * 60:
+                break
+            parts.append(what_if([pool[i] for i in order[c:c + 32]], rng.integers(0, 2 ** 31, len(order[c:c + 32])),
+                                 pol, rng, passes))
+    return {k: np.concatenate([p[k] for p in parts]) for k in parts[0]}
+
+
+def collect(minutes, policy=None, seed=0, workers=4, passes=12, **kw):
+    """What-if data collected for ``minutes`` on every worker."""
+    with ProcessPoolExecutor(workers) as ex:
+        R = list(ex.map(_collect, [(seed * 1000 + i, minutes, policy, passes, kw) for i in range(workers)]))
+    return {k: np.concatenate([r[k] for r in R]) for k in R[0]}
+
+
+def batch(data, idx):
+    f = lambda v: torch.as_tensor(v[idx].astype(np.float32) if v.dtype == np.float16 else v[idx])  # noqa: E731
+    o = {k: f(v) for k, v in data.items() if k not in ("base", "goal", "style", "y")}
+    ns = int(torch.nonzero(o["sen_m"].any(0)).max()) + 1
+    o["sen"], o["sen_m"] = o["sen"][:, :ns], o["sen_m"][:, :ns]
+    base = f(data["base"])
+    base = torch.where(base < ns, base, -1)
+    return o, base, f(data["goal"]), f(data["style"]), f(data["y"]).clamp(-CLIP, CLIP)
+
+
+def predict(net, o, base, goal, style):
+    q, hold = net(o, base)
+    s = style.clamp(max=len(STYLES) - 1)
+    g = goal.clamp(max=q.shape[1] - 1)
+    return torch.where(style == HOLD, hold, q[torch.arange(len(g)), g, s])
+
+
+def fit(net, data, steps=None, epochs=8, lr=1e-3, size=512, rng=None, idx=None, on_grad=None, opt=None):
+    """Regression on the labels. Returns the mean squared error of the last tenth."""
+    rng = rng or np.random.default_rng(0)
+    idx = np.arange(len(data["y"])) if idx is None else idx
+    steps = steps or max(1, epochs * len(idx) // size)
+    opt = opt or torch.optim.AdamW(net.parameters(), lr=lr, weight_decay=1e-3)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, lr, total_steps=steps + 1, pct_start=.1)
+    err = []
+    net.train()
+    for _ in range(steps):
+        o, base, g, m, y = batch(data, np.sort(rng.choice(idx, min(size, len(idx)), replace=False)))
+        loss = ((predict(net, o, base, g, m) - y) ** 2).mean()
+        opt.zero_grad()
+        loss.backward()
+        if on_grad:
+            on_grad(net)
+        torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
+        opt.step()
+        sched.step()
+        err.append(float(loss.detach()))
+    net.eval()
+    return float(np.mean(err[-max(1, steps // 10):]))
+
+
+@torch.no_grad()
+def explained(net, data, idx, size=2048):
+    """Share of the labels' variance the network predicts on rows it has not seen."""
+    p, t = [], []
+    for c in range(0, len(idx), size):
+        o, base, g, m, y = batch(data, idx[c:c + size])
+        p.append(predict(net, o, base, g, m))
+        t.append(y)
+    p, t = torch.cat(p), torch.cat(t)
+    return float(1 - ((p - t) ** 2).mean() / t.var())
 
 
 def gain_over(res, ref):
@@ -99,46 +175,32 @@ def gain_over(res, ref):
     return float(np.exp(np.mean(np.log(res["bits_per_joule"] / ref["bits_per_joule"]))) - 1)
 
 
-def train(out, seed=0, iterations=150, batch=48, lr=5e-4, dim=64, minutes=None, kinds=None,
-          start=None, log_every=10, val_n=60):
+def choose_margin(net, params=None, n=100, start=5000, margins=(.1, .2, .4, .7, 1.0, 1.5)):
+    """Smallest predicted gain worth acting on, chosen on validation scenarios."""
+    sc = split("val", n, start)
+    w = World(sc)
+    ref = fly(w, Planner(params), np.arange(n))
+    g = {m: gain_over(fly(w, Learned(net, params, m), np.arange(n)), ref) for m in margins}
+    best = max(g, key=g.get)
+    return best, g
+
+
+def _fit_seed(a):
+    path, seed, epochs, dim, out, start = a
+    torch.set_num_threads(1)
     torch.manual_seed(seed)
-    rng = np.random.default_rng([5, seed])
-    params = PlannerParams.tuned()
-    planner = Planner(params)
-    pol = start or Learned(Actor(dim), params)
-    critic = Critic(dim)
-    opt = torch.optim.Adam([{"params": pol.actor.parameters(), "lr": lr},
-                            {"params": critic.parameters(), "lr": 2 * lr}], eps=1e-5)
-    val = World(split("val", val_n, 5000))
-    vs = np.arange(val_n)
-    ref = fly(val, planner, vs)
-    best, best_state, hist, t0 = gain_over(fly(val, pol, vs), ref), copy.deepcopy(pol.actor.state_dict()), [], time.time()
-    hist.append({"iteration": 0, "val_gain": best})
-    for it in range(1, iterations + 1):
-        share = max(it / iterations, 0 if minutes is None else (time.time() - t0) / 60 / minutes)
-        for g, b in zip(opt.param_groups, (lr, 2 * lr)):
-            g["lr"] = b * max(1 - share, .1)
-        w = World(split("train", batch, int(rng.integers(0, 900_000))))
-        seeds = rng.integers(0, 2 ** 31, batch)
-        r0 = fly(w, planner, seeds)
-        bits0 = np.maximum(r0["delivered"] * w.data.sum(1), 1)
-        steps = rollout(w, pol, critic, seeds, r0["bits_per_joule"], bits0)
-        flown = gain_over(w.results(), r0)
-        kl = update(pol, critic, opt, steps)
-        last = it == iterations or share >= 1
-        rec = {"iteration": it, "train_gain": flown, "kl": kl, "minutes": (time.time() - t0) / 60}
-        if it % log_every == 0 or last:
-            rec["val_gain"] = gain_over(fly(val, pol, vs), ref)
-            if rec["val_gain"] > best:
-                best, best_state = rec["val_gain"], copy.deepcopy(pol.actor.state_dict())
-            print(json.dumps({k: round(v, 4) for k, v in rec.items()}), flush=True)
-        hist.append(rec)
-        if last:
-            break
-    pol.actor.load_state_dict(best_state)
-    out = Path(out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    pol.save(out)
-    out.with_suffix(".json").write_text(json.dumps({"seed": seed, "best_val_gain": best, "batch": batch,
-                                                    "history": hist}, indent=0))
-    return pol, best
+    data = dict(np.load(path)) if str(path).endswith(".npz") else path
+    rng = np.random.default_rng([3, seed])
+    n = len(data["y"])
+    cut = int(.95 * n)                                        # the last 5 % are other scenarios
+    net = Advantage(dim)
+    if start:
+        net.load_state_dict(torch.load(start, weights_only=True)["net"])
+    mse = fit(net, data, epochs=epochs, rng=rng, idx=np.arange(cut))
+    r2 = explained(net, data, np.arange(cut, n))
+    margin, tried = choose_margin(net)
+    Learned(net, margin=margin).save(out)
+    info = {"seed": seed, "labels": cut, "epochs": epochs, "train_mse": mse, "explained_variance": r2,
+            "margin": margin, "validation_gain": tried}
+    Path(out).with_suffix(".json").write_text(json.dumps(info, indent=1))
+    return info

@@ -47,10 +47,17 @@ def scores(w, P: PlannerParams):
     return val * np.where(awake, 1.0, P.waiting)[:, None] * alive[:, None] * w.dmask[..., None]
 
 
-def assign(val):
-    """Targets (E, D), chosen drone by drone without repeats; -1 = none left."""
+def assign(val, fixed=None):
+    """Targets (E, D), chosen drone by drone without repeats; -1 = none left.
+
+    ``fixed`` (E, D): targets already committed to (-1 = free); the other drones avoid them."""
     E, D, S = val.shape
     val = val.copy()
+    if fixed is not None:
+        e, k = np.nonzero(fixed >= 0)
+        val[e, :, fixed[e, k]] = 0
+        val[e, k] = 0
+        val[e, k, fixed[e, k]] = 1
     goal = np.full((E, D), -1)
     ar = np.arange(E)
     for k in range(D):
@@ -61,7 +68,13 @@ def assign(val):
     return goal
 
 
-def fly_to(w, goal, P: PlannerParams):
+# ways of flying to a target: (speed, orbit, height); None = the planner's own value
+STYLES = {"planner": (None, None, None), "low": (None, None, 0.1), "low and tight": (None, 15.0, 0.0),
+          "fast": (19.0, None, None), "wide": (None, 130.0, 1.0)}
+HOLD = len(STYLES)                 # circle at the present place instead of going to the target
+
+
+def fly_to(w, goal, P: PlannerParams, style=None):
     """Velocity command that flies to the target sensors and circles them; home if no target."""
     ar = np.arange(w.E)[:, None]
     g = np.maximum(goal, 0)
@@ -71,10 +84,23 @@ def fly_to(w, goal, P: PlannerParams):
     d = np.linalg.norm(to, axis=-1, keepdims=True)
     unit = to / np.maximum(d, 1e-6)
     cruise = ph.V_CRUISE
-    speed = np.clip(d / (2 * w.dt[:, None, None]), cruise, max(P.speed, cruise))
+    top, orbit, height = P.speed, P.orbit, P.height
+    if style is not None:
+        T = np.array([[p if v is None else v for v, p in zip(r, (P.speed, P.orbit, P.height))]
+                      for r in STYLES.values()] + [[P.speed, P.orbit, P.height]], np.float32)
+        top, orbit, height = T[style, 0][..., None], T[style, 1][..., None], T[style, 2]
+    speed = np.clip(d / (2 * w.dt[:, None, None]), cruise, np.maximum(top, cruise))
     circle = np.stack([-unit[..., 1], unit[..., 0]], -1)
-    v = np.where(d > P.orbit, unit * speed, circle * cruise)
-    z = w.alt[:, None, 0] + P.height * (w.alt[:, None, 1] - w.alt[:, None, 0])
+    v = np.where(d > orbit, unit * speed, circle * cruise)
+    if style is not None:                     # hold: turn left on a circle of about 30 m
+        now = w.vel[..., :2]
+        n = np.linalg.norm(now, axis=-1, keepdims=True)
+        now = np.where(n > 1, now / np.maximum(n, 1e-6), [1.0, 0.0])
+        a = cruise * w.dt / 30.0
+        c, s = np.cos(a)[:, None], np.sin(a)[:, None]
+        turn = np.stack([c * now[..., 0] - s * now[..., 1], s * now[..., 0] + c * now[..., 1]], -1)
+        v = np.where((style == HOLD)[..., None], turn * cruise, v)
+    z = w.alt[:, None, 0] + height * (w.alt[:, None, 1] - w.alt[:, None, 0])
     vz = (z - w.pos[..., 2]) / w.dt[:, None]
     return np.concatenate([v, vz[..., None]], -1).astype(np.float32)
 

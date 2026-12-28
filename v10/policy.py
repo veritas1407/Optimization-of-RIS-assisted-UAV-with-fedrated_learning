@@ -1,45 +1,37 @@
-"""One policy for any number of drones, sensors and panels.
+"""One policy for any number of drones, sensors and panels: the planner plus learned corrections.
 
 Every drone looks at a set of things: sensors, other drones, panels and the nearest obstacles. Each
 is turned into a vector and combined by attention, so neither their number nor their order matters.
-The policy corrects the planner instead of starting from nothing:
-  * which sensor to head for: the planner's value of each sensor plus a learned term;
-  * how to fly there: the planner's velocity plus a learned change of up to 8 m/s (3 m/s vertical).
-Before training both corrections are zero and the policy flies like the planner. (One difference: once
-every useful sensor has a drone, a spare drone helps out instead of going home.)
+From that the network predicts, in percent of the mission's result, what would change if this drone
+left the planner's choice for the next ``COMMIT`` slots and did something else: headed for another
+sensor, flew lower, faster or wider, or held its place. The policy follows the planner unless a
+change is predicted to pay. The drones share these predictions the way they already share their
+targets: in every slot, the most promising change of all drones is made.
 """
 from __future__ import annotations
+
+from dataclasses import asdict
 
 import numpy as np
 import torch
 import torch.nn as nn
 
 from . import physics as ph
-from .planner import PlannerParams, assign, fly_to, scores
+from .planner import HOLD, STYLES, PlannerParams, assign, fly_to, scores
 
 SCALE = 200.0
 N_OBST = 6
-PRIOR = 6.0                        # sharpness of the planner's preference
-TAKEN = 0.02                       # value left to a sensor another drone already heads for
-DV = np.array([8.0, 8.0, 3.0], np.float32)
-F_EGO, F_SEN, F_DRONE, F_PANEL, F_OBST = 19, 20, 8, 10, 9
+COMMIT = 6                         # slots a change is kept for
+F_EGO, F_SEN, F_DRONE, F_PANEL, F_OBST = 20, 20, 9, 10, 9
 
 
-def observe(w, P: PlannerParams):
-    """Everything the policy sees, as arrays (E, D, ...), plus the planner's preference."""
+def observe(w, val, goal, committed):
+    """Everything the policy sees, as arrays (E, D, ...).
+
+    ``val``: the planner's scores, ``goal``: the present targets, ``committed``: drones bound by a change."""
     E, D, S = w.E, w.D, w.S
     t, T = (w.slot * w.dt)[:, None], w.T[:, None]
-    val = scores(w, P)
-    goal = assign(val)
-    seq = val.copy()                                        # what each drone saw when it chose
-    ar = np.arange(E)
-    for k in range(D - 1):
-        ok = goal[:, k] >= 0
-        seq[ar[ok], k + 1:, goal[ok, k]] *= TAKEN
     alive = val > 0
-    top = np.maximum(seq.max(-1, keepdims=True), 1e-9)
-    prior = np.where(alive, PRIOR * np.log(np.maximum(seq / top, 1e-6)), -1e9)
-
     pos, vel = w.pos, w.vel
     home = w.home - pos[..., :2]
     dh = np.linalg.norm(home, axis=-1)
@@ -56,7 +48,7 @@ def observe(w, P: PlannerParams):
         w.wind[:, None, 0] / 10 * o, w.wind[:, None, 1] / 10 * o, np.log10(w.ghz)[:, None] * o,
         w.channels[:, None] / 2 * o, w.nd[:, None] / 6 * o,
         ((w.left * w.smask).sum(1) / np.maximum(w.data.sum(1), 1))[:, None] * o,
-        w.v_max[:, None] / 20 * o, w.dt[:, None] / 2.5 * o], -1)
+        w.v_max[:, None] / 20 * o, w.dt[:, None] / 2.5 * o, goal >= 0], -1)
 
     rel = w.sen[:, None, :, :2] - pos[:, :, None, :2]
     d = np.linalg.norm(rel, axis=-1)
@@ -68,13 +60,15 @@ def observe(w, P: PlannerParams):
     order = np.sort(pair, axis=1)
     other = np.where(pair <= order[:, :1], order[:, 1:2] if D > 1 else np.inf, order[:, :1])
     me = np.arange(D)[None, :, None]
+    aimed = (np.arange(S) == goal[..., None]) & (goal[..., None] >= 0)
+    others = (aimed.sum(1, keepdims=True) - aimed) > 0
     sen = np.stack([
         rel[..., 0] / SCALE, rel[..., 1] / SCALE, d / SCALE, b(w.left / np.maximum(w.data, 1)),
         b(w.left / np.maximum(w.data.max(1), 1)[:, None]), b(w.w0 <= t),
         b(np.clip(w.w0 - t, 0, None) / T), b(np.clip(w.w1 - np.maximum(t, w.w0), 0, None) / T),
         np.minimum(w.ob_db.transpose(0, 2, 1), 80) / 40, slots(w.r_dir), slots(w.r_best), b(w.hard),
-        np.clip(np.log(np.maximum(val, 1e-4)) / 4, -2, 1), np.maximum(prior, -20) / 10,
-        np.arange(S) == goal[..., None],
+        np.clip(np.log(np.maximum(val, 1e-4)) / 4, -2, 1), (np.arange(S) == goal[..., None]) & (goal[..., None] >= 0),
+        others & alive,
         np.minimum(other / SCALE, 4), b(w.last_drone) == me, (b(w.last_drone) >= 0) & (b(w.last_drone) != me),
         b(w.sen_v[..., 0]) / 10, b(w.sen_v[..., 1]) / 10], -1)
 
@@ -82,7 +76,8 @@ def observe(w, P: PlannerParams):
     dd = np.linalg.norm(dr[..., :2], axis=-1)
     dv = np.broadcast_to(vel[:, None], dr.shape)
     dro = np.concatenate([dr[..., :2] / SCALE, dr[..., 2:] / 50, dd[..., None] / SCALE, dv / 20,
-                          np.broadcast_to(w.landed[:, None, :, None], dd.shape + (1,))], -1)
+                          np.broadcast_to(w.landed[:, None, :, None], dd.shape + (1,)),
+                          np.broadcast_to(committed[:, None, :, None], dd.shape + (1,))], -1)
     dro_m = np.broadcast_to(w.dmask[:, None], dd.shape) & ~np.eye(D, dtype=bool)
 
     pr = w.pan[:, None] - pos[:, :, None]
@@ -108,7 +103,7 @@ def observe(w, P: PlannerParams):
     obs_m = np.isfinite(bd[ae, ad, near])
     f = lambda x: np.nan_to_num(np.asarray(x, np.float32), posinf=4, neginf=-4)  # noqa: E731
     return {"ego": f(ego), "sen": f(sen), "dro": f(dro), "pan": f(pan), "obs": f(obs),
-            "sen_m": alive, "dro_m": dro_m, "pan_m": pan_m, "obs_m": obs_m, "prior": prior.astype(np.float32)}
+            "sen_m": alive, "dro_m": dro_m, "pan_m": pan_m, "obs_m": obs_m}
 
 
 def mlp(*sizes):
@@ -154,96 +149,107 @@ class Encoder(nn.Module):
         return x, sen
 
 
-class Actor(nn.Module):
+class Advantage(nn.Module):
+    """Predicted change, in percent, of every option of every drone."""
+
     def __init__(self, dim=64):
         super().__init__()
         self.enc = Encoder(dim)
-        self.pick = mlp(2 * dim, dim, 1)
-        self.fly = mlp(2 * dim + 3, dim, 3)
-        self.log_std = nn.Parameter(torch.full((3,), -1.6))
-        for m in (self.pick[-1], self.fly[-1]):
+        self.go = mlp(2 * dim, dim, len(STYLES))         # to a sensor, in one of the ways of flying
+        self.hold = mlp(dim, dim, 1)
+        for m in (self.go[-1], self.hold[-1]):
             nn.init.zeros_(m.weight)
             nn.init.zeros_(m.bias)
 
-    def logits(self, o):
+    def forward(self, o, base):
+        """``base``: present target of each row (-1 = none). Returns (n, S, styles) and (n,)."""
         x, sen = self.enc(o)
-        z = self.pick(torch.cat([sen, x[:, None].expand_as(sen)], -1)).squeeze(-1)
-        z = (5 * torch.tanh(z / 5) + o["prior"]).masked_fill(~o["sen_m"], -1e9)
-        return x, sen, z
-
-    def velocity(self, x, sen, o, goal):
-        """Mean of the velocity change (before tanh), given the chosen sensor."""
-        i = torch.arange(len(goal))
-        g = goal.clamp(min=0)
-        has = (goal >= 0).float()[:, None]
-        return self.fly(torch.cat([x, sen[i, g] * has, o["sen"][i, g, :3] * has], -1))
-
-    def evaluate(self, o, goal, u):
-        x, sen, z = self.logits(o)
-        none = goal < 0
-        lp = z.log_softmax(-1)
-        i = torch.arange(len(goal))
-        pick = lp[i, goal.clamp(min=0)].masked_fill(none, 0.0)
-        ent = -(lp.exp() * lp.clamp(min=-50)).sum(-1).masked_fill(none, 0.0)
-        g = torch.distributions.Normal(self.velocity(x, sen, o, goal), self.log_std.clamp(-3, 0).exp())
-        return pick + g.log_prob(u).sum(-1), ent + g.entropy().sum(-1)
-
-
-class Critic(nn.Module):
-    """Value of the mission as seen by each drone, knowing all drones (training only)."""
-
-    def __init__(self, dim=64):
-        super().__init__()
-        self.enc = Encoder(dim)
-        self.v = mlp(2 * dim, dim, 1)
-
-    def forward(self, o, group, n_groups):
-        x, _ = self.enc(o)
-        total = torch.zeros(n_groups, x.shape[1]).index_add(0, group, x)
-        count = torch.zeros(n_groups).index_add(0, group, torch.ones(len(x)))
-        return self.v(torch.cat([x, (total / count.clamp(min=1)[:, None])[group]], -1)).squeeze(-1)
+        q = self.go(torch.cat([sen, x[:, None].expand_as(sen)], -1))
+        stay = q[torch.arange(len(q)), base.clamp(min=0), 0] * (base >= 0)       # changing nothing = 0
+        return q - stay[:, None, None], self.hold(x).squeeze(-1) - stay
 
 
 def rows(o, sel):
-    """Rows of the flying drones as tensors."""
+    """Rows of the selected drones as tensors."""
     return {k: torch.as_tensor(v[sel]) for k, v in o.items()}
 
 
 class Learned:
     name = "learned"
 
-    def __init__(self, actor: Actor, params: PlannerParams | None = None):
-        self.actor, self.p = actor, params or PlannerParams.tuned()
+    def __init__(self, net=None, params: PlannerParams | None = None, margin=0.3):
+        self.net, self.p, self.margin = net, params or PlannerParams.tuned(), margin
+        self.flight = None
+
+    # what the drones have agreed on: target, way of flying, slots left
+    def start(self, w):
+        self.flight = w.flight
+        self.goal = np.full((w.E, w.D), -1)
+        self.style = np.zeros((w.E, w.D), int)
+        self.left = np.zeros((w.E, w.D), int)
+
+    def state(self):
+        return self.goal.copy(), self.style.copy(), self.left.copy()
+
+    def set_state(self, s):
+        self.goal, self.style, self.left = (x.copy() for x in s)
+
+    def plan(self, w):
+        """Scores and targets with the present agreements."""
+        if self.flight != w.flight:
+            self.start(w)
+        val = scores(w, self.p)
+        gone = np.take_along_axis(val, np.maximum(self.goal, 0)[..., None], 2)[..., 0] <= 0
+        self.left[(self.style != HOLD) & gone] = 0            # target finished, too late, or drone down
+        free = self.left <= 0
+        self.goal[free], self.style[free] = -1, 0
+        v = np.where((self.style == HOLD)[..., None], 0, val)
+        return val, assign(v, np.where(free, -1, self.goal)), free
+
+    def change(self, e, k, g, m):
+        """Drone k of mission e does (g, m) from now on. Arrays of equal length."""
+        self.goal[e, k], self.style[e, k], self.left[e, k] = np.where(m == HOLD, -1, g), m, COMMIT
+
+    def command(self, w, goal):
+        self.left -= 1
+        return fly_to(w, goal, self.p, self.style)
+
+    @torch.no_grad()
+    def __call__(self, w):
+        val, goal, free = self.plan(w)
+        if self.net is None:
+            return self.command(w, goal)
+        sel = free & w.dmask & ~w.landed & ~w.overridden & (w.slot < w.slots)[:, None]
+        if sel.any():
+            o = rows(observe(w, val, goal, ~free), sel)
+            q, hold = self.net(o, torch.as_tensor(goal[sel]))
+            taken = np.zeros((w.E, w.S), bool)
+            e, k = np.nonzero(~free & (self.goal >= 0))
+            taken[e, self.goal[e, k]] = True
+            q = q.masked_fill(~o["sen_m"][..., None], -1e9).numpy()
+            n, E_, D_ = len(q), *np.nonzero(sel)
+            q[taken[E_]] = -1e9
+            flat = np.concatenate([q.reshape(n, -1), hold.numpy()[:, None]], 1)
+            best = np.full((w.E, w.D), -1e9, np.float32)
+            pick = np.zeros((w.E, w.D), int)
+            best[sel], pick[sel] = flat.max(1), flat.argmax(1)
+            k = best.argmax(1)
+            e = np.flatnonzero(best[np.arange(w.E), k] > self.margin)
+            if len(e):
+                k = k[e]
+                j, ns = pick[e, k], len(STYLES)
+                is_hold = j == w.S * ns
+                self.change(e, k, np.where(is_hold, -1, j // ns), np.where(is_hold, HOLD, j % ns))
+                val, goal, free = self.plan(w)
+        return self.command(w, goal)
 
     @staticmethod
     def load(path) -> "Learned":
-        ck = torch.load(path, weights_only=True)
-        a = Actor(ck["dim"])
-        a.load_state_dict(ck["actor"])
-        return Learned(a.eval(), PlannerParams(**ck["planner"]))
+        c = torch.load(path, weights_only=True)
+        net = Advantage(c["dim"])
+        net.load_state_dict(c["net"])
+        return Learned(net.eval(), PlannerParams(**c["planner"]), c["margin"])
 
     def save(self, path) -> None:
-        from dataclasses import asdict
-        torch.save({"dim": self.actor.pick[0].in_features // 2,
-                    "actor": self.actor.state_dict(), "planner": asdict(self.p)}, path)
-
-    @torch.no_grad()
-    def act(self, w, sample=False):
-        """Command plus what training needs to remember."""
-        o = observe(w, self.p)
-        sel = w.dmask & ~w.landed
-        t = rows(o, sel)
-        x, sen, z = self.actor.logits(t)
-        none = ~t["sen_m"].any(-1)
-        goal = torch.distributions.Categorical(logits=z).sample() if sample else z.argmax(-1)
-        goal = goal.masked_fill(none, -1)
-        u = self.actor.velocity(x, sen, t, goal)
-        if sample:
-            u = u + self.actor.log_std.clamp(-3, 0).exp() * torch.randn_like(u)
-        g, du = np.full((w.E, w.D), -1), np.zeros((w.E, w.D, 3), np.float32)
-        g[sel], du[sel] = goal.numpy(), u.numpy()
-        cmd = fly_to(w, g, self.p) + np.tanh(du) * DV
-        return cmd, o, sel, g, du
-
-    def __call__(self, w):
-        return self.act(w)[0]
+        torch.save({"dim": self.net.hold[0].in_features, "net": self.net.state_dict(), "planner": asdict(self.p),
+                    "margin": float(self.margin)}, path)
