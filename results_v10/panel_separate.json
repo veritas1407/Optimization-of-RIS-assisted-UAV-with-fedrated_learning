@@ -1,0 +1,6311 @@
+{
+"summary": {
+"nothing": {
+"collected": 0.6795396804215627,
+"collected_points": [
+0.0,
+0.0,
+0.0
+],
+"shadowed": 0.39272870847054403,
+"shadowed_points": [
+0.0,
+0.0,
+0.0
+],
+"bits_per_joule_percent": [
+0.0,
+0.0,
+0.0
+]
+},
+"optimised": {
+"collected": 0.7109897502885837,
+"collected_points": [
+3.1450069867021058,
+2.548251812769084,
+3.8396300185145114
+],
+"shadowed": 0.5487545087720312,
+"shadowed_points": [
+15.602580030148717,
+12.157641631878944,
+19.354195334728356
+],
+"bits_per_joule_percent": [
+5.458728173941263,
+4.2542623122032275,
+6.905118526907428
+]
+},
+"random place, best angle": {
+"collected": 0.6914922197786812,
+"collected_points": [
+1.1952539357118555,
+0.8715300437476561,
+1.5793099515177877
+],
+"shadowed": 0.42509423258423246,
+"shadowed_points": [
+3.236552411368838,
+1.8349047103877094,
+4.9771529531427605
+],
+"bits_per_joule_percent": [
+2.0717993695414716,
+1.4335186100458142,
+2.8584537315290426
+]
+},
+"best place, random angle": {
+"collected": 0.6994334776973915,
+"collected_points": [
+1.9893797275828835,
+1.5073426931390963,
+2.575063839428953
+],
+"shadowed": 0.48384408538479773,
+"shadowed_points": [
+9.11153769142537,
+6.496341845803198,
+12.001979504356898
+],
+"bits_per_joule_percent": [
+3.5642610584014633,
+2.6078449718812236,
+4.737607430714408
+]
+},
+"optimised, flat on the wall": {
+"collected": 0.7077964764813579,
+"collected_points": [
+2.8256796059795177,
+2.278627228563516,
+3.4566413958484987
+],
+"shadowed": 0.5284754813479984,
+"shadowed_points": [
+13.574677287745438,
+10.513882646766337,
+16.916135000369
+],
+"bits_per_joule_percent": [
+4.951903386892176,
+3.8477224996124937,
+6.240475712244953
+]
+},
+"rule of thumb": {
+"collected": 0.7049873223992458,
+"collected_points": [
+2.544764197768308,
+2.0412953177955693,
+3.1025147286971646
+],
+"shadowed": 0.5190359342324748,
+"shadowed_points": [
+12.630722576193063,
+9.610275958868819,
+15.833776806964545
+],
+"bits_per_joule_percent": [
+4.5391445730934565,
+3.530205978799672,
+5.681437648068766
+]
+}
+},
+"raw": [
+{
+"scenario": "courtyard-2000001",
+"results": {
+"nothing": {
+"bits_per_joule": 5023.665865282462,
+"delivered": 0.8456638995020533,
+"hard_delivered": 0.5583054931317434,
+"energy_kj": 34.346956578572595
+},
+"optimised": {
+"bits_per_joule": 5277.444603487995,
+"delivered": 0.8885954170045952,
+"hard_delivered": 0.8281268209223831,
+"energy_kj": 34.36323803202311
+},
+"random place, best angle": {
+"bits_per_joule": 5026.104646587953,
+"delivered": 0.8460733286348181,
+"hard_delivered": 0.5596745866022476,
+"energy_kj": 34.346956578572595
+},
+"best place, random angle": {
+"bits_per_joule": 5031.155027931769,
+"delivered": 0.8469476757002218,
+"hard_delivered": 0.5583108646757956,
+"energy_kj": 34.346956578572595
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 5277.444603487995,
+"delivered": 0.8885954170045952,
+"hard_delivered": 0.8281268209223831,
+"energy_kj": 34.36323803202311
+},
+"rule of thumb": {
+"bits_per_joule": 5045.770708368392,
+"delivered": 0.849212708661287,
+"hard_delivered": 0.5827995785157997,
+"energy_kj": 34.33207981872558
+}
+}
+},
+{
+"scenario": "streets-2000002",
+"results": {
+"nothing": {
+"bits_per_joule": 2784.557912938365,
+"delivered": 0.8983063804830457,
+"hard_delivered": NaN,
+"energy_kj": 52.5006754582723
+},
+"optimised": {
+"bits_per_joule": 2816.1788996243513,
+"delivered": 0.9081658860735695,
+"hard_delivered": NaN,
+"energy_kj": 52.47464800516764
+},
+"random place, best angle": {
+"bits_per_joule": 2783.6818750461052,
+"delivered": 0.89748609059366,
+"hard_delivered": NaN,
+"energy_kj": 52.47036734644572
+},
+"best place, random angle": {
+"bits_per_joule": 2828.6995467623697,
+"delivered": 0.9114390723301303,
+"hard_delivered": NaN,
+"energy_kj": 52.42849439748128
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 2841.524236276267,
+"delivered": 0.9152085557450135,
+"hard_delivered": NaN,
+"energy_kj": 52.41981908289591
+},
+"rule of thumb": {
+"bits_per_joule": 2790.906437622469,
+"delivered": 0.9026474619045106,
+"hard_delivered": NaN,
+"energy_kj": 52.63127382914225
+}
+}
+},
+{
+"scenario": "campus-2000003",
+"results": {
+"nothing": {
+"bits_per_joule": 1993329.8623837961,
+"delivered": 0.47066249875784943,
+"hard_delivered": 4.362850383035654e-08,
+"energy_kj": 14.325293366750081
+},
+"optimised": {
+"bits_per_joule": 2804696.209801902,
+"delivered": 0.681738410990345,
+"hard_delivered": 0.702032120401798,
+"energy_kj": 14.808233442942303
+},
+"random place, best angle": {
+"bits_per_joule": 2484642.945906055,
+"delivered": 0.6245859124809657,
+"hard_delivered": 0.480754332449798,
+"energy_kj": 15.312052890777588
+},
+"best place, random angle": {
+"bits_per_joule": 2863567.3256171485,
+"delivered": 0.6835021119018547,
+"hard_delivered": 0.5253905921938666,
+"energy_kj": 14.554241958618164
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 2907823.3754930613,
+"delivered": 0.7058777370512629,
+"hard_delivered": 0.6255442116608307,
+"energy_kj": 14.800969020843505
+},
+"rule of thumb": {
+"bits_per_joule": 2745641.8270480707,
+"delivered": 0.6811899485845712,
+"hard_delivered": 0.5388578640937389,
+"energy_kj": 15.120212445576987
+}
+}
+},
+{
+"scenario": "courtyard-2000006",
+"results": {
+"nothing": {
+"bits_per_joule": 13278.608362103118,
+"delivered": 0.892382822100671,
+"hard_delivered": 0.8830826577906118,
+"energy_kj": 36.480673556009926
+},
+"optimised": {
+"bits_per_joule": 13497.22237814551,
+"delivered": 0.9051800321188131,
+"hard_delivered": 0.9374058828141864,
+"energy_kj": 36.407624707539874
+},
+"random place, best angle": {
+"bits_per_joule": 13386.25705364878,
+"delivered": 0.90017145407112,
+"hard_delivered": 0.9275125904713688,
+"energy_kj": 36.50356234741211
+},
+"best place, random angle": {
+"bits_per_joule": 13278.60836213791,
+"delivered": 0.8923828220830616,
+"hard_delivered": 0.883082657745995,
+"energy_kj": 36.480673556009926
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 13497.22237814551,
+"delivered": 0.9051800321188131,
+"hard_delivered": 0.9374058828141864,
+"energy_kj": 36.407624707539874
+},
+"rule of thumb": {
+"bits_per_joule": 13508.061408095933,
+"delivered": 0.9059890910147228,
+"hard_delivered": 0.9221128383903666,
+"energy_kj": 36.41364588165283
+}
+}
+},
+{
+"scenario": "streets-2000007",
+"results": {
+"nothing": {
+"bits_per_joule": 127432.34234555103,
+"delivered": 0.7105355262991043,
+"hard_delivered": NaN,
+"energy_kj": 10.968148057301839
+},
+"optimised": {
+"bits_per_joule": 133393.12658736567,
+"delivered": 0.7420006810984914,
+"hard_delivered": NaN,
+"energy_kj": 10.970231801350913
+},
+"random place, best angle": {
+"bits_per_joule": 128399.14558468753,
+"delivered": 0.7160309361638814,
+"hard_delivered": NaN,
+"energy_kj": 10.977848131815591
+},
+"best place, random angle": {
+"bits_per_joule": 132563.82579947237,
+"delivered": 0.737856608440501,
+"hard_delivered": NaN,
+"energy_kj": 10.964471448262534
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 131143.58180036882,
+"delivered": 0.7308398702782369,
+"hard_delivered": NaN,
+"energy_kj": 10.98662643432617
+},
+"rule of thumb": {
+"bits_per_joule": 128469.25016118208,
+"delivered": 0.7166833636845741,
+"hard_delivered": NaN,
+"energy_kj": 10.979880256652832
+}
+}
+},
+{
+"scenario": "campus-2000008",
+"results": {
+"nothing": {
+"bits_per_joule": 86507.80549445507,
+"delivered": 0.26090916449536905,
+"hard_delivered": 0.047023358620911754,
+"energy_kj": 56.34037303797404
+},
+"optimised": {
+"bits_per_joule": 96433.26648820126,
+"delivered": 0.2902895276929276,
+"hard_delivered": 0.11879268391098324,
+"energy_kj": 56.3588421681722
+},
+"random place, best angle": {
+"bits_per_joule": 90597.79693249933,
+"delivered": 0.27193539576395703,
+"hard_delivered": 0.07574857849285017,
+"energy_kj": 56.30455304845174
+},
+"best place, random angle": {
+"bits_per_joule": 89782.178405963,
+"delivered": 0.2709311459789356,
+"hard_delivered": 0.06648089468613678,
+"energy_kj": 56.29563079961141
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 95449.92508152733,
+"delivered": 0.28741362610834614,
+"hard_delivered": 0.11178418007970185,
+"energy_kj": 56.3630024808248
+},
+"rule of thumb": {
+"bits_per_joule": 91748.21130881358,
+"delivered": 0.27518508391871493,
+"hard_delivered": 0.08484046663771876,
+"energy_kj": 56.28140034103393
+}
+}
+},
+{
+"scenario": "courtyard-2000011",
+"results": {
+"nothing": {
+"bits_per_joule": 74220.02367695795,
+"delivered": 0.7018920344184082,
+"hard_delivered": 0.5722699061009392,
+"energy_kj": 83.49031052271526
+},
+"optimised": {
+"bits_per_joule": 77596.27048255625,
+"delivered": 0.7344921249554424,
+"hard_delivered": 0.706647159201753,
+"energy_kj": 83.61338643391927
+},
+"random place, best angle": {
+"bits_per_joule": 74390.93445501193,
+"delivered": 0.7033062427268039,
+"hard_delivered": 0.5736050384060117,
+"energy_kj": 83.48880046590169
+},
+"best place, random angle": {
+"bits_per_joule": 74352.90161609836,
+"delivered": 0.7049318365783263,
+"hard_delivered": 0.6027125483909929,
+"energy_kj": 83.7047416941325
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 77688.77165629671,
+"delivered": 0.7359268014260302,
+"hard_delivered": 0.7153155080926071,
+"energy_kj": 83.659081296285
+},
+"rule of thumb": {
+"bits_per_joule": 76048.93572777013,
+"delivered": 0.7207580493988742,
+"hard_delivered": 0.6335339065299064,
+"energy_kj": 83.69683836746215
+}
+}
+},
+{
+"scenario": "streets-2000012",
+"results": {
+"nothing": {
+"bits_per_joule": 21558.64170807305,
+"delivered": 0.4034969373863712,
+"hard_delivered": 0.3516090497337765,
+"energy_kj": 72.68724580510457
+},
+"optimised": {
+"bits_per_joule": 22004.414206586,
+"delivered": 0.41192154192573055,
+"hard_delivered": 0.3600233861250864,
+"energy_kj": 72.69394504674275
+},
+"random place, best angle": {
+"bits_per_joule": 21564.80087979679,
+"delivered": 0.40440223139648457,
+"hard_delivered": 0.3640894781715717,
+"energy_kj": 72.78785881551107
+},
+"best place, random angle": {
+"bits_per_joule": 21539.232400996727,
+"delivered": 0.40327507360573206,
+"hard_delivered": 0.3515087853767756,
+"energy_kj": 72.7207412401835
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 21887.41040661501,
+"delivered": 0.4116299922667411,
+"hard_delivered": 0.3506248870789783,
+"energy_kj": 72.99985343678792
+},
+"rule of thumb": {
+"bits_per_joule": 21781.31129462007,
+"delivered": 0.40947777176013567,
+"hard_delivered": 0.3523011202714536,
+"energy_kj": 72.95609961573284
+}
+}
+},
+{
+"scenario": "campus-2000013",
+"results": {
+"nothing": {
+"bits_per_joule": 1645512.1906424118,
+"delivered": 0.45653404797598546,
+"hard_delivered": 7.605006980610232e-05,
+"energy_kj": 64.33956991577149
+},
+"optimised": {
+"bits_per_joule": 2091169.0009988358,
+"delivered": 0.579758402065551,
+"hard_delivered": 0.3560991981314993,
+"energy_kj": 64.33319300715128
+},
+"random place, best angle": {
+"bits_per_joule": 1921637.997494212,
+"delivered": 0.5332297048420258,
+"hard_delivered": 0.14349974604320775,
+"energy_kj": 64.34587220891318
+},
+"best place, random angle": {
+"bits_per_joule": 1960284.1891398646,
+"delivered": 0.5436421858697925,
+"hard_delivered": 0.21993094772377017,
+"energy_kj": 64.32888297526041
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 2026468.8301649631,
+"delivered": 0.5612409473849717,
+"hard_delivered": 0.325213222354569,
+"energy_kj": 64.25536755752563
+},
+"rule of thumb": {
+"bits_per_joule": 2044263.5604659123,
+"delivered": 0.5661810574365588,
+"hard_delivered": 0.4158181346221484,
+"energy_kj": 64.25313207117716
+}
+}
+},
+{
+"scenario": "towers-2000014",
+"results": {
+"nothing": {
+"bits_per_joule": 131526.5163036403,
+"delivered": 0.9361434455803628,
+"hard_delivered": NaN,
+"energy_kj": 47.49396708297729
+},
+"optimised": {
+"bits_per_joule": 131589.85228908397,
+"delivered": 0.9364944960366035,
+"hard_delivered": NaN,
+"energy_kj": 47.48255085500082
+},
+"random place, best angle": {
+"bits_per_joule": 131601.74773172798,
+"delivered": 0.9376466335009193,
+"hard_delivered": NaN,
+"energy_kj": 47.54417240397135
+},
+"best place, random angle": {
+"bits_per_joule": 131592.58655226813,
+"delivered": 0.9368875853435119,
+"hard_delivered": NaN,
+"energy_kj": 47.503618858337404
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 131686.4804915267,
+"delivered": 0.9378964318329773,
+"hard_delivered": NaN,
+"energy_kj": 47.52592959976196
+},
+"rule of thumb": {
+"bits_per_joule": 131787.00369805776,
+"delivered": 0.939275151188378,
+"hard_delivered": NaN,
+"energy_kj": 47.55967748006185
+}
+}
+},
+{
+"scenario": "courtyard-2000016",
+"results": {
+"nothing": {
+"bits_per_joule": 24950.29966861894,
+"delivered": 0.4818563196672471,
+"hard_delivered": 0.4147604968518614,
+"energy_kj": 47.81950115585327
+},
+"optimised": {
+"bits_per_joule": 26518.78982301476,
+"delivered": 0.5125379589775544,
+"hard_delivered": 0.5902813951110031,
+"energy_kj": 47.92184116490682
+},
+"random place, best angle": {
+"bits_per_joule": 26288.907059150377,
+"delivered": 0.5080929399312735,
+"hard_delivered": 0.5688827523182729,
+"energy_kj": 47.91182240931193
+},
+"best place, random angle": {
+"bits_per_joule": 25943.87589178226,
+"delivered": 0.50187420826158,
+"hard_delivered": 0.5473464230385372,
+"energy_kj": 47.95534056091309
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 26487.49183042604,
+"delivered": 0.5112359638533919,
+"hard_delivered": 0.5881652016459223,
+"energy_kj": 47.868384120941165
+},
+"rule of thumb": {
+"bits_per_joule": 26461.61456181594,
+"delivered": 0.5145792505191457,
+"hard_delivered": 0.5876515579412044,
+"energy_kj": 48.23684904098511
+}
+}
+},
+{
+"scenario": "streets-2000017",
+"results": {
+"nothing": {
+"bits_per_joule": 12538.345827505605,
+"delivered": 0.8551601630370085,
+"hard_delivered": NaN,
+"energy_kj": 22.272937840779623
+},
+"optimised": {
+"bits_per_joule": 12756.526829760453,
+"delivered": 0.8738702045180006,
+"hard_delivered": NaN,
+"energy_kj": 22.34937618891398
+},
+"random place, best angle": {
+"bits_per_joule": 12583.931851995712,
+"delivered": 0.8657291336704453,
+"hard_delivered": NaN,
+"energy_kj": 22.461376413981117
+},
+"best place, random angle": {
+"bits_per_joule": 12393.535659307508,
+"delivered": 0.8627365031499372,
+"hard_delivered": NaN,
+"energy_kj": 22.731171372731527
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 12756.70892513796,
+"delivered": 0.872620922588081,
+"hard_delivered": NaN,
+"energy_kj": 22.31482278823853
+},
+"rule of thumb": {
+"bits_per_joule": 12803.010991332236,
+"delivered": 0.8739725233933132,
+"hard_delivered": NaN,
+"energy_kj": 22.27901247660319
+}
+}
+},
+{
+"scenario": "towers-2000019",
+"results": {
+"nothing": {
+"bits_per_joule": 34699.776327958,
+"delivered": 0.6762624937325237,
+"hard_delivered": NaN,
+"energy_kj": 22.614895497639974
+},
+"optimised": {
+"bits_per_joule": 35975.25308090693,
+"delivered": 0.6986524781804623,
+"hard_delivered": NaN,
+"energy_kj": 22.543195381164548
+},
+"random place, best angle": {
+"bits_per_joule": 35593.51543949866,
+"delivered": 0.6911681998125184,
+"hard_delivered": NaN,
+"energy_kj": 22.53691176096598
+},
+"best place, random angle": {
+"bits_per_joule": 35712.45805013822,
+"delivered": 0.6936802474931675,
+"hard_delivered": NaN,
+"energy_kj": 22.549624192555743
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 35730.476257475835,
+"delivered": 0.6940177982738364,
+"hard_delivered": NaN,
+"energy_kj": 22.537407040913894
+},
+"rule of thumb": {
+"bits_per_joule": 35162.37289051762,
+"delivered": 0.6855756198512865,
+"hard_delivered": NaN,
+"energy_kj": 22.630791666666667
+}
+}
+},
+{
+"scenario": "courtyard-2000021",
+"results": {
+"nothing": {
+"bits_per_joule": 4065806.369677654,
+"delivered": 0.6186799507607038,
+"hard_delivered": 0.26794022189144595,
+"energy_kj": 12.403515200297036
+},
+"optimised": {
+"bits_per_joule": 4591774.268031167,
+"delivered": 0.6901626496875854,
+"hard_delivered": 0.9204310441897666,
+"energy_kj": 12.265731503804526
+},
+"random place, best angle": {
+"bits_per_joule": 4065820.86852893,
+"delivered": 0.618682166667056,
+"hard_delivered": 0.26794022259124056,
+"energy_kj": 12.403515200297036
+},
+"best place, random angle": {
+"bits_per_joule": 4533966.939910033,
+"delivered": 0.6810766907924609,
+"hard_delivered": 0.8853953084036125,
+"energy_kj": 12.255683999379476
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 4451931.112591364,
+"delivered": 0.6710162598760355,
+"hard_delivered": 0.876599148963925,
+"energy_kj": 12.30153981145223
+},
+"rule of thumb": {
+"bits_per_joule": 4525491.826823272,
+"delivered": 0.6801505147408933,
+"hard_delivered": 0.8917023316180247,
+"energy_kj": 12.265516611735025
+}
+}
+},
+{
+"scenario": "streets-2000022",
+"results": {
+"nothing": {
+"bits_per_joule": 4118.926891419899,
+"delivered": 0.8658060499329147,
+"hard_delivered": NaN,
+"energy_kj": 23.121291980743408
+},
+"optimised": {
+"bits_per_joule": 4354.667886239077,
+"delivered": 0.9124206784533458,
+"hard_delivered": NaN,
+"energy_kj": 23.081812383015954
+},
+"random place, best angle": {
+"bits_per_joule": 4131.817508300243,
+"delivered": 0.8683457443370969,
+"hard_delivered": NaN,
+"energy_kj": 23.118368752797448
+},
+"best place, random angle": {
+"bits_per_joule": 4320.737295737298,
+"delivered": 0.9066238382881128,
+"hard_delivered": NaN,
+"energy_kj": 23.104897225697837
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 4209.167583139859,
+"delivered": 0.8840570019157541,
+"hard_delivered": NaN,
+"energy_kj": 23.139959990183513
+},
+"rule of thumb": {
+"bits_per_joule": 4192.2558954907445,
+"delivered": 0.8796217675123112,
+"hard_delivered": NaN,
+"energy_kj": 23.082924338022867
+}
+}
+},
+{
+"scenario": "campus-2000023",
+"results": {
+"nothing": {
+"bits_per_joule": 1710265.3257709926,
+"delivered": 0.41199037699968466,
+"hard_delivered": 3.77763501723646e-06,
+"energy_kj": 32.77359874598185
+},
+"optimised": {
+"bits_per_joule": 1869013.406386953,
+"delivered": 0.4496601370971742,
+"hard_delivered": 0.2284721067730003,
+"energy_kj": 32.74044978841146
+},
+"random place, best angle": {
+"bits_per_joule": 1719984.450160264,
+"delivered": 0.41426484301761185,
+"hard_delivered": 3.7709977108021935e-06,
+"energy_kj": 32.7680924390157
+},
+"best place, random angle": {
+"bits_per_joule": 1835913.2722778623,
+"delivered": 0.4416708829568646,
+"hard_delivered": 0.1156836060908301,
+"energy_kj": 32.75940478769938
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 1835399.3051097994,
+"delivered": 0.4417052130775469,
+"hard_delivered": 0.1527129783561472,
+"energy_kj": 32.75500188064575
+},
+"rule of thumb": {
+"bits_per_joule": 1864907.7813338216,
+"delivered": 0.44893110139091474,
+"hard_delivered": 0.2107556734708728,
+"energy_kj": 32.77276534779867
+}
+}
+},
+{
+"scenario": "towers-2000024",
+"results": {
+"nothing": {
+"bits_per_joule": 6539.223021162588,
+"delivered": 0.5390892990795823,
+"hard_delivered": NaN,
+"energy_kj": 108.8113851699829
+},
+"optimised": {
+"bits_per_joule": 6555.244683377923,
+"delivered": 0.5400999159043677,
+"hard_delivered": NaN,
+"energy_kj": 108.77315487798056
+},
+"random place, best angle": {
+"bits_per_joule": 6561.0848081818085,
+"delivered": 0.540625487365467,
+"hard_delivered": NaN,
+"energy_kj": 108.79058575820922
+},
+"best place, random angle": {
+"bits_per_joule": 6531.461460192379,
+"delivered": 0.5385536668827322,
+"hard_delivered": NaN,
+"energy_kj": 108.84417131932575
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 6562.159748264139,
+"delivered": 0.5408834359116648,
+"hard_delivered": NaN,
+"energy_kj": 108.81030943425496
+},
+"rule of thumb": {
+"bits_per_joule": 6566.04099795219,
+"delivered": 0.5410487721567395,
+"hard_delivered": NaN,
+"energy_kj": 108.79117925771078
+}
+}
+},
+{
+"scenario": "courtyard-2000026",
+"results": {
+"nothing": {
+"bits_per_joule": 32773.43114294957,
+"delivered": 0.8690464646162104,
+"hard_delivered": 0.6664283078971341,
+"energy_kj": 26.52230802408854
+},
+"optimised": {
+"bits_per_joule": 33127.82736529002,
+"delivered": 0.8710796341817706,
+"hard_delivered": 0.7023656142578956,
+"energy_kj": 26.309382451375328
+},
+"random place, best angle": {
+"bits_per_joule": 32790.09466720744,
+"delivered": 0.8694904642553828,
+"hard_delivered": 0.6684439491238815,
+"energy_kj": 26.52230802408854
+},
+"best place, random angle": {
+"bits_per_joule": 32997.18568180928,
+"delivered": 0.8747513281200184,
+"hard_delivered": 0.6995995000814547,
+"energy_kj": 26.52285406621297
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 33189.49599724166,
+"delivered": 0.8804092717522956,
+"hard_delivered": 0.7314074368136838,
+"energy_kj": 26.540417872111004
+},
+"rule of thumb": {
+"bits_per_joule": 32937.05741755688,
+"delivered": 0.8616338652432881,
+"hard_delivered": 0.6512394694773623,
+"energy_kj": 26.178806549072267
+}
+}
+},
+{
+"scenario": "streets-2000027",
+"results": {
+"nothing": {
+"bits_per_joule": 130843.40096816877,
+"delivered": 0.38768559030379696,
+"hard_delivered": NaN,
+"energy_kj": 35.28501856994629
+},
+"optimised": {
+"bits_per_joule": 136082.24206469406,
+"delivered": 0.4022042882754799,
+"hard_delivered": NaN,
+"energy_kj": 35.25971050643921
+},
+"random place, best angle": {
+"bits_per_joule": 131023.19186536522,
+"delivered": 0.38733455899185926,
+"hard_delivered": NaN,
+"energy_kj": 35.23499992624919
+},
+"best place, random angle": {
+"bits_per_joule": 132073.9476727248,
+"delivered": 0.3904389140947064,
+"hard_delivered": NaN,
+"energy_kj": 35.25210274378458
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 136952.93001629974,
+"delivered": 0.4054313998748707,
+"hard_delivered": NaN,
+"energy_kj": 35.28403391265869
+},
+"rule of thumb": {
+"bits_per_joule": 135023.30143280607,
+"delivered": 0.39954137677466445,
+"hard_delivered": NaN,
+"energy_kj": 35.261354894002274
+}
+}
+},
+{
+"scenario": "campus-2000028",
+"results": {
+"nothing": {
+"bits_per_joule": 53902.730078390916,
+"delivered": 0.5222810506480893,
+"hard_delivered": 0.11359211995031288,
+"energy_kj": 46.95181632486979
+},
+"optimised": {
+"bits_per_joule": 56438.09096346384,
+"delivered": 0.5466965657193977,
+"hard_delivered": 0.17021887323129345,
+"energy_kj": 46.92573137029012
+},
+"random place, best angle": {
+"bits_per_joule": 54532.70614849486,
+"delivered": 0.5292953207200504,
+"hard_delivered": 0.1257829848104304,
+"energy_kj": 47.02896008427938
+},
+"best place, random angle": {
+"bits_per_joule": 55206.051808928954,
+"delivered": 0.5348527448960533,
+"hard_delivered": 0.13332054378501845,
+"energy_kj": 46.94028178151448
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 56825.28739731978,
+"delivered": 0.5510348120474055,
+"hard_delivered": 0.18141498924397367,
+"energy_kj": 46.97319133377076
+},
+"rule of thumb": {
+"bits_per_joule": 56952.087920605314,
+"delivered": 0.5522842998875847,
+"hard_delivered": 0.19008125649444155,
+"energy_kj": 46.98459041468302
+}
+}
+},
+{
+"scenario": "courtyard-2000031",
+"results": {
+"nothing": {
+"bits_per_joule": 4270.103200129955,
+"delivered": 0.9606786340912188,
+"hard_delivered": 0.8937852491416333,
+"energy_kj": 135.59877973429363
+},
+"optimised": {
+"bits_per_joule": 4360.319240465877,
+"delivered": 0.9801911174500543,
+"hard_delivered": 0.9788144524205492,
+"energy_kj": 135.52044190724692
+},
+"random place, best angle": {
+"bits_per_joule": 4364.483938039814,
+"delivered": 0.9830497162216453,
+"hard_delivered": 0.9662899548060668,
+"energy_kj": 135.78560309346517
+},
+"best place, random angle": {
+"bits_per_joule": 4358.401086500268,
+"delivered": 0.9786065238538276,
+"hard_delivered": 0.9669759948018862,
+"energy_kj": 135.34730399831136
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 4386.483953092145,
+"delivered": 0.9853444797795318,
+"hard_delivered": 0.989263456702152,
+"energy_kj": 135.4122465171814
+},
+"rule of thumb": {
+"bits_per_joule": 4371.763536317287,
+"delivered": 0.9825177461938696,
+"hard_delivered": 0.9853582854545587,
+"energy_kj": 135.4823782183329
+}
+}
+},
+{
+"scenario": "streets-2000032",
+"results": {
+"nothing": {
+"bits_per_joule": 21549.570138935876,
+"delivered": 0.9760161186552239,
+"hard_delivered": NaN,
+"energy_kj": 77.40458125813802
+},
+"optimised": {
+"bits_per_joule": 21531.961570848824,
+"delivered": 0.9755755618023402,
+"hard_delivered": NaN,
+"energy_kj": 77.40413439178467
+},
+"random place, best angle": {
+"bits_per_joule": 21548.322006406986,
+"delivered": 0.9760594667213147,
+"hard_delivered": NaN,
+"energy_kj": 77.41251122029622
+},
+"best place, random angle": {
+"bits_per_joule": 21528.437997981055,
+"delivered": 0.9755184674982051,
+"hard_delivered": NaN,
+"energy_kj": 77.43451905441283
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 21514.418781815373,
+"delivered": 0.975008207724796,
+"hard_delivered": NaN,
+"energy_kj": 77.43882230377197
+},
+"rule of thumb": {
+"bits_per_joule": 21638.859408774697,
+"delivered": 0.978454679473948,
+"hard_delivered": NaN,
+"energy_kj": 77.27202333450317
+}
+}
+},
+{
+"scenario": "towers-2000034",
+"results": {
+"nothing": {
+"bits_per_joule": 156846.06220377292,
+"delivered": 0.8573178907637639,
+"hard_delivered": NaN,
+"energy_kj": 70.19510076141357
+},
+"optimised": {
+"bits_per_joule": 156786.42236286352,
+"delivered": 0.8575926393511613,
+"hard_delivered": NaN,
+"energy_kj": 70.25117691802978
+},
+"random place, best angle": {
+"bits_per_joule": 156962.51738217584,
+"delivered": 0.8579481637738864,
+"hard_delivered": NaN,
+"energy_kj": 70.19193575795491
+},
+"best place, random angle": {
+"bits_per_joule": 156296.6492336527,
+"delivered": 0.8548455480740372,
+"hard_delivered": NaN,
+"energy_kj": 70.25102230453491
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 156833.03470702533,
+"delivered": 0.8577112220215092,
+"hard_delivered": NaN,
+"energy_kj": 70.23902089945476
+},
+"rule of thumb": {
+"bits_per_joule": 157512.41339178328,
+"delivered": 0.860443301086872,
+"hard_delivered": NaN,
+"energy_kj": 70.15156793085735
+}
+}
+},
+{
+"scenario": "courtyard-2000036",
+"results": {
+"nothing": {
+"bits_per_joule": 4645.772496319901,
+"delivered": 0.8661404110779675,
+"hard_delivered": 0.599817351652909,
+"energy_kj": 68.39695181274415
+},
+"optimised": {
+"bits_per_joule": 4841.942716690183,
+"delivered": 0.9022657201037148,
+"hard_delivered": 0.8516826512183314,
+"energy_kj": 68.41918428293864
+},
+"random place, best angle": {
+"bits_per_joule": 4663.212646945052,
+"delivered": 0.8693321419726862,
+"hard_delivered": 0.6002217028211865,
+"energy_kj": 68.39695181274415
+},
+"best place, random angle": {
+"bits_per_joule": 4641.569319310274,
+"delivered": 0.8659042220269727,
+"hard_delivered": 0.6096030510859234,
+"energy_kj": 68.4574837214152
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 4841.942716690183,
+"delivered": 0.9022657201037148,
+"hard_delivered": 0.8516826512183314,
+"energy_kj": 68.41918428293864
+},
+"rule of thumb": {
+"bits_per_joule": 4666.354117747877,
+"delivered": 0.8697161711331468,
+"hard_delivered": 0.5910529860861787,
+"energy_kj": 68.3965567779541
+}
+}
+},
+{
+"scenario": "towers-2000039",
+"results": {
+"nothing": {
+"bits_per_joule": 6798.228216553406,
+"delivered": 0.741160063688323,
+"hard_delivered": NaN,
+"energy_kj": 67.01812358347576
+},
+"optimised": {
+"bits_per_joule": 6824.750297823518,
+"delivered": 0.7431761007090927,
+"hard_delivered": NaN,
+"energy_kj": 66.94370310465494
+},
+"random place, best angle": {
+"bits_per_joule": 6806.257936921994,
+"delivered": 0.7416437512268302,
+"hard_delivered": NaN,
+"energy_kj": 66.98231505711873
+},
+"best place, random angle": {
+"bits_per_joule": 6830.095758648198,
+"delivered": 0.7436434725233899,
+"hard_delivered": NaN,
+"energy_kj": 66.93128124872844
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 6846.188669998115,
+"delivered": 0.7453812280189555,
+"hard_delivered": NaN,
+"energy_kj": 66.93606830088298
+},
+"rule of thumb": {
+"bits_per_joule": 6832.035031776662,
+"delivered": 0.743970532406126,
+"hard_delivered": NaN,
+"energy_kj": 66.9426037826538
+}
+}
+},
+{
+"scenario": "courtyard-2000041",
+"results": {
+"nothing": {
+"bits_per_joule": 68926.05147553014,
+"delivered": 0.6237261893030813,
+"hard_delivered": 0.591819301198993,
+"energy_kj": 65.84904816563925
+},
+"optimised": {
+"bits_per_joule": 69341.2087045124,
+"delivered": 0.6270946865951822,
+"hard_delivered": 0.6168174382886109,
+"energy_kj": 65.81587884140015
+},
+"random place, best angle": {
+"bits_per_joule": 69169.77546581575,
+"delivered": 0.6257395871433887,
+"hard_delivered": 0.5947781312401799,
+"energy_kj": 65.82613724390666
+},
+"best place, random angle": {
+"bits_per_joule": 69122.52759950113,
+"delivered": 0.6258102002884811,
+"hard_delivered": 0.5935763662216545,
+"energy_kj": 65.88333951950074
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 69411.04062534285,
+"delivered": 0.6281889523684212,
+"hard_delivered": 0.6040402971525181,
+"energy_kj": 65.84348026657104
+},
+"rule of thumb": {
+"bits_per_joule": 69047.42188773469,
+"delivered": 0.6243333517847452,
+"hard_delivered": 0.6005859201411808,
+"energy_kj": 65.77611772664388
+}
+}
+},
+{
+"scenario": "streets-2000042",
+"results": {
+"nothing": {
+"bits_per_joule": 2418156.6258540936,
+"delivered": 0.6801025716575596,
+"hard_delivered": NaN,
+"energy_kj": 55.19089199320475
+},
+"optimised": {
+"bits_per_joule": 2629965.244283559,
+"delivered": 0.7387439261859795,
+"hard_delivered": NaN,
+"energy_kj": 55.15270691680908
+},
+"random place, best angle": {
+"bits_per_joule": 2574232.4406722514,
+"delivered": 0.72331291233403,
+"hard_delivered": NaN,
+"energy_kj": 55.239579069773356
+},
+"best place, random angle": {
+"bits_per_joule": 2547885.257241215,
+"delivered": 0.7157393063763071,
+"hard_delivered": NaN,
+"energy_kj": 55.05689015960693
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 2670193.9817464203,
+"delivered": 0.7477159772204934,
+"hard_delivered": NaN,
+"energy_kj": 55.07194401804606
+},
+"rule of thumb": {
+"bits_per_joule": 2651974.748071344,
+"delivered": 0.7438357431608463,
+"hard_delivered": NaN,
+"energy_kj": 55.06798053868612
+}
+}
+},
+{
+"scenario": "campus-2000043",
+"results": {
+"nothing": {
+"bits_per_joule": 3509.578839115258,
+"delivered": 0.8176711000232991,
+"hard_delivered": 0.2516557670057404,
+"energy_kj": 78.74501733144125
+},
+"optimised": {
+"bits_per_joule": 3744.8459455459893,
+"delivered": 0.8726924306659628,
+"hard_delivered": 0.5296853774332425,
+"energy_kj": 78.75055545425414
+},
+"random place, best angle": {
+"bits_per_joule": 3638.673724995263,
+"delivered": 0.8477846236766428,
+"hard_delivered": 0.40553674488544617,
+"energy_kj": 78.70795585505168
+},
+"best place, random angle": {
+"bits_per_joule": 3691.636055525302,
+"delivered": 0.8610532110658154,
+"hard_delivered": 0.46731713352606574,
+"energy_kj": 78.8168193804423
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 3658.8235162256233,
+"delivered": 0.8527760266014376,
+"hard_delivered": 0.4342151500275122,
+"energy_kj": 78.78546283976237
+},
+"rule of thumb": {
+"bits_per_joule": 3630.5601287825166,
+"delivered": 0.8469166015333949,
+"hard_delivered": 0.4241415399630399,
+"energy_kj": 78.83151594543456
+}
+}
+},
+{
+"scenario": "courtyard-2000046",
+"results": {
+"nothing": {
+"bits_per_joule": 6880.873068471573,
+"delivered": 0.7414044436221254,
+"hard_delivered": 0.4705809078100989,
+"energy_kj": 14.521955913543701
+},
+"optimised": {
+"bits_per_joule": 7308.504841038843,
+"delivered": 0.787395148612128,
+"hard_delivered": 0.7415793797847345,
+"energy_kj": 14.507462908426922
+},
+"random place, best angle": {
+"bits_per_joule": 6880.873074400895,
+"delivered": 0.7414044441998512,
+"hard_delivered": 0.4705809081673969,
+"energy_kj": 14.521955913543701
+},
+"best place, random angle": {
+"bits_per_joule": 7274.257262072963,
+"delivered": 0.7834255387388355,
+"hard_delivered": 0.7140282630832281,
+"energy_kj": 14.502085962931313
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 7263.756038091065,
+"delivered": 0.7837420541840935,
+"hard_delivered": 0.7236302947244998,
+"energy_kj": 14.526938170115153
+},
+"rule of thumb": {
+"bits_per_joule": 7155.550408401685,
+"delivered": 0.7726078598489973,
+"hard_delivered": 0.6687239177996794,
+"energy_kj": 14.5284434038798
+}
+}
+},
+{
+"scenario": "streets-2000047",
+"results": {
+"nothing": {
+"bits_per_joule": 172568.71845261342,
+"delivered": 0.7467046179927195,
+"hard_delivered": NaN,
+"energy_kj": 129.97660114034016
+},
+"optimised": {
+"bits_per_joule": 175245.56233031643,
+"delivered": 0.7583273520228172,
+"hard_delivered": NaN,
+"energy_kj": 129.98024230702717
+},
+"random place, best angle": {
+"bits_per_joule": 174365.99391773588,
+"delivered": 0.7541858469286332,
+"hard_delivered": NaN,
+"energy_kj": 129.9054007288615
+},
+"best place, random angle": {
+"bits_per_joule": 173869.08458869555,
+"delivered": 0.7528331456090186,
+"hard_delivered": NaN,
+"energy_kj": 130.05058963267007
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 175402.5443260826,
+"delivered": 0.7596217859092168,
+"hard_delivered": NaN,
+"energy_kj": 130.08023901112873
+},
+"rule of thumb": {
+"bits_per_joule": 175007.0916175422,
+"delivered": 0.7572913449016635,
+"hard_delivered": NaN,
+"energy_kj": 129.9888924039205
+}
+}
+},
+{
+"scenario": "campus-2000048",
+"results": {
+"nothing": {
+"bits_per_joule": 147903.34009225754,
+"delivered": 0.5361876173826685,
+"hard_delivered": 0.023784741160704365,
+"energy_kj": 64.5251198272705
+},
+"optimised": {
+"bits_per_joule": 170841.70019693172,
+"delivered": 0.6183859491359205,
+"hard_delivered": 0.20278053224195647,
+"energy_kj": 64.79417535146077
+},
+"random place, best angle": {
+"bits_per_joule": 149888.34489214668,
+"delivered": 0.5433529336711834,
+"hard_delivered": 0.028373219753738726,
+"energy_kj": 64.49366275278727
+},
+"best place, random angle": {
+"bits_per_joule": 165052.63878047295,
+"delivered": 0.5980249303170221,
+"hard_delivered": 0.18769429982698715,
+"energy_kj": 64.76322272745769
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 158942.1301101925,
+"delivered": 0.5751240251922142,
+"hard_delivered": 0.08881219196002488,
+"energy_kj": 64.60790640131633
+},
+"rule of thumb": {
+"bits_per_joule": 160859.77726196707,
+"delivered": 0.583302340121213,
+"hard_delivered": 0.1867692817419028,
+"energy_kj": 64.61272106806437
+}
+}
+},
+{
+"scenario": "towers-2000049",
+"results": {
+"nothing": {
+"bits_per_joule": 32026.61309524104,
+"delivered": 0.5880981875871737,
+"hard_delivered": NaN,
+"energy_kj": 36.89141112263997
+},
+"optimised": {
+"bits_per_joule": 32547.134729073492,
+"delivered": 0.5982787898501968,
+"hard_delivered": NaN,
+"energy_kj": 36.92107545471192
+},
+"random place, best angle": {
+"bits_per_joule": 32329.317638405795,
+"delivered": 0.5947563951242909,
+"hard_delivered": NaN,
+"energy_kj": 36.973326405843096
+},
+"best place, random angle": {
+"bits_per_joule": 32484.147619276046,
+"delivered": 0.5969039351664652,
+"hard_delivered": NaN,
+"energy_kj": 36.906937072753905
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 32583.683965830485,
+"delivered": 0.5986682120411657,
+"hard_delivered": NaN,
+"energy_kj": 36.91619020462036
+},
+"rule of thumb": {
+"bits_per_joule": 32608.453731182723,
+"delivered": 0.598485478971743,
+"hard_delivered": NaN,
+"energy_kj": 36.86414684168498
+}
+}
+},
+{
+"scenario": "campus-2000053",
+"results": {
+"nothing": {
+"bits_per_joule": 29882.251099902332,
+"delivered": 0.9563317432128148,
+"hard_delivered": 0.7231284391419933,
+"energy_kj": 79.03726792653403
+},
+"optimised": {
+"bits_per_joule": 30241.877747699436,
+"delivered": 0.9748344435639135,
+"hard_delivered": 0.877583382936567,
+"energy_kj": 79.61943245951335
+},
+"random place, best angle": {
+"bits_per_joule": 29917.615629241092,
+"delivered": 0.9575255544749822,
+"hard_delivered": 0.7355100353444041,
+"energy_kj": 79.04135707219443
+},
+"best place, random angle": {
+"bits_per_joule": 30143.14291119092,
+"delivered": 0.9696201048015731,
+"hard_delivered": 0.8308454470432171,
+"energy_kj": 79.44887929789225
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 30129.131963014814,
+"delivered": 0.9688161186829571,
+"hard_delivered": 0.8261222667958683,
+"energy_kj": 79.42626668930053
+},
+"rule of thumb": {
+"bits_per_joule": 30258.9229656966,
+"delivered": 0.9712377991419232,
+"hard_delivered": 0.8318340530052301,
+"energy_kj": 79.2744782625834
+}
+}
+},
+{
+"scenario": "courtyard-2000056",
+"results": {
+"nothing": {
+"bits_per_joule": 6235.962788087327,
+"delivered": 0.7910924472295345,
+"hard_delivered": 0.7897725227026934,
+"energy_kj": 107.89803595606486
+},
+"optimised": {
+"bits_per_joule": 6427.1340835093315,
+"delivered": 0.8154050324018284,
+"hard_delivered": 0.8622921226089327,
+"energy_kj": 107.98329004414876
+},
+"random place, best angle": {
+"bits_per_joule": 6233.293446986265,
+"delivered": 0.7898052255941642,
+"hard_delivered": 0.7633304267472519,
+"energy_kj": 107.83085837046305
+},
+"best place, random angle": {
+"bits_per_joule": 6444.41279078931,
+"delivered": 0.8172493853624087,
+"hard_delivered": 0.8440778811004325,
+"energy_kj": 107.94991247812906
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 6416.671433347554,
+"delivered": 0.813310635291029,
+"hard_delivered": 0.8410070538862952,
+"energy_kj": 107.85624854405721
+},
+"rule of thumb": {
+"bits_per_joule": 6323.673544172168,
+"delivered": 0.8020506973527205,
+"hard_delivered": 0.8050566563002798,
+"energy_kj": 107.94285341262817
+}
+}
+},
+{
+"scenario": "streets-2000057",
+"results": {
+"nothing": {
+"bits_per_joule": 91305.13081523422,
+"delivered": 0.5322700326809878,
+"hard_delivered": NaN,
+"energy_kj": 82.46185806401571
+},
+"optimised": {
+"bits_per_joule": 92222.95244860585,
+"delivered": 0.5380314003041856,
+"hard_delivered": NaN,
+"energy_kj": 82.63554681523641
+},
+"random place, best angle": {
+"bits_per_joule": 92529.69734114215,
+"delivered": 0.539833799591796,
+"hard_delivered": NaN,
+"energy_kj": 82.47522730509439
+},
+"best place, random angle": {
+"bits_per_joule": 92112.69827231494,
+"delivered": 0.537532770571327,
+"hard_delivered": NaN,
+"energy_kj": 82.55577495447794
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 92462.29316227535,
+"delivered": 0.5396259168351419,
+"hard_delivered": NaN,
+"energy_kj": 82.56956648508708
+},
+"rule of thumb": {
+"bits_per_joule": 92851.82855150435,
+"delivered": 0.540961932710175,
+"hard_delivered": NaN,
+"energy_kj": 82.37807009506226
+}
+}
+},
+{
+"scenario": "campus-2000058",
+"results": {
+"nothing": {
+"bits_per_joule": 28608.67616179645,
+"delivered": 0.772492299012156,
+"hard_delivered": 0.30314365246278485,
+"energy_kj": 90.32864494450887
+},
+"optimised": {
+"bits_per_joule": 30130.241574290354,
+"delivered": 0.815351677492195,
+"hard_delivered": 0.4622762951971948,
+"energy_kj": 90.54960305277507
+},
+"random place, best angle": {
+"bits_per_joule": 29438.997138989667,
+"delivered": 0.7946205333308218,
+"hard_delivered": 0.3791099837368794,
+"energy_kj": 90.30908404795328
+},
+"best place, random angle": {
+"bits_per_joule": 30136.6413692124,
+"delivered": 0.8147215935688011,
+"hard_delivered": 0.4566507991780191,
+"energy_kj": 90.45646102778117
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 29789.144478010847,
+"delivered": 0.8053111021098857,
+"hard_delivered": 0.4213750257182724,
+"energy_kj": 90.46167724736533
+},
+"rule of thumb": {
+"bits_per_joule": 29724.108466515092,
+"delivered": 0.8014905003926426,
+"hard_delivered": 0.39103296493104994,
+"energy_kj": 90.23833498128255
+}
+}
+},
+{
+"scenario": "towers-2000059",
+"results": {
+"nothing": {
+"bits_per_joule": 52735.08711692389,
+"delivered": 0.810050007601483,
+"hard_delivered": NaN,
+"energy_kj": 22.746708877563474
+},
+"optimised": {
+"bits_per_joule": 53082.166873961774,
+"delivered": 0.8154293710164277,
+"hard_delivered": NaN,
+"energy_kj": 22.749738154093425
+},
+"random place, best angle": {
+"bits_per_joule": 52753.21331261246,
+"delivered": 0.8102724515134042,
+"hard_delivered": NaN,
+"energy_kj": 22.751874223073326
+},
+"best place, random angle": {
+"bits_per_joule": 52903.840834479844,
+"delivered": 0.8125534646692371,
+"hard_delivered": NaN,
+"energy_kj": 22.74644105656942
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 53101.65977660969,
+"delivered": 0.8159247275679006,
+"hard_delivered": NaN,
+"energy_kj": 22.755592633565268
+},
+"rule of thumb": {
+"bits_per_joule": 53069.9063759498,
+"delivered": 0.8147223666270588,
+"hard_delivered": NaN,
+"energy_kj": 22.729147973378502
+}
+}
+},
+{
+"scenario": "courtyard-2000061",
+"results": {
+"nothing": {
+"bits_per_joule": 2428611.775007102,
+"delivered": 0.7651011103853099,
+"hard_delivered": 0.7591642253541927,
+"energy_kj": 64.35633103179931
+},
+"optimised": {
+"bits_per_joule": 2552795.2183118705,
+"delivered": 0.8017654872094334,
+"hard_delivered": 0.9460430608532695,
+"energy_kj": 64.15619899495444
+},
+"random place, best angle": {
+"bits_per_joule": 2484547.429280793,
+"delivered": 0.7821720170774503,
+"hard_delivered": 0.7689881322030786,
+"energy_kj": 64.2999666481018
+},
+"best place, random angle": {
+"bits_per_joule": 2486389.265534443,
+"delivered": 0.7825509859536831,
+"hard_delivered": 0.8559409914333731,
+"energy_kj": 64.28088898340862
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 2553819.623626205,
+"delivered": 0.8020629946272311,
+"hard_delivered": 0.9487030203042642,
+"energy_kj": 64.15947334162395
+},
+"rule of thumb": {
+"bits_per_joule": 2524781.4053210635,
+"delivered": 0.7945461519532643,
+"hard_delivered": 0.8352406074143035,
+"energy_kj": 64.28715322240194
+}
+}
+},
+{
+"scenario": "streets-2000062",
+"results": {
+"nothing": {
+"bits_per_joule": 117389.3300860662,
+"delivered": 0.9284025678561024,
+"hard_delivered": NaN,
+"energy_kj": 105.00965462621053
+},
+"optimised": {
+"bits_per_joule": 117176.93220711533,
+"delivered": 0.9267442500070809,
+"hard_delivered": NaN,
+"energy_kj": 105.0271785812378
+},
+"random place, best angle": {
+"bits_per_joule": 117195.79004923071,
+"delivered": 0.9264367168185927,
+"hard_delivered": NaN,
+"energy_kj": 104.96686886596679
+},
+"best place, random angle": {
+"bits_per_joule": 117913.12606808492,
+"delivered": 0.9326775042401282,
+"hard_delivered": NaN,
+"energy_kj": 105.00942603810627
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 116750.96482979556,
+"delivered": 0.9238013214248791,
+"hard_delivered": NaN,
+"energy_kj": 105.04542340342205
+},
+"rule of thumb": {
+"bits_per_joule": 117181.62351622751,
+"delivered": 0.927654529149835,
+"hard_delivered": NaN,
+"energy_kj": 105.09016546376544
+}
+}
+},
+{
+"scenario": "towers-2000064",
+"results": {
+"nothing": {
+"bits_per_joule": 11425.06661308468,
+"delivered": 0.9100939279181933,
+"hard_delivered": NaN,
+"energy_kj": 45.62957870356242
+},
+"optimised": {
+"bits_per_joule": 11714.351020518672,
+"delivered": 0.926654111281069,
+"hard_delivered": NaN,
+"energy_kj": 45.30233037821452
+},
+"random place, best angle": {
+"bits_per_joule": 11517.631188628164,
+"delivered": 0.9164177440125378,
+"hard_delivered": NaN,
+"energy_kj": 45.55902949142455
+},
+"best place, random angle": {
+"bits_per_joule": 11457.2426112764,
+"delivered": 0.9147837274257927,
+"hard_delivered": NaN,
+"energy_kj": 45.73893189239502
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 11729.347522921526,
+"delivered": 0.9271642921490398,
+"hard_delivered": NaN,
+"energy_kj": 45.29564491780599
+},
+"rule of thumb": {
+"bits_per_joule": 11685.516742717255,
+"delivered": 0.9205929126027591,
+"hard_delivered": NaN,
+"energy_kj": 45.140595518747965
+}
+}
+},
+{
+"scenario": "courtyard-2000066",
+"results": {
+"nothing": {
+"bits_per_joule": 172059.455402939,
+"delivered": 0.7317660579500239,
+"hard_delivered": 0.7408982891612329,
+"energy_kj": 110.31998835372924
+},
+"optimised": {
+"bits_per_joule": 175239.9721434736,
+"delivered": 0.746355892271309,
+"hard_delivered": 0.8258637441274562,
+"energy_kj": 110.49295962524415
+},
+"random place, best angle": {
+"bits_per_joule": 173978.15241663274,
+"delivered": 0.7401439256525655,
+"hard_delivered": 0.7209359751622868,
+"energy_kj": 110.37546991602579
+},
+"best place, random angle": {
+"bits_per_joule": 174888.51875956205,
+"delivered": 0.7447498944630565,
+"hard_delivered": 0.785289490967541,
+"energy_kj": 110.46641705067952
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 174664.70331318933,
+"delivered": 0.7411648609368884,
+"hard_delivered": 0.8162276885167339,
+"energy_kj": 110.074301003774
+},
+"rule of thumb": {
+"bits_per_joule": 174794.51816786124,
+"delivered": 0.7442603645215704,
+"hard_delivered": 0.8047588641171955,
+"energy_kj": 110.43116809336344
+}
+}
+},
+{
+"scenario": "streets-2000067",
+"results": {
+"nothing": {
+"bits_per_joule": 135020.3661214087,
+"delivered": 0.8764735335988861,
+"hard_delivered": NaN,
+"energy_kj": 59.9733822110494
+},
+"optimised": {
+"bits_per_joule": 137671.67601035937,
+"delivered": 0.8995741875233337,
+"hard_delivered": NaN,
+"energy_kj": 60.394352312723804
+},
+"random place, best angle": {
+"bits_per_joule": 134268.17829535753,
+"delivered": 0.8826452861223387,
+"hard_delivered": NaN,
+"energy_kj": 60.72653016281129
+},
+"best place, random angle": {
+"bits_per_joule": 136109.77588196946,
+"delivered": 0.8889044132515064,
+"hard_delivered": NaN,
+"energy_kj": 60.35102180480957
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 136321.4797457493,
+"delivered": 0.88606215221915,
+"hard_delivered": NaN,
+"energy_kj": 60.053221168518064
+},
+"rule of thumb": {
+"bits_per_joule": 136274.82097107713,
+"delivered": 0.888672837552997,
+"hard_delivered": NaN,
+"energy_kj": 60.26972826385498
+}
+}
+},
+{
+"scenario": "courtyard-2000071",
+"results": {
+"nothing": {
+"bits_per_joule": 117944.07074469527,
+"delivered": 0.5825571584373854,
+"hard_delivered": 0.5857144747250068,
+"energy_kj": 43.57124923070271
+},
+"optimised": {
+"bits_per_joule": 128987.9323759791,
+"delivered": 0.6364594160735707,
+"hard_delivered": 0.6937686628544012,
+"energy_kj": 43.52420250066121
+},
+"random place, best angle": {
+"bits_per_joule": 117912.70499358048,
+"delivered": 0.5830817123100371,
+"hard_delivered": 0.587437372301136,
+"energy_kj": 43.606702592213956
+},
+"best place, random angle": {
+"bits_per_joule": 124818.70718522057,
+"delivered": 0.6167929656746808,
+"hard_delivered": 0.6557636727265373,
+"energy_kj": 43.56811762237549
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 125706.77738212148,
+"delivered": 0.6209071677560817,
+"hard_delivered": 0.6489951062563998,
+"energy_kj": 43.57056402333577
+},
+"rule of thumb": {
+"bits_per_joule": 126474.02460973087,
+"delivered": 0.6243579562048023,
+"hard_delivered": 0.6618086064147063,
+"energy_kj": 43.57509302902221
+}
+}
+},
+{
+"scenario": "streets-2000072",
+"results": {
+"nothing": {
+"bits_per_joule": 3931012.754119082,
+"delivered": 0.7039692342789023,
+"hard_delivered": NaN,
+"energy_kj": 106.83960680516562
+},
+"optimised": {
+"bits_per_joule": 4075451.775058551,
+"delivered": 0.729245711759343,
+"hard_delivered": NaN,
+"energy_kj": 106.76119835408527
+},
+"random place, best angle": {
+"bits_per_joule": 3942195.05352322,
+"delivered": 0.7057528727020727,
+"hard_delivered": NaN,
+"energy_kj": 106.82646234003703
+},
+"best place, random angle": {
+"bits_per_joule": 4044930.619655141,
+"delivered": 0.7231045345917932,
+"hard_delivered": NaN,
+"energy_kj": 106.6875501683553
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 4071472.015719654,
+"delivered": 0.727730375605884,
+"hard_delivered": NaN,
+"energy_kj": 106.6487716662089
+},
+"rule of thumb": {
+"bits_per_joule": 4055489.7441090206,
+"delivered": 0.7250576113225747,
+"hard_delivered": NaN,
+"energy_kj": 106.63988354619342
+}
+}
+},
+{
+"scenario": "campus-2000073",
+"results": {
+"nothing": {
+"bits_per_joule": 3771.496524378219,
+"delivered": 0.4282249014963782,
+"hard_delivered": 0.09256793684811383,
+"energy_kj": 29.251153447469076
+},
+"optimised": {
+"bits_per_joule": 4570.672501696197,
+"delivered": 0.5042800213198757,
+"hard_delivered": 0.3534788766531465,
+"energy_kj": 28.516197322845457
+},
+"random place, best angle": {
+"bits_per_joule": 3830.9005486603314,
+"delivered": 0.43504840001001427,
+"hard_delivered": 0.09671429002353372,
+"energy_kj": 29.27592391204834
+},
+"best place, random angle": {
+"bits_per_joule": 4464.966441783583,
+"delivered": 0.49426584740439444,
+"hard_delivered": 0.2932369456193706,
+"energy_kj": 28.632198443094893
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 4634.488383595395,
+"delivered": 0.5116558730716085,
+"hard_delivered": 0.3728095995188145,
+"energy_kj": 28.55841045252482
+},
+"rule of thumb": {
+"bits_per_joule": 4128.634193430258,
+"delivered": 0.46256099079617297,
+"hard_delivered": 0.20155876084861676,
+"energy_kj": 28.87681046549479
+}
+}
+},
+{
+"scenario": "towers-2000074",
+"results": {
+"nothing": {
+"bits_per_joule": 7218.215477463247,
+"delivered": 0.8790885295288398,
+"hard_delivered": NaN,
+"energy_kj": 42.083613880157465
+},
+"optimised": {
+"bits_per_joule": 7209.176857895762,
+"delivered": 0.8788994043463078,
+"hard_delivered": NaN,
+"energy_kj": 42.129939745585126
+},
+"random place, best angle": {
+"bits_per_joule": 7183.126766006642,
+"delivered": 0.8755832769743366,
+"hard_delivered": NaN,
+"energy_kj": 42.12254947535197
+},
+"best place, random angle": {
+"bits_per_joule": 7217.200290432577,
+"delivered": 0.8797002952116127,
+"hard_delivered": NaN,
+"energy_kj": 42.12355829747518
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 7209.376104982003,
+"delivered": 0.8790161162993845,
+"hard_delivered": NaN,
+"energy_kj": 42.134098300933836
+},
+"rule of thumb": {
+"bits_per_joule": 7209.306680531002,
+"delivered": 0.8786204191588892,
+"hard_delivered": NaN,
+"energy_kj": 42.11896203740438
+}
+}
+},
+{
+"scenario": "courtyard-2000076",
+"results": {
+"nothing": {
+"bits_per_joule": 1415258.376149097,
+"delivered": 0.38485952112271754,
+"hard_delivered": 0.11669545862803905,
+"energy_kj": 12.038138217926026
+},
+"optimised": {
+"bits_per_joule": 2551275.82824298,
+"delivered": 0.6796285890053291,
+"hard_delivered": 0.915593095918708,
+"energy_kj": 11.928263371785482
+},
+"random place, best angle": {
+"bits_per_joule": 1560137.6350791457,
+"delivered": 0.4213788599760733,
+"hard_delivered": 0.1443385118174311,
+"energy_kj": 11.99549805323283
+},
+"best place, random angle": {
+"bits_per_joule": 2107550.4482172187,
+"delivered": 0.5632716984774785,
+"hard_delivered": 0.6151822288854278,
+"energy_kj": 11.939300851186118
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 2372409.080562013,
+"delivered": 0.6367260076812432,
+"hard_delivered": 0.8155664969447094,
+"energy_kj": 12.014078339894612
+},
+"rule of thumb": {
+"bits_per_joule": 2001716.1688776766,
+"delivered": 0.5346932949529862,
+"hard_delivered": 0.5190753294722685,
+"energy_kj": 11.920539324442545
+}
+}
+},
+{
+"scenario": "campus-2000078",
+"results": {
+"nothing": {
+"bits_per_joule": 20889.401553329284,
+"delivered": 0.5950055533834137,
+"hard_delivered": 0.14015972913360053,
+"energy_kj": 70.01690931828817
+},
+"optimised": {
+"bits_per_joule": 23828.453328396707,
+"delivered": 0.6806729366192009,
+"hard_delivered": 0.3271215942774082,
+"energy_kj": 70.1065862681071
+},
+"random place, best angle": {
+"bits_per_joule": 22213.054142795274,
+"delivered": 0.6329216009648225,
+"hard_delivered": 0.22241362203295031,
+"energy_kj": 69.99748665237426
+},
+"best place, random angle": {
+"bits_per_joule": 23175.80531850361,
+"delivered": 0.6618427321015218,
+"hard_delivered": 0.2834025511747682,
+"energy_kj": 70.09950873311361
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 22931.831668547005,
+"delivered": 0.654145371126255,
+"hard_delivered": 0.27254235935868265,
+"energy_kj": 70.084416943868
+},
+"rule of thumb": {
+"bits_per_joule": 22896.24483748579,
+"delivered": 0.6535101593434894,
+"hard_delivered": 0.2724265640183902,
+"energy_kj": 70.08045021311442
+}
+}
+},
+{
+"scenario": "towers-2000079",
+"results": {
+"nothing": {
+"bits_per_joule": 4192.039353521676,
+"delivered": 0.8842270396511086,
+"hard_delivered": NaN,
+"energy_kj": 53.70706340026856
+},
+"optimised": {
+"bits_per_joule": 4270.567805336135,
+"delivered": 0.900722643624538,
+"hard_delivered": NaN,
+"energy_kj": 53.71450550587972
+},
+"random place, best angle": {
+"bits_per_joule": 4239.992932730013,
+"delivered": 0.8945362514211563,
+"hard_delivered": NaN,
+"energy_kj": 53.722359593709314
+},
+"best place, random angle": {
+"bits_per_joule": 4232.925239412227,
+"delivered": 0.8924057086558473,
+"hard_delivered": NaN,
+"energy_kj": 53.68688995107016
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 4246.052184360149,
+"delivered": 0.8961119231094274,
+"hard_delivered": NaN,
+"energy_kj": 53.73844166183471
+},
+"rule of thumb": {
+"bits_per_joule": 4250.265818334365,
+"delivered": 0.8965636680351697,
+"hard_delivered": NaN,
+"energy_kj": 53.71349197769164
+}
+}
+},
+{
+"scenario": "streets-2000082",
+"results": {
+"nothing": {
+"bits_per_joule": 4727.688393749518,
+"delivered": 0.8846562949661605,
+"hard_delivered": 0.8273597435494695,
+"energy_kj": 85.30126440811158
+},
+"optimised": {
+"bits_per_joule": 4831.369290879225,
+"delivered": 0.9041190969218148,
+"hard_delivered": 0.8506756328642618,
+"energy_kj": 85.3492645187378
+},
+"random place, best angle": {
+"bits_per_joule": 4776.845217827245,
+"delivered": 0.8933491991363107,
+"hard_delivered": 0.8382497759805007,
+"energy_kj": 85.28477013905844
+},
+"best place, random angle": {
+"bits_per_joule": 4786.855953241006,
+"delivered": 0.8960556303765966,
+"hard_delivered": 0.8465784879770171,
+"energy_kj": 85.36205922698974
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 4795.5216364483,
+"delivered": 0.8978041885680234,
+"hard_delivered": 0.8389618111253622,
+"energy_kj": 85.38727688598634
+},
+"rule of thumb": {
+"bits_per_joule": 4783.488669352646,
+"delivered": 0.893806700019956,
+"hard_delivered": 0.8236131224153861,
+"energy_kj": 85.22306431706745
+}
+}
+},
+{
+"scenario": "campus-2000083",
+"results": {
+"nothing": {
+"bits_per_joule": 212081.64771057616,
+"delivered": 0.570890423991904,
+"hard_delivered": 0.0030025694546523206,
+"energy_kj": 73.21177900950114
+},
+"optimised": {
+"bits_per_joule": 214066.32843625313,
+"delivered": 0.5763452235755779,
+"hard_delivered": 0.03164561556251206,
+"energy_kj": 73.2025931154887
+},
+"random place, best angle": {
+"bits_per_joule": 212232.80230185797,
+"delivered": 0.5712994107112149,
+"hard_delivered": 0.0032861893998892533,
+"energy_kj": 73.21144179026287
+},
+"best place, random angle": {
+"bits_per_joule": 214305.62037771108,
+"delivered": 0.5768580385590717,
+"hard_delivered": 0.03080197012972565,
+"energy_kj": 73.18368877919515
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 211581.45326394108,
+"delivered": 0.5697999980464885,
+"hard_delivered": 0.0029406794625392424,
+"energy_kj": 73.21817835617065
+},
+"rule of thumb": {
+"bits_per_joule": 214267.67121934827,
+"delivered": 0.5768162427502058,
+"hard_delivered": 0.02130527840069447,
+"energy_kj": 73.20159380340577
+}
+}
+},
+{
+"scenario": "courtyard-2000086",
+"results": {
+"nothing": {
+"bits_per_joule": 7749.153816062484,
+"delivered": 0.5391774024826305,
+"hard_delivered": 0.42311659442617894,
+"energy_kj": 37.93693595250448
+},
+"optimised": {
+"bits_per_joule": 7843.563581856064,
+"delivered": 0.5463454763339018,
+"hard_delivered": 0.4350003646048249,
+"energy_kj": 37.999805712382
+},
+"random place, best angle": {
+"bits_per_joule": 7749.153820806186,
+"delivered": 0.5391774028084703,
+"hard_delivered": 0.4231165948968549,
+"energy_kj": 37.93693595250448
+},
+"best place, random angle": {
+"bits_per_joule": 7847.834834997744,
+"delivered": 0.5439767496641322,
+"hard_delivered": 0.4361013464489811,
+"energy_kj": 37.81873331960042
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 7843.563581856064,
+"delivered": 0.5463454763339018,
+"hard_delivered": 0.4350003646048249,
+"energy_kj": 37.999805712382
+},
+"rule of thumb": {
+"bits_per_joule": 7844.717042484572,
+"delivered": 0.5487239723240132,
+"hard_delivered": 0.4561371573881774,
+"energy_kj": 38.19265417989095
+}
+}
+},
+{
+"scenario": "campus-2000088",
+"results": {
+"nothing": {
+"bits_per_joule": 84984.4343634393,
+"delivered": 0.4325564788519311,
+"hard_delivered": 0.14660494501541962,
+"energy_kj": 35.10210983403524
+},
+"optimised": {
+"bits_per_joule": 98410.86285361668,
+"delivered": 0.5019375215055222,
+"hard_delivered": 0.29085916639532305,
+"energy_kj": 35.130703488667805
+},
+"random place, best angle": {
+"bits_per_joule": 98190.61523207679,
+"delivered": 0.5005691832061961,
+"hard_delivered": 0.3030705438291029,
+"energy_kj": 35.1243463528951
+},
+"best place, random angle": {
+"bits_per_joule": 93454.58190647216,
+"delivered": 0.47627060474326094,
+"hard_delivered": 0.21545367792488443,
+"energy_kj": 35.10337651824951
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 99949.66939668366,
+"delivered": 0.509179571485809,
+"hard_delivered": 0.31994387941579056,
+"energy_kj": 35.113276724497474
+},
+"rule of thumb": {
+"bits_per_joule": 93962.52053408214,
+"delivered": 0.4789679780336882,
+"hard_delivered": 0.23578737344063314,
+"energy_kj": 35.12589930343628
+}
+}
+},
+{
+"scenario": "towers-2000089",
+"results": {
+"nothing": {
+"bits_per_joule": 1807823.073638888,
+"delivered": 0.5673109492992613,
+"hard_delivered": NaN,
+"energy_kj": 11.605443382263184
+},
+"optimised": {
+"bits_per_joule": 1958722.4334646245,
+"delivered": 0.6157731024882015,
+"hard_delivered": NaN,
+"energy_kj": 11.62403860727946
+},
+"random place, best angle": {
+"bits_per_joule": 1886913.6595325049,
+"delivered": 0.5918445182294972,
+"hard_delivered": NaN,
+"energy_kj": 11.60247537612915
+},
+"best place, random angle": {
+"bits_per_joule": 1905483.1491565448,
+"delivered": 0.5986766994880545,
+"hard_delivered": NaN,
+"energy_kj": 11.626986949920655
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 1963020.985315526,
+"delivered": 0.6172015228038137,
+"hard_delivered": NaN,
+"energy_kj": 11.629309974670411
+},
+"rule of thumb": {
+"bits_per_joule": 1938560.3925316776,
+"delivered": 0.6075751033186951,
+"hard_delivered": NaN,
+"energy_kj": 11.598555756886801
+}
+}
+},
+{
+"scenario": "courtyard-2000091",
+"results": {
+"nothing": {
+"bits_per_joule": 3742.0151503411917,
+"delivered": 0.697568352244212,
+"hard_delivered": 0.5096029596369204,
+"energy_kj": 57.443208155314124
+},
+"optimised": {
+"bits_per_joule": 4359.923762213489,
+"delivered": 0.8136910057061648,
+"hard_delivered": 0.7824550696590613,
+"energy_kj": 57.40028945287069
+},
+"random place, best angle": {
+"bits_per_joule": 3765.0985313921333,
+"delivered": 0.7021112747262487,
+"hard_delivered": 0.5162079183414351,
+"energy_kj": 57.45417796198527
+},
+"best place, random angle": {
+"bits_per_joule": 4383.6174996024965,
+"delivered": 0.8193410771314077,
+"hard_delivered": 0.7906334231368973,
+"energy_kj": 57.53993665186564
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 4298.310883356158,
+"delivered": 0.8065294478019326,
+"hard_delivered": 0.760380663202004,
+"energy_kj": 57.62044119262695
+},
+"rule of thumb": {
+"bits_per_joule": 4235.085819534856,
+"delivered": 0.7932997282820781,
+"hard_delivered": 0.731772684849842,
+"energy_kj": 57.66202263005575
+}
+}
+},
+{
+"scenario": "streets-2000092",
+"results": {
+"nothing": {
+"bits_per_joule": 2009003.2928901406,
+"delivered": 0.7786391965168891,
+"hard_delivered": NaN,
+"energy_kj": 74.32590337880453
+},
+"optimised": {
+"bits_per_joule": 2047968.916780004,
+"delivered": 0.799213418860293,
+"hard_delivered": NaN,
+"energy_kj": 74.87890591430664
+},
+"random place, best angle": {
+"bits_per_joule": 2012706.340112459,
+"delivered": 0.7791462074163288,
+"hard_delivered": NaN,
+"energy_kj": 74.23577664311728
+},
+"best place, random angle": {
+"bits_per_joule": 2040240.6254528488,
+"delivered": 0.7939553864346695,
+"hard_delivered": NaN,
+"energy_kj": 74.68358306121826
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 2061381.1896604162,
+"delivered": 0.8021742950671539,
+"hard_delivered": NaN,
+"energy_kj": 74.64566395314534
+},
+"rule of thumb": {
+"bits_per_joule": 2051035.8698816411,
+"delivered": 0.7872776079858467,
+"hard_delivered": NaN,
+"energy_kj": 73.58537679545084
+}
+}
+},
+{
+"scenario": "campus-2000093",
+"results": {
+"nothing": {
+"bits_per_joule": 1504726.9225972944,
+"delivered": 0.263474071913436,
+"hard_delivered": 0.00023971644942426154,
+"energy_kj": 88.99225057601929
+},
+"optimised": {
+"bits_per_joule": 1575027.6220468706,
+"delivered": 0.2751378106325854,
+"hard_delivered": 0.00025333900575364544,
+"energy_kj": 88.87711622619629
+},
+"random place, best angle": {
+"bits_per_joule": 1626105.1370061038,
+"delivered": 0.283895471990762,
+"hard_delivered": 0.03549584301696865,
+"energy_kj": 88.88283163070679
+},
+"best place, random angle": {
+"bits_per_joule": 1558284.1977232539,
+"delivered": 0.2722830445531838,
+"hard_delivered": 0.00024090219357558696,
+"energy_kj": 88.92943656539917
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 1574507.40758972,
+"delivered": 0.2749948392204474,
+"hard_delivered": 0.0002535179106691793,
+"energy_kj": 88.8656644935608
+},
+"rule of thumb": {
+"bits_per_joule": 1682889.8904797314,
+"delivered": 0.29439580495124845,
+"hard_delivered": 0.07683347480826475,
+"energy_kj": 88.73279749933879
+}
+}
+},
+{
+"scenario": "streets-2000097",
+"results": {
+"nothing": {
+"bits_per_joule": 120205.55578380302,
+"delivered": 0.6701884506022102,
+"hard_delivered": NaN,
+"energy_kj": 37.47134940846761
+},
+"optimised": {
+"bits_per_joule": 123680.25863255085,
+"delivered": 0.6873371211937916,
+"hard_delivered": NaN,
+"energy_kj": 37.390562118530276
+},
+"random place, best angle": {
+"bits_per_joule": 121521.70285533782,
+"delivered": 0.6792720820995771,
+"hard_delivered": NaN,
+"energy_kj": 37.649288869222005
+},
+"best place, random angle": {
+"bits_per_joule": 122208.21221653908,
+"delivered": 0.6791955933373717,
+"hard_delivered": NaN,
+"energy_kj": 37.38968242263794
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 122448.4411370233,
+"delivered": 0.6811833669183057,
+"hard_delivered": NaN,
+"energy_kj": 37.480066918691
+},
+"rule of thumb": {
+"bits_per_joule": 121677.89020616765,
+"delivered": 0.675857612323664,
+"hard_delivered": NaN,
+"energy_kj": 37.37360164006551
+}
+}
+},
+{
+"scenario": "towers-2000099",
+"results": {
+"nothing": {
+"bits_per_joule": 92432.51454244454,
+"delivered": 0.6988636141284413,
+"hard_delivered": NaN,
+"energy_kj": 60.992474672953286
+},
+"optimised": {
+"bits_per_joule": 94427.80075873753,
+"delivered": 0.7149187957887883,
+"hard_delivered": NaN,
+"energy_kj": 61.07915741348267
+},
+"random place, best angle": {
+"bits_per_joule": 93678.30940423418,
+"delivered": 0.7097351030222926,
+"hard_delivered": NaN,
+"energy_kj": 61.11955214691162
+},
+"best place, random angle": {
+"bits_per_joule": 93320.44496286777,
+"delivered": 0.7063512430834145,
+"hard_delivered": NaN,
+"energy_kj": 61.04046181360881
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 94376.75111473241,
+"delivered": 0.7142135506668005,
+"hard_delivered": NaN,
+"energy_kj": 61.063857704162594
+},
+"rule of thumb": {
+"bits_per_joule": 93804.75360511955,
+"delivered": 0.7092390999428829,
+"hard_delivered": NaN,
+"energy_kj": 60.95795837783813
+}
+}
+},
+{
+"scenario": "courtyard-2000101",
+"results": {
+"nothing": {
+"bits_per_joule": 4778.502404583337,
+"delivered": 0.9015311824624201,
+"hard_delivered": 0.7088748954791773,
+"energy_kj": 33.12982467015584
+},
+"optimised": {
+"bits_per_joule": 4960.710792500764,
+"delivered": 0.9369520581306497,
+"hard_delivered": 0.9127908252676861,
+"energy_kj": 33.168538174947095
+},
+"random place, best angle": {
+"bits_per_joule": 4777.202656629663,
+"delivered": 0.9012907603504373,
+"hard_delivered": 0.712268913744282,
+"energy_kj": 33.132195571899416
+},
+"best place, random angle": {
+"bits_per_joule": 4778.858349209116,
+"delivered": 0.9015989836706625,
+"hard_delivered": 0.7088748940829875,
+"energy_kj": 33.12982467015584
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 4960.710792500764,
+"delivered": 0.9369520581306497,
+"hard_delivered": 0.9127908252676861,
+"energy_kj": 33.168538174947095
+},
+"rule of thumb": {
+"bits_per_joule": 4889.7556305318485,
+"delivered": 0.9225099064140799,
+"hard_delivered": 0.85582669506876,
+"energy_kj": 33.12982467015584
+}
+}
+},
+{
+"scenario": "streets-2000102",
+"results": {
+"nothing": {
+"bits_per_joule": 13995.191937558042,
+"delivered": 0.7669046503216762,
+"hard_delivered": NaN,
+"energy_kj": 18.14992162068685
+},
+"optimised": {
+"bits_per_joule": 14148.278884886531,
+"delivered": 0.773665095485779,
+"hard_delivered": NaN,
+"energy_kj": 18.114233624776205
+},
+"random place, best angle": {
+"bits_per_joule": 14202.072107441789,
+"delivered": 0.7767314789142582,
+"hard_delivered": NaN,
+"energy_kj": 18.112741181691487
+},
+"best place, random angle": {
+"bits_per_joule": 14130.092921624746,
+"delivered": 0.7717612304970703,
+"hard_delivered": NaN,
+"energy_kj": 18.093348490397137
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 14151.443324627204,
+"delivered": 0.7734587883482916,
+"hard_delivered": NaN,
+"energy_kj": 18.10283671951294
+},
+"rule of thumb": {
+"bits_per_joule": 14199.838718210765,
+"delivered": 0.7771428093163041,
+"hard_delivered": NaN,
+"energy_kj": 18.12685886001587
+}
+}
+},
+{
+"scenario": "towers-2000104",
+"results": {
+"nothing": {
+"bits_per_joule": 36958.020670942955,
+"delivered": 0.7685775717281974,
+"hard_delivered": NaN,
+"energy_kj": 15.083672126770018
+},
+"optimised": {
+"bits_per_joule": 36871.763388330306,
+"delivered": 0.7683672269653767,
+"hard_delivered": NaN,
+"energy_kj": 15.116475532531737
+},
+"random place, best angle": {
+"bits_per_joule": 37051.23842360459,
+"delivered": 0.7703794089629618,
+"hard_delivered": NaN,
+"energy_kj": 15.081164169311522
+},
+"best place, random angle": {
+"bits_per_joule": 36787.67658277433,
+"delivered": 0.766591519096235,
+"hard_delivered": NaN,
+"energy_kj": 15.116593676249186
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 36962.48264924837,
+"delivered": 0.769279844589159,
+"hard_delivered": NaN,
+"energy_kj": 15.095593070983886
+},
+"rule of thumb": {
+"bits_per_joule": 36975.720118419806,
+"delivered": 0.7704598939300394,
+"hard_delivered": NaN,
+"energy_kj": 15.11547680282593
+}
+}
+},
+{
+"scenario": "courtyard-2000106",
+"results": {
+"nothing": {
+"bits_per_joule": 1921451.3901222816,
+"delivered": 0.8613134979774069,
+"hard_delivered": 0.8916187058234009,
+"energy_kj": 65.9847323290507
+},
+"optimised": {
+"bits_per_joule": 2072209.2043131934,
+"delivered": 0.9298289800228673,
+"hard_delivered": 0.9941656369324982,
+"energy_kj": 66.10517189915974
+},
+"random place, best angle": {
+"bits_per_joule": 2045677.630059651,
+"delivered": 0.9178612605986305,
+"hard_delivered": 0.9825935726968282,
+"energy_kj": 66.06058844121297
+},
+"best place, random angle": {
+"bits_per_joule": 2037879.1396696228,
+"delivered": 0.9126930562852853,
+"hard_delivered": 0.9551265201758369,
+"energy_kj": 65.97020149358114
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 2092592.3222010017,
+"delivered": 0.9368645787845152,
+"hard_delivered": 0.9856208760391292,
+"energy_kj": 65.98340619913738
+},
+"rule of thumb": {
+"bits_per_joule": 2100380.0936608766,
+"delivered": 0.9408183940414977,
+"hard_delivered": 0.9814480902498449,
+"energy_kj": 66.00251408131918
+}
+}
+},
+{
+"scenario": "streets-2000107",
+"results": {
+"nothing": {
+"bits_per_joule": 278935.29425699764,
+"delivered": 0.6886507917151135,
+"hard_delivered": NaN,
+"energy_kj": 44.54704017766318
+},
+"optimised": {
+"bits_per_joule": 281733.08414810576,
+"delivered": 0.6952071604214604,
+"hard_delivered": NaN,
+"energy_kj": 44.51684057490031
+},
+"random place, best angle": {
+"bits_per_joule": 279313.76026224147,
+"delivered": 0.6895323867122322,
+"hard_delivered": NaN,
+"energy_kj": 44.54365577570598
+},
+"best place, random angle": {
+"bits_per_joule": 280049.1917206596,
+"delivered": 0.6913399161471577,
+"hard_delivered": NaN,
+"energy_kj": 44.540628884633385
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 281332.3156437463,
+"delivered": 0.693758872542506,
+"hard_delivered": NaN,
+"energy_kj": 44.496036374410004
+},
+"rule of thumb": {
+"bits_per_joule": 282648.0156225426,
+"delivered": 0.697274623217186,
+"hard_delivered": NaN,
+"energy_kj": 44.49415807088216
+}
+}
+},
+{
+"scenario": "towers-2000109",
+"results": {
+"nothing": {
+"bits_per_joule": 4215681.276677727,
+"delivered": 0.39622875009991815,
+"hard_delivered": NaN,
+"energy_kj": 67.01427561950683
+},
+"optimised": {
+"bits_per_joule": 4566806.493783274,
+"delivered": 0.42976029475711847,
+"hard_delivered": NaN,
+"energy_kj": 67.10092404810588
+},
+"random place, best angle": {
+"bits_per_joule": 4456082.378327551,
+"delivered": 0.41830342034198525,
+"hard_delivered": NaN,
+"energy_kj": 66.97105365371705
+},
+"best place, random angle": {
+"bits_per_joule": 4382305.994250879,
+"delivered": 0.41217157522380815,
+"hard_delivered": NaN,
+"energy_kj": 67.07012812805175
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 4558910.087597644,
+"delivered": 0.4288555934445745,
+"hard_delivered": NaN,
+"energy_kj": 67.07090663655599
+},
+"rule of thumb": {
+"bits_per_joule": 4554036.447924586,
+"delivered": 0.42830976983415736,
+"hard_delivered": NaN,
+"energy_kj": 67.05316442362468
+}
+}
+},
+{
+"scenario": "courtyard-2000111",
+"results": {
+"nothing": {
+"bits_per_joule": 34276.14138510333,
+"delivered": 0.6349340356220424,
+"hard_delivered": 0.6353231319546371,
+"energy_kj": 71.47198141860962
+},
+"optimised": {
+"bits_per_joule": 34644.78346957236,
+"delivered": 0.6427139332185955,
+"hard_delivered": 0.6551830453707472,
+"energy_kj": 71.59426437250774
+},
+"random place, best angle": {
+"bits_per_joule": 34278.30541635314,
+"delivered": 0.6349736108522536,
+"hard_delivered": 0.6354050957419212,
+"energy_kj": 71.47198141860962
+},
+"best place, random angle": {
+"bits_per_joule": 34632.56818386785,
+"delivered": 0.6424990725695107,
+"hard_delivered": 0.6547566994461776,
+"energy_kj": 71.59403784815471
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 34622.89300288894,
+"delivered": 0.6422062726054317,
+"hard_delivered": 0.6543470103349739,
+"energy_kj": 71.58415606816611
+},
+"rule of thumb": {
+"bits_per_joule": 34646.32635872651,
+"delivered": 0.6430101490142339,
+"hard_delivered": 0.6558765455963471,
+"energy_kj": 71.622619682312
+}
+}
+},
+{
+"scenario": "streets-2000112",
+"results": {
+"nothing": {
+"bits_per_joule": 126127.88634871335,
+"delivered": 0.6477631477102788,
+"hard_delivered": NaN,
+"energy_kj": 106.93514589945477
+},
+"optimised": {
+"bits_per_joule": 126885.28201325811,
+"delivered": 0.651218683559971,
+"hard_delivered": NaN,
+"energy_kj": 106.85935169092814
+},
+"random place, best angle": {
+"bits_per_joule": 126237.0614011159,
+"delivered": 0.6482306653065572,
+"hard_delivered": NaN,
+"energy_kj": 106.91790463383991
+},
+"best place, random angle": {
+"bits_per_joule": 126556.64720542588,
+"delivered": 0.6497697359591462,
+"hard_delivered": NaN,
+"energy_kj": 106.89774402109782
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 126885.28201325811,
+"delivered": 0.651218683559971,
+"hard_delivered": NaN,
+"energy_kj": 106.85935169092814
+},
+"rule of thumb": {
+"bits_per_joule": 126743.95388829589,
+"delivered": 0.650678873344052,
+"hard_delivered": NaN,
+"energy_kj": 106.89871905008953
+}
+}
+},
+{
+"scenario": "towers-2000114",
+"results": {
+"nothing": {
+"bits_per_joule": 318603.80756898987,
+"delivered": 0.8276811554676001,
+"hard_delivered": NaN,
+"energy_kj": 33.333497575124106
+},
+"optimised": {
+"bits_per_joule": 318009.4141430499,
+"delivered": 0.8353377733110854,
+"hard_delivered": NaN,
+"energy_kj": 33.682469793955484
+},
+"random place, best angle": {
+"bits_per_joule": 320245.43787821487,
+"delivered": 0.8156212857588402,
+"hard_delivered": NaN,
+"energy_kj": 32.71267617925008
+},
+"best place, random angle": {
+"bits_per_joule": 320155.4252624168,
+"delivered": 0.8227871353748965,
+"hard_delivered": NaN,
+"energy_kj": 32.933776011149085
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 321398.576100946,
+"delivered": 0.8452233761976565,
+"hard_delivered": NaN,
+"energy_kj": 33.75344332631429
+},
+"rule of thumb": {
+"bits_per_joule": 323312.0819523975,
+"delivered": 0.8380829797429602,
+"hard_delivered": NaN,
+"energy_kj": 33.28449003092448
+}
+}
+},
+{
+"scenario": "courtyard-2000116",
+"results": {
+"nothing": {
+"bits_per_joule": 3125.7450887887544,
+"delivered": 0.595007267083154,
+"hard_delivered": 0.3721775707115227,
+"energy_kj": 83.52041241455078
+},
+"optimised": {
+"bits_per_joule": 3711.394441040747,
+"delivered": 0.7050563501781899,
+"hard_delivered": 0.6489060864489627,
+"energy_kj": 83.51472547785441
+},
+"random place, best angle": {
+"bits_per_joule": 3117.142654294248,
+"delivered": 0.592138513182522,
+"hard_delivered": 0.3545838002965451,
+"energy_kj": 83.48474366505941
+},
+"best place, random angle": {
+"bits_per_joule": 3366.8182756783704,
+"delivered": 0.6404047787593716,
+"hard_delivered": 0.49131373042036497,
+"energy_kj": 83.55741416295369
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 3468.3769542900345,
+"delivered": 0.6588009174064148,
+"hard_delivered": 0.5405162529807387,
+"energy_kj": 83.53798032251994
+},
+"rule of thumb": {
+"bits_per_joule": 3594.400961081514,
+"delivered": 0.682567648959039,
+"hard_delivered": 0.6064987959576341,
+"energy_kj": 83.54164803695679
+}
+}
+},
+{
+"scenario": "streets-2000117",
+"results": {
+"nothing": {
+"bits_per_joule": 145425.870287391,
+"delivered": 0.5385174083567135,
+"hard_delivered": NaN,
+"energy_kj": 43.48496458435059
+},
+"optimised": {
+"bits_per_joule": 146643.45775417227,
+"delivered": 0.5436819360865041,
+"hard_delivered": NaN,
+"energy_kj": 43.51804182306925
+},
+"random place, best angle": {
+"bits_per_joule": 146366.79638797793,
+"delivered": 0.5433839858133929,
+"hard_delivered": NaN,
+"energy_kj": 43.54835393778483
+},
+"best place, random angle": {
+"bits_per_joule": 146556.52698603712,
+"delivered": 0.5435892491271067,
+"hard_delivered": NaN,
+"energy_kj": 43.53150998433431
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 146388.95166717784,
+"delivered": 0.5428005181827674,
+"hard_delivered": NaN,
+"energy_kj": 43.52079118855795
+},
+"rule of thumb": {
+"bits_per_joule": 147251.68361893375,
+"delivered": 0.5464202791168662,
+"hard_delivered": NaN,
+"energy_kj": 43.53672735722859
+}
+}
+},
+{
+"scenario": "campus-2000118",
+"results": {
+"nothing": {
+"bits_per_joule": 25951.534710728858,
+"delivered": 0.9122912003520193,
+"hard_delivered": 0.566741011431054,
+"energy_kj": 86.43292858250936
+},
+"optimised": {
+"bits_per_joule": 26252.382125566088,
+"delivered": 0.9221330352997726,
+"hard_delivered": 0.6192992614636345,
+"energy_kj": 86.36506416702271
+},
+"random place, best angle": {
+"bits_per_joule": 25919.415925624286,
+"delivered": 0.9111143684006547,
+"hard_delivered": 0.5641489536189298,
+"energy_kj": 86.42629478327433
+},
+"best place, random angle": {
+"bits_per_joule": 26265.995696315906,
+"delivered": 0.9228505225184188,
+"hard_delivered": 0.6242554639914908,
+"energy_kj": 86.38544278462729
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 25976.249477162004,
+"delivered": 0.9136250635090212,
+"hard_delivered": 0.5737275022415731,
+"energy_kj": 86.4786863975525
+},
+"rule of thumb": {
+"bits_per_joule": 26112.55158405671,
+"delivered": 0.9177257801208624,
+"hard_delivered": 0.5954429025651513,
+"energy_kj": 86.41329730987549
+}
+}
+},
+{
+"scenario": "towers-2000119",
+"results": {
+"nothing": {
+"bits_per_joule": 2794775.0427758535,
+"delivered": 0.8689271765881198,
+"hard_delivered": NaN,
+"energy_kj": 49.777764031728104
+},
+"optimised": {
+"bits_per_joule": 2971851.905938229,
+"delivered": 0.9517313789155842,
+"hard_delivered": NaN,
+"energy_kj": 51.42601785151164
+},
+"random place, best angle": {
+"bits_per_joule": 2854886.665513707,
+"delivered": 0.921503129874683,
+"hard_delivered": NaN,
+"energy_kj": 51.82548383967082
+},
+"best place, random angle": {
+"bits_per_joule": 2872905.5052601164,
+"delivered": 0.9152423161411489,
+"hard_delivered": NaN,
+"energy_kj": 51.324634785970055
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 3001390.3947212454,
+"delivered": 0.9494847433410919,
+"hard_delivered": NaN,
+"energy_kj": 50.85403047307332
+},
+"rule of thumb": {
+"bits_per_joule": 2958475.7284788345,
+"delivered": 0.9387284174315941,
+"hard_delivered": NaN,
+"energy_kj": 51.03391298039753
+}
+}
+},
+{
+"scenario": "courtyard-2000121",
+"results": {
+"nothing": {
+"bits_per_joule": 28679.78502661561,
+"delivered": 0.6206752605757317,
+"hard_delivered": 0.4862768277618375,
+"energy_kj": 41.93514462153117
+},
+"optimised": {
+"bits_per_joule": 29313.9513630679,
+"delivered": 0.6349305925564287,
+"hard_delivered": 0.5461294352790886,
+"energy_kj": 41.99311964797974
+},
+"random place, best angle": {
+"bits_per_joule": 28746.581394219873,
+"delivered": 0.6221885684094477,
+"hard_delivered": 0.4887705083184766,
+"energy_kj": 41.943790561676025
+},
+"best place, random angle": {
+"bits_per_joule": 28679.785060913568,
+"delivered": 0.6206752613665704,
+"hard_delivered": 0.4862768277220932,
+"energy_kj": 41.93514462153117
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 29619.95107105974,
+"delivered": 0.6423308805297218,
+"hard_delivered": 0.5758272311509643,
+"energy_kj": 41.989791044871005
+},
+"rule of thumb": {
+"bits_per_joule": 29357.0687831982,
+"delivered": 0.6367170892067217,
+"hard_delivered": 0.5450028050391679,
+"energy_kj": 41.9963376121521
+}
+}
+},
+{
+"scenario": "streets-2000122",
+"results": {
+"nothing": {
+"bits_per_joule": 24504.702170775614,
+"delivered": 0.6394119017291274,
+"hard_delivered": NaN,
+"energy_kj": 30.13123885345459
+},
+"optimised": {
+"bits_per_joule": 25306.677931715476,
+"delivered": 0.6616953499883916,
+"hard_delivered": NaN,
+"energy_kj": 30.215233150482177
+},
+"random place, best angle": {
+"bits_per_joule": 24878.140587042857,
+"delivered": 0.650799680706797,
+"hard_delivered": NaN,
+"energy_kj": 30.193077359517417
+},
+"best place, random angle": {
+"bits_per_joule": 24795.952348364386,
+"delivered": 0.6473287424422871,
+"hard_delivered": NaN,
+"energy_kj": 30.150199736277262
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 25298.181516563553,
+"delivered": 0.6605753913802269,
+"hard_delivered": NaN,
+"energy_kj": 30.16161315663656
+},
+"rule of thumb": {
+"bits_per_joule": 25325.41749206794,
+"delivered": 0.6607555339127723,
+"hard_delivered": NaN,
+"energy_kj": 30.135320009867353
+}
+}
+},
+{
+"scenario": "towers-2000124",
+"results": {
+"nothing": {
+"bits_per_joule": 2422246.949607977,
+"delivered": 0.511059992197222,
+"hard_delivered": NaN,
+"energy_kj": 9.820397969563802
+},
+"optimised": {
+"bits_per_joule": 2734890.6057288893,
+"delivered": 0.5637665708607592,
+"hard_delivered": NaN,
+"energy_kj": 9.63861036046346
+},
+"random place, best angle": {
+"bits_per_joule": 2694412.724843446,
+"delivered": 0.5677295625014601,
+"hard_delivered": NaN,
+"energy_kj": 9.847097967783611
+},
+"best place, random angle": {
+"bits_per_joule": 2530680.27105079,
+"delivered": 0.5340194949251102,
+"hard_delivered": NaN,
+"energy_kj": 9.821745800018311
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 2653936.955365263,
+"delivered": 0.5620957724532403,
+"hard_delivered": NaN,
+"energy_kj": 9.881142929077148
+},
+"rule of thumb": {
+"bits_per_joule": 2814941.690349017,
+"delivered": 0.5853452549430734,
+"hard_delivered": NaN,
+"energy_kj": 9.746436452229817
+}
+}
+},
+{
+"scenario": "streets-2000127",
+"results": {
+"nothing": {
+"bits_per_joule": 5633.567422872323,
+"delivered": 0.9186885578736265,
+"hard_delivered": NaN,
+"energy_kj": 61.37891071192423
+},
+"optimised": {
+"bits_per_joule": 5678.926538592844,
+"delivered": 0.9258753025170255,
+"hard_delivered": NaN,
+"energy_kj": 61.36559337234497
+},
+"random place, best angle": {
+"bits_per_joule": 5638.921308583294,
+"delivered": 0.9177941099194147,
+"hard_delivered": NaN,
+"energy_kj": 61.260715714772545
+},
+"best place, random angle": {
+"bits_per_joule": 5683.490375225341,
+"delivered": 0.9263284183318135,
+"hard_delivered": NaN,
+"energy_kj": 61.346424050649
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 5680.892308046046,
+"delivered": 0.9260720955122235,
+"hard_delivered": NaN,
+"energy_kj": 61.36818176142375
+},
+"rule of thumb": {
+"bits_per_joule": 5643.8933265003,
+"delivered": 0.9197858490807317,
+"hard_delivered": NaN,
+"energy_kj": 61.33654145812988
+}
+}
+},
+{
+"scenario": "campus-2000128",
+"results": {
+"nothing": {
+"bits_per_joule": 4551.708018544319,
+"delivered": 0.9090506117259057,
+"hard_delivered": 0.8398867502892076,
+"energy_kj": 45.9298188794454
+},
+"optimised": {
+"bits_per_joule": 4626.22981650721,
+"delivered": 0.9255541980641734,
+"hard_delivered": 0.871970185791155,
+"energy_kj": 46.00516704559326
+},
+"random place, best angle": {
+"bits_per_joule": 4555.75684858035,
+"delivered": 0.9098564125279774,
+"hard_delivered": 0.841351281819473,
+"energy_kj": 45.9298188794454
+},
+"best place, random angle": {
+"bits_per_joule": 4609.79413994365,
+"delivered": 0.920859361381048,
+"hard_delivered": 0.8635913130915703,
+"energy_kj": 45.946033535003664
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 4627.075582685763,
+"delivered": 0.9233262401075598,
+"hard_delivered": 0.8686669988157791,
+"energy_kj": 45.890192862192784
+},
+"rule of thumb": {
+"bits_per_joule": 4596.524483079456,
+"delivered": 0.9173813091247222,
+"hard_delivered": 0.8549239007119352,
+"energy_kj": 45.90141571172078
+}
+}
+},
+{
+"scenario": "towers-2000129",
+"results": {
+"nothing": {
+"bits_per_joule": 4716.781029417269,
+"delivered": 0.961682556338589,
+"hard_delivered": NaN,
+"energy_kj": 32.25089990234375
+},
+"optimised": {
+"bits_per_joule": 4699.83247699025,
+"delivered": 0.9585187775533172,
+"hard_delivered": NaN,
+"energy_kj": 32.260073772430424
+},
+"random place, best angle": {
+"bits_per_joule": 4716.873813722571,
+"delivered": 0.9621541077716648,
+"hard_delivered": NaN,
+"energy_kj": 32.265400145212816
+},
+"best place, random angle": {
+"bits_per_joule": 4705.645075311807,
+"delivered": 0.9605670801534973,
+"hard_delivered": NaN,
+"energy_kj": 32.29049533716837
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 4705.1480297812395,
+"delivered": 0.9616406169641877,
+"hard_delivered": NaN,
+"energy_kj": 32.32806425476074
+},
+"rule of thumb": {
+"bits_per_joule": 4696.123888245045,
+"delivered": 0.9581565360792242,
+"hard_delivered": NaN,
+"energy_kj": 32.26917711257934
+}
+}
+},
+{
+"scenario": "streets-2000132",
+"results": {
+"nothing": {
+"bits_per_joule": 3020066.044844477,
+"delivered": 0.5680787292906159,
+"hard_delivered": NaN,
+"energy_kj": 87.51500948842367
+},
+"optimised": {
+"bits_per_joule": 3146631.8373757256,
+"delivered": 0.5911372524036637,
+"hard_delivered": NaN,
+"energy_kj": 87.42812745157876
+},
+"random place, best angle": {
+"bits_per_joule": 3053540.7099644653,
+"delivered": 0.5748982493059022,
+"hard_delivered": NaN,
+"energy_kj": 87.5821642481486
+},
+"best place, random angle": {
+"bits_per_joule": 3109386.9023947953,
+"delivered": 0.584293770595176,
+"hard_delivered": NaN,
+"energy_kj": 87.43828826395672
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 3165690.66737449,
+"delivered": 0.5942395565634633,
+"hard_delivered": NaN,
+"energy_kj": 87.38724872334798
+},
+"rule of thumb": {
+"bits_per_joule": 3156855.5173152387,
+"delivered": 0.5935141981800073,
+"hard_delivered": NaN,
+"energy_kj": 87.50173046366372
+}
+}
+},
+{
+"scenario": "campus-2000133",
+"results": {
+"nothing": {
+"bits_per_joule": 89585.93661779858,
+"delivered": 0.3421387343747009,
+"hard_delivered": 0.004870243561510742,
+"energy_kj": 6.326781299591064
+},
+"optimised": {
+"bits_per_joule": 92735.19150109885,
+"delivered": 0.3518060111308126,
+"hard_delivered": 0.09381562808877193,
+"energy_kj": 6.288626143137614
+},
+"random place, best angle": {
+"bits_per_joule": 89897.38276615134,
+"delivered": 0.34327381654101824,
+"hard_delivered": 0.010373634626215423,
+"energy_kj": 6.326781299591064
+},
+"best place, random angle": {
+"bits_per_joule": 94145.21046977374,
+"delivered": 0.3562351713453154,
+"hard_delivered": 0.05237444446932069,
+"energy_kj": 6.274723934173584
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 93582.69777852538,
+"delivered": 0.3533782303033827,
+"hard_delivered": 0.08973537986082596,
+"energy_kj": 6.2655525932312015
+},
+"rule of thumb": {
+"bits_per_joule": 92164.78359113312,
+"delivered": 0.3480026528182781,
+"hard_delivered": 0.05356736449611349,
+"energy_kj": 6.260754839579263
+}
+}
+},
+{
+"scenario": "towers-2000134",
+"results": {
+"nothing": {
+"bits_per_joule": 32583.728178897647,
+"delivered": 0.9141046976577675,
+"hard_delivered": NaN,
+"energy_kj": 71.32291375478108
+},
+"optimised": {
+"bits_per_joule": 32887.85510837128,
+"delivered": 0.9227143614490366,
+"hard_delivered": NaN,
+"energy_kj": 71.32584784444172
+},
+"random place, best angle": {
+"bits_per_joule": 32729.67234405265,
+"delivered": 0.9180155983482577,
+"hard_delivered": NaN,
+"energy_kj": 71.31114705403645
+},
+"best place, random angle": {
+"bits_per_joule": 32587.178783337764,
+"delivered": 0.915011428839278,
+"hard_delivered": NaN,
+"energy_kj": 71.39753222401937
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 32857.395662708455,
+"delivered": 0.9235756644049391,
+"hard_delivered": NaN,
+"energy_kj": 71.46125990549724
+},
+"rule of thumb": {
+"bits_per_joule": 32824.677707945564,
+"delivered": 0.9219051938741138,
+"hard_delivered": NaN,
+"energy_kj": 71.4076359469096
+}
+}
+},
+{
+"scenario": "courtyard-2000136",
+"results": {
+"nothing": {
+"bits_per_joule": 6186.427386407887,
+"delivered": 0.7090879179833361,
+"hard_delivered": 0.666075787012873,
+"energy_kj": 46.45119218063355
+},
+"optimised": {
+"bits_per_joule": 6350.032626897273,
+"delivered": 0.72890905955513,
+"hard_delivered": 0.6754622730102217,
+"energy_kj": 46.51854103342692
+},
+"random place, best angle": {
+"bits_per_joule": 6261.082481223771,
+"delivered": 0.7209416069966714,
+"hard_delivered": 0.6964270091635529,
+"energy_kj": 46.65169409179688
+},
+"best place, random angle": {
+"bits_per_joule": 6196.880864457223,
+"delivered": 0.7099912693252102,
+"hard_delivered": 0.6665848715253326,
+"energy_kj": 46.40689562352498
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 6283.105115827054,
+"delivered": 0.7209289847063628,
+"hard_delivered": 0.6842485099253324,
+"energy_kj": 46.47361415481567
+},
+"rule of thumb": {
+"bits_per_joule": 6200.955895830642,
+"delivered": 0.7125920955151107,
+"hard_delivered": 0.6481656282858378,
+"energy_kj": 46.54376669311523
+}
+}
+},
+{
+"scenario": "streets-2000137",
+"results": {
+"nothing": {
+"bits_per_joule": 3096837.252654883,
+"delivered": 0.5650325348580593,
+"hard_delivered": NaN,
+"energy_kj": 42.70132859547933
+},
+"optimised": {
+"bits_per_joule": 3237777.6458524885,
+"delivered": 0.5897552459304288,
+"hard_delivered": NaN,
+"energy_kj": 42.64724126434326
+},
+"random place, best angle": {
+"bits_per_joule": 3238332.9404646577,
+"delivered": 0.5901736081788708,
+"hard_delivered": NaN,
+"energy_kj": 42.66248905944824
+},
+"best place, random angle": {
+"bits_per_joule": 3209297.3826620784,
+"delivered": 0.583863577067116,
+"hard_delivered": NaN,
+"energy_kj": 42.61583671442668
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 3245852.543858112,
+"delivered": 0.5919638734882012,
+"hard_delivered": NaN,
+"energy_kj": 42.72295917256673
+},
+"rule of thumb": {
+"bits_per_joule": 3260739.2776692114,
+"delivered": 0.5945856748155325,
+"hard_delivered": NaN,
+"energy_kj": 42.72812094243367
+}
+}
+},
+{
+"scenario": "campus-2000138",
+"results": {
+"nothing": {
+"bits_per_joule": 12736.658216583292,
+"delivered": 0.550864793694566,
+"hard_delivered": 0.0868417453265321,
+"energy_kj": 73.22158936309813
+},
+"optimised": {
+"bits_per_joule": 15087.301399431546,
+"delivered": 0.6532654161179979,
+"hard_delivered": 0.3291263704465195,
+"energy_kj": 73.18319649887086
+},
+"random place, best angle": {
+"bits_per_joule": 13499.621461119903,
+"delivered": 0.5834818616105227,
+"hard_delivered": 0.16353165692081187,
+"energy_kj": 73.13257461929321
+},
+"best place, random angle": {
+"bits_per_joule": 13981.712867783219,
+"delivered": 0.6056663321173326,
+"hard_delivered": 0.20438433814169485,
+"energy_kj": 73.24837473678589
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 14431.348879128962,
+"delivered": 0.6251367841677445,
+"hard_delivered": 0.25913374555048324,
+"energy_kj": 73.20252360916137
+},
+"rule of thumb": {
+"bits_per_joule": 14843.940212427713,
+"delivered": 0.6421408990823222,
+"hard_delivered": 0.3032796412314744,
+"energy_kj": 73.14596956125895
+}
+}
+},
+{
+"scenario": "towers-2000139",
+"results": {
+"nothing": {
+"bits_per_joule": 27041.585158706068,
+"delivered": 0.7532479343738142,
+"hard_delivered": NaN,
+"energy_kj": 23.211785778045652
+},
+"optimised": {
+"bits_per_joule": 27475.386535888254,
+"delivered": 0.7653182371765871,
+"hard_delivered": NaN,
+"energy_kj": 23.207661771138504
+},
+"random place, best angle": {
+"bits_per_joule": 27123.28946829604,
+"delivered": 0.7552062290733281,
+"hard_delivered": NaN,
+"energy_kj": 23.207021882375084
+},
+"best place, random angle": {
+"bits_per_joule": 27335.71797096277,
+"delivered": 0.7604223463632213,
+"hard_delivered": NaN,
+"energy_kj": 23.182940554300945
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 27555.503830129575,
+"delivered": 0.7674427190177253,
+"hard_delivered": NaN,
+"energy_kj": 23.207864662170408
+},
+"rule of thumb": {
+"bits_per_joule": 27436.195454219505,
+"delivered": 0.7638405070241384,
+"hard_delivered": NaN,
+"energy_kj": 23.197761423746744
+}
+}
+},
+{
+"scenario": "courtyard-2000141",
+"results": {
+"nothing": {
+"bits_per_joule": 4921.252340729492,
+"delivered": 0.6383348836211101,
+"hard_delivered": 0.4392231171045182,
+"energy_kj": 73.52099638748167
+},
+"optimised": {
+"bits_per_joule": 5159.822717685169,
+"delivered": 0.668724048203671,
+"hard_delivered": 0.572089434630046,
+"energy_kj": 73.48607159678141
+},
+"random place, best angle": {
+"bits_per_joule": 4938.794660616044,
+"delivered": 0.6409269675106776,
+"hard_delivered": 0.4412119286342122,
+"energy_kj": 73.57445549138387
+},
+"best place, random angle": {
+"bits_per_joule": 5002.060135534897,
+"delivered": 0.6492653344886966,
+"hard_delivered": 0.48110170850299117,
+"energy_kj": 73.57823531468709
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 5134.7521387790675,
+"delivered": 0.6656135122897124,
+"hard_delivered": 0.5442051589675799,
+"energy_kj": 73.53518655141194
+},
+"rule of thumb": {
+"bits_per_joule": 5083.675092258796,
+"delivered": 0.6586246790266806,
+"hard_delivered": 0.5023317975841769,
+"energy_kj": 73.53772701517741
+}
+}
+},
+{
+"scenario": "streets-2000142",
+"results": {
+"nothing": {
+"bits_per_joule": 4745.531417091102,
+"delivered": 0.7402925372218223,
+"hard_delivered": NaN,
+"energy_kj": 15.03928370920817
+},
+"optimised": {
+"bits_per_joule": 4860.807324403755,
+"delivered": 0.7495119125514714,
+"hard_delivered": NaN,
+"energy_kj": 14.868057777404786
+},
+"random place, best angle": {
+"bits_per_joule": 4842.850318678425,
+"delivered": 0.7505555158584046,
+"hard_delivered": NaN,
+"energy_kj": 14.923762004852295
+},
+"best place, random angle": {
+"bits_per_joule": 4833.198027444546,
+"delivered": 0.7358178693729549,
+"hard_delivered": NaN,
+"energy_kj": 14.640434636433918
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 4885.483054922549,
+"delivered": 0.7465336668326291,
+"hard_delivered": NaN,
+"energy_kj": 14.750927090962726
+},
+"rule of thumb": {
+"bits_per_joule": 4927.044615980988,
+"delivered": 0.7631382700522167,
+"hard_delivered": NaN,
+"energy_kj": 15.055082280476888
+}
+}
+},
+{
+"scenario": "campus-2000143",
+"results": {
+"nothing": {
+"bits_per_joule": 6436.651573501651,
+"delivered": 0.7687277810822862,
+"hard_delivered": 0.4880210069924851,
+"energy_kj": 63.27260083897909
+},
+"optimised": {
+"bits_per_joule": 6599.766708869674,
+"delivered": 0.7852603858914747,
+"hard_delivered": 0.5720376552948209,
+"energy_kj": 63.02406085205079
+},
+"random place, best angle": {
+"bits_per_joule": 6463.393729056699,
+"delivered": 0.7722779366151441,
+"hard_delivered": 0.49875530498380954,
+"energy_kj": 63.29557811737061
+},
+"best place, random angle": {
+"bits_per_joule": 6578.0777369288735,
+"delivered": 0.7796254036446584,
+"hard_delivered": 0.5617139408465007,
+"energy_kj": 62.74987931442261
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 6555.566132478307,
+"delivered": 0.7787566256889086,
+"hard_delivered": 0.5468507251173401,
+"energy_kj": 62.88192585372925
+},
+"rule of thumb": {
+"bits_per_joule": 6624.698944877396,
+"delivered": 0.7796020106693975,
+"hard_delivered": 0.5896574416451558,
+"energy_kj": 62.35478866195678
+}
+}
+},
+{
+"scenario": "towers-2000144",
+"results": {
+"nothing": {
+"bits_per_joule": 126712.95010300135,
+"delivered": 0.6412493483664986,
+"hard_delivered": NaN,
+"energy_kj": 29.9239824180603
+},
+"optimised": {
+"bits_per_joule": 127998.80366176777,
+"delivered": 0.6457089545396322,
+"hard_delivered": NaN,
+"energy_kj": 29.833387313842774
+},
+"random place, best angle": {
+"bits_per_joule": 127558.43883067834,
+"delivered": 0.6451724666356742,
+"hard_delivered": NaN,
+"energy_kj": 29.907235617319742
+},
+"best place, random angle": {
+"bits_per_joule": 127080.36881779828,
+"delivered": 0.641963924287114,
+"hard_delivered": NaN,
+"energy_kj": 29.879598601023357
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 128070.35759795716,
+"delivered": 0.6464965325744522,
+"hard_delivered": NaN,
+"energy_kj": 29.855296515146893
+},
+"rule of thumb": {
+"bits_per_joule": 128143.01731910727,
+"delivered": 0.6484747511382812,
+"hard_delivered": NaN,
+"energy_kj": 29.90335976664225
+}
+}
+},
+{
+"scenario": "courtyard-2000146",
+"results": {
+"nothing": {
+"bits_per_joule": 99572.08863930732,
+"delivered": 0.5600252292378987,
+"hard_delivered": 0.4815331436461203,
+"energy_kj": 72.70775151189169
+},
+"optimised": {
+"bits_per_joule": 108997.78725071056,
+"delivered": 0.6090739741424537,
+"hard_delivered": 0.581415368587297,
+"energy_kj": 72.53635819117228
+},
+"random place, best angle": {
+"bits_per_joule": 100141.56455481249,
+"delivered": 0.562238819586571,
+"hard_delivered": 0.48223829756680253,
+"energy_kj": 72.67732817840577
+},
+"best place, random angle": {
+"bits_per_joule": 106778.17848203548,
+"delivered": 0.5997715983219086,
+"hard_delivered": 0.5641694472592688,
+"energy_kj": 72.84126872380574
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 108321.85680676844,
+"delivered": 0.6064962940547572,
+"hard_delivered": 0.5934753099332072,
+"energy_kj": 72.54100166575114
+},
+"rule of thumb": {
+"bits_per_joule": 107579.01254176472,
+"delivered": 0.6033999207454722,
+"hard_delivered": 0.5693138207454687,
+"energy_kj": 72.67476589711508
+}
+}
+},
+{
+"scenario": "streets-2000147",
+"results": {
+"nothing": {
+"bits_per_joule": 66278.72345151582,
+"delivered": 0.6351428605422048,
+"hard_delivered": NaN,
+"energy_kj": 110.89855121739704
+},
+"optimised": {
+"bits_per_joule": 66714.37039562788,
+"delivered": 0.63933988579226,
+"hard_delivered": NaN,
+"energy_kj": 110.8966024169922
+},
+"random place, best angle": {
+"bits_per_joule": 66375.56611634084,
+"delivered": 0.6367861288530521,
+"hard_delivered": NaN,
+"energy_kj": 111.01080539449056
+},
+"best place, random angle": {
+"bits_per_joule": 66529.8086293375,
+"delivered": 0.6363069268531911,
+"hard_delivered": NaN,
+"energy_kj": 110.68177333450318
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 66692.03098353249,
+"delivered": 0.6392814354617212,
+"hard_delivered": NaN,
+"energy_kj": 110.92356524276732
+},
+"rule of thumb": {
+"bits_per_joule": 66558.54253634163,
+"delivered": 0.6381386620634105,
+"hard_delivered": NaN,
+"energy_kj": 110.95438792546588
+}
+}
+},
+{
+"scenario": "campus-2000148",
+"results": {
+"nothing": {
+"bits_per_joule": 5304.3642266814695,
+"delivered": 0.4799867407052167,
+"hard_delivered": 0.11296013699606815,
+"energy_kj": 72.25266754277547
+},
+"optimised": {
+"bits_per_joule": 5994.456398954123,
+"delivered": 0.542756354182307,
+"hard_delivered": 0.28473646594944146,
+"energy_kj": 72.30284999338785
+},
+"random place, best angle": {
+"bits_per_joule": 5307.061612361274,
+"delivered": 0.4802648997698502,
+"hard_delivered": 0.11338298741103342,
+"energy_kj": 72.25660161209106
+},
+"best place, random angle": {
+"bits_per_joule": 5605.627066921507,
+"delivered": 0.5078643218031372,
+"hard_delivered": 0.18739665052741336,
+"energy_kj": 72.30524561055502
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 5976.064535955462,
+"delivered": 0.541226327315549,
+"hard_delivered": 0.28242980057145095,
+"energy_kj": 72.31944917170206
+},
+"rule of thumb": {
+"bits_per_joule": 5989.718337281124,
+"delivered": 0.5424527161688758,
+"hard_delivered": 0.2855629937350598,
+"energy_kj": 72.30805854924519
+}
+}
+},
+{
+"scenario": "towers-2000149",
+"results": {
+"nothing": {
+"bits_per_joule": 11004.291752884705,
+"delivered": 0.7111016194443751,
+"hard_delivered": NaN,
+"energy_kj": 34.2114320526123
+},
+"optimised": {
+"bits_per_joule": 11027.51156573554,
+"delivered": 0.714583626252323,
+"hard_delivered": NaN,
+"energy_kj": 34.30061568196615
+},
+"random place, best angle": {
+"bits_per_joule": 11035.062833913915,
+"delivered": 0.7140209440924786,
+"hard_delivered": NaN,
+"energy_kj": 34.25804717381796
+},
+"best place, random angle": {
+"bits_per_joule": 10994.957343370526,
+"delivered": 0.7118209582320688,
+"hard_delivered": NaN,
+"energy_kj": 34.27791039911906
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 11027.51156573554,
+"delivered": 0.714583626252323,
+"hard_delivered": NaN,
+"energy_kj": 34.30061568196615
+},
+"rule of thumb": {
+"bits_per_joule": 10993.29606460897,
+"delivered": 0.7113344419688267,
+"hard_delivered": NaN,
+"energy_kj": 34.256433040618894
+}
+}
+},
+{
+"scenario": "courtyard-2000151",
+"results": {
+"nothing": {
+"bits_per_joule": 5208929.741968324,
+"delivered": 0.475984727591018,
+"hard_delivered": 0.4399598500807142,
+"energy_kj": 43.439698706309
+},
+"optimised": {
+"bits_per_joule": 6286800.596325031,
+"delivered": 0.5774018249277012,
+"hard_delivered": 0.7758665330413607,
+"energy_kj": 43.700848101298014
+},
+"random place, best angle": {
+"bits_per_joule": 5595192.706418702,
+"delivered": 0.5104320376790082,
+"hard_delivered": 0.4714872478748318,
+"energy_kj": 43.36318987274169
+},
+"best place, random angle": {
+"bits_per_joule": 5406965.923627064,
+"delivered": 0.49466860281836483,
+"hard_delivered": 0.5077823236904521,
+"energy_kj": 43.46973604838053
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 6268254.6146096485,
+"delivered": 0.5750887757341069,
+"hard_delivered": 0.749329398066649,
+"energy_kj": 43.64669544474284
+},
+"rule of thumb": {
+"bits_per_joule": 6215242.154845464,
+"delivered": 0.568596010419011,
+"hard_delivered": 0.7525454197910356,
+"energy_kj": 43.50630855687459
+}
+}
+},
+{
+"scenario": "streets-2000152",
+"results": {
+"nothing": {
+"bits_per_joule": 26720.477111543838,
+"delivered": 0.8208770722830584,
+"hard_delivered": NaN,
+"energy_kj": 128.32180276234945
+},
+"optimised": {
+"bits_per_joule": 26832.954023482984,
+"delivered": 0.8242792173262986,
+"hard_delivered": NaN,
+"energy_kj": 128.28074106470743
+},
+"random place, best angle": {
+"bits_per_joule": 26746.522396004326,
+"delivered": 0.8217707036512832,
+"hard_delivered": NaN,
+"energy_kj": 128.3351609026591
+},
+"best place, random angle": {
+"bits_per_joule": 26817.084479478624,
+"delivered": 0.8239648744919431,
+"hard_delivered": NaN,
+"energy_kj": 128.3142109820048
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 26830.01238240707,
+"delivered": 0.8240542330936567,
+"hard_delivered": NaN,
+"energy_kj": 128.26096018473308
+},
+"rule of thumb": {
+"bits_per_joule": 26849.362696712313,
+"delivered": 0.8250591374847728,
+"hard_delivered": NaN,
+"energy_kj": 128.3413010559082
+}
+}
+},
+{
+"scenario": "campus-2000153",
+"results": {
+"nothing": {
+"bits_per_joule": 34434.447366968736,
+"delivered": 0.5612542072938259,
+"hard_delivered": 0.10652954431564741,
+"energy_kj": 21.87218936538697
+},
+"optimised": {
+"bits_per_joule": 36488.252329236915,
+"delivered": 0.5950637109396434,
+"hard_delivered": 0.22659467475033523,
+"energy_kj": 21.865714230855303
+},
+"random place, best angle": {
+"bits_per_joule": 36365.31132724831,
+"delivered": 0.5922033197966965,
+"hard_delivered": 0.15687538688465372,
+"energy_kj": 21.894614735921223
+},
+"best place, random angle": {
+"bits_per_joule": 35282.019931298964,
+"delivered": 0.5749962058761517,
+"hard_delivered": 0.14562028205916852,
+"energy_kj": 21.862037158966064
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 35723.617549519906,
+"delivered": 0.5833984977652442,
+"hard_delivered": 0.21418548633297052,
+"energy_kj": 21.84872335179647
+},
+"rule of thumb": {
+"bits_per_joule": 36632.63551817737,
+"delivered": 0.5968804192363782,
+"hard_delivered": 0.22239470159082853,
+"energy_kj": 21.82448940149943
+}
+}
+},
+{
+"scenario": "towers-2000154",
+"results": {
+"nothing": {
+"bits_per_joule": 15310.025859849584,
+"delivered": 0.7565762456145112,
+"hard_delivered": NaN,
+"energy_kj": 72.64248384857177
+},
+"optimised": {
+"bits_per_joule": 15285.653207897496,
+"delivered": 0.7600126247078943,
+"hard_delivered": NaN,
+"energy_kj": 73.11128929392497
+},
+"random place, best angle": {
+"bits_per_joule": 15200.616800211474,
+"delivered": 0.7714081343819519,
+"hard_delivered": NaN,
+"energy_kj": 74.68445170720419
+},
+"best place, random angle": {
+"bits_per_joule": 15405.907213731167,
+"delivered": 0.7607388887430062,
+"hard_delivered": NaN,
+"energy_kj": 72.65890893681843
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 15231.854640060716,
+"delivered": 0.7615030262529826,
+"hard_delivered": NaN,
+"energy_kj": 73.54106123987835
+},
+"rule of thumb": {
+"bits_per_joule": 15349.880793578312,
+"delivered": 0.7623306010008641,
+"hard_delivered": NaN,
+"energy_kj": 73.0965843594869
+}
+}
+},
+{
+"scenario": "streets-2000157",
+"results": {
+"nothing": {
+"bits_per_joule": 245199.52610049926,
+"delivered": 0.3014838911997535,
+"hard_delivered": 0.23711167636841868,
+"energy_kj": 25.865563398996986
+},
+"optimised": {
+"bits_per_joule": 249770.66419899574,
+"delivered": 0.30728975799649205,
+"hard_delivered": 0.23356512313056665,
+"energy_kj": 25.882877025604248
+},
+"random place, best angle": {
+"bits_per_joule": 249250.48344506312,
+"delivered": 0.3075965871971103,
+"hard_delivered": 0.23613654661849956,
+"energy_kj": 25.906994185129804
+},
+"best place, random angle": {
+"bits_per_joule": 248444.40541131183,
+"delivered": 0.30560035112604916,
+"hard_delivered": 0.2349661908153364,
+"energy_kj": 25.890079984029132
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 249351.3641723983,
+"delivered": 0.3068070797430278,
+"hard_delivered": 0.23351918730047774,
+"energy_kj": 25.882577089945475
+},
+"rule of thumb": {
+"bits_per_joule": 248614.23932619585,
+"delivered": 0.30387078827074254,
+"hard_delivered": 0.24236406891323328,
+"energy_kj": 25.72331572341919
+}
+}
+},
+{
+"scenario": "campus-2000158",
+"results": {
+"nothing": {
+"bits_per_joule": 3708532.4698382355,
+"delivered": 0.37771781644519636,
+"hard_delivered": 0.0023310848478164474,
+"energy_kj": 90.2863117904663
+},
+"optimised": {
+"bits_per_joule": 4108329.8586411355,
+"delivered": 0.4183182077909135,
+"hard_delivered": 0.06505123228438157,
+"energy_kj": 90.43675317382811
+},
+"random place, best angle": {
+"bits_per_joule": 3716778.9625370516,
+"delivered": 0.3785762708901661,
+"hard_delivered": 0.002332604650327798,
+"energy_kj": 90.2863117904663
+},
+"best place, random angle": {
+"bits_per_joule": 4059960.4062715326,
+"delivered": 0.4131081470492102,
+"hard_delivered": 0.06099998257561886,
+"energy_kj": 90.28444392267863
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 3883807.578998061,
+"delivered": 0.39597244870481435,
+"hard_delivered": 0.0025947050145782523,
+"energy_kj": 90.38271396636962
+},
+"rule of thumb": {
+"bits_per_joule": 4143671.718319519,
+"delivered": 0.42213430020323317,
+"hard_delivered": 0.09343477109580522,
+"energy_kj": 90.35045543162028
+}
+}
+},
+{
+"scenario": "towers-2000159",
+"results": {
+"nothing": {
+"bits_per_joule": 353255.7472171798,
+"delivered": 0.3897101715041409,
+"hard_delivered": NaN,
+"energy_kj": 33.21498681131999
+},
+"optimised": {
+"bits_per_joule": 359094.926387069,
+"delivered": 0.39830302137614787,
+"hard_delivered": NaN,
+"energy_kj": 33.38572845204671
+},
+"random place, best angle": {
+"bits_per_joule": 356859.5978680001,
+"delivered": 0.39409128853999986,
+"hard_delivered": NaN,
+"energy_kj": 33.25202382914225
+},
+"best place, random angle": {
+"bits_per_joule": 360217.91920281004,
+"delivered": 0.40027134478410487,
+"hard_delivered": NaN,
+"energy_kj": 33.45467216237386
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 360508.460079539,
+"delivered": 0.4013967280147801,
+"hard_delivered": NaN,
+"energy_kj": 33.52042397435506
+},
+"rule of thumb": {
+"bits_per_joule": 357942.6303301058,
+"delivered": 0.39986642241330217,
+"hard_delivered": NaN,
+"energy_kj": 33.643892684936525
+}
+}
+},
+{
+"scenario": "courtyard-2000161",
+"results": {
+"nothing": {
+"bits_per_joule": 170662.35648907782,
+"delivered": 0.5000312564538448,
+"hard_delivered": 0.3579845686102807,
+"energy_kj": 42.46348578770955
+},
+"optimised": {
+"bits_per_joule": 171734.51653475044,
+"delivered": 0.5059066750308358,
+"hard_delivered": 0.3833304925608643,
+"energy_kj": 42.6813959566752
+},
+"random place, best angle": {
+"bits_per_joule": 170343.2089713788,
+"delivered": 0.4996037601732341,
+"hard_delivered": 0.3579946758719834,
+"energy_kj": 42.54240758514404
+},
+"best place, random angle": {
+"bits_per_joule": 170348.61655210934,
+"delivered": 0.4998434765557665,
+"hard_delivered": 0.3555186773794472,
+"energy_kj": 42.52649090449015
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 171818.89225653402,
+"delivered": 0.5047053155393239,
+"hard_delivered": 0.40619176879407615,
+"energy_kj": 42.575806228637695
+},
+"rule of thumb": {
+"bits_per_joule": 171884.2268939581,
+"delivered": 0.5067410835420366,
+"hard_delivered": 0.3893246297957191,
+"energy_kj": 42.72212042744954
+}
+}
+},
+{
+"scenario": "streets-2000162",
+"results": {
+"nothing": {
+"bits_per_joule": 3268973.6149327043,
+"delivered": 0.48505569136949434,
+"hard_delivered": NaN,
+"energy_kj": 31.90761290740967
+},
+"optimised": {
+"bits_per_joule": 3567470.203658191,
+"delivered": 0.5201938608134996,
+"hard_delivered": NaN,
+"energy_kj": 31.367194250742596
+},
+"random place, best angle": {
+"bits_per_joule": 3423960.4901798116,
+"delivered": 0.5065508405635143,
+"hard_delivered": NaN,
+"energy_kj": 31.79477364730835
+},
+"best place, random angle": {
+"bits_per_joule": 3457717.2487138812,
+"delivered": 0.5025117351023817,
+"hard_delivered": NaN,
+"energy_kj": 31.267437048594157
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 3543273.0786662153,
+"delivered": 0.5265663114379389,
+"hard_delivered": NaN,
+"energy_kj": 31.95521022033692
+},
+"rule of thumb": {
+"bits_per_joule": 3443450.162152014,
+"delivered": 0.5067302512860183,
+"hard_delivered": NaN,
+"energy_kj": 31.640023026784263
+}
+}
+},
+{
+"scenario": "campus-2000163",
+"results": {
+"nothing": {
+"bits_per_joule": 118571.66094192165,
+"delivered": 0.47013651205255735,
+"hard_delivered": 0.0034712729533249256,
+"energy_kj": 34.24210869216919
+},
+"optimised": {
+"bits_per_joule": 122387.57324675238,
+"delivered": 0.4853164227166233,
+"hard_delivered": 0.05059196256442744,
+"energy_kj": 34.278711756388354
+},
+"random place, best angle": {
+"bits_per_joule": 120114.14129350393,
+"delivered": 0.4767417858910134,
+"hard_delivered": 0.023074758840475305,
+"energy_kj": 34.26742354710897
+},
+"best place, random angle": {
+"bits_per_joule": 121916.03754396585,
+"delivered": 0.4835730805150002,
+"hard_delivered": 0.016101573684087555,
+"energy_kj": 34.26878092575073
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 122136.28865918868,
+"delivered": 0.4842350435750629,
+"hard_delivered": 0.03417312025118572,
+"energy_kj": 34.25621660105387
+},
+"rule of thumb": {
+"bits_per_joule": 120426.54828518016,
+"delivered": 0.4775509589122821,
+"hard_delivered": 0.046540410122625026,
+"energy_kj": 34.24911622111003
+}
+}
+},
+{
+"scenario": "towers-2000164",
+"results": {
+"nothing": {
+"bits_per_joule": 6313.545707085476,
+"delivered": 0.9291377138534226,
+"hard_delivered": NaN,
+"energy_kj": 91.01798828252157
+},
+"optimised": {
+"bits_per_joule": 6314.8052675358485,
+"delivered": 0.929345145565151,
+"hard_delivered": NaN,
+"energy_kj": 91.02010813649497
+},
+"random place, best angle": {
+"bits_per_joule": 6315.3425007394535,
+"delivered": 0.9286916058998608,
+"hard_delivered": NaN,
+"energy_kj": 90.94786130396524
+},
+"best place, random angle": {
+"bits_per_joule": 6309.758198966653,
+"delivered": 0.9289866839008925,
+"hard_delivered": NaN,
+"energy_kj": 91.05738886515299
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 6316.016502374457,
+"delivered": 0.929528085469315,
+"hard_delivered": NaN,
+"energy_kj": 91.01973150380452
+},
+"rule of thumb": {
+"bits_per_joule": 6315.254181983358,
+"delivered": 0.9289610747009127,
+"hard_delivered": NaN,
+"energy_kj": 90.97505413691204
+}
+}
+},
+{
+"scenario": "courtyard-2000166",
+"results": {
+"nothing": {
+"bits_per_joule": 2576602.161462109,
+"delivered": 0.33170594729710307,
+"hard_delivered": 0.27125741046714047,
+"energy_kj": 57.522771965026855
+},
+"optimised": {
+"bits_per_joule": 2899212.10765924,
+"delivered": 0.3723305196034666,
+"hard_delivered": 0.3932617802120009,
+"energy_kj": 57.526920321146655
+},
+"random place, best angle": {
+"bits_per_joule": 2589293.7140804287,
+"delivered": 0.3331365389625793,
+"hard_delivered": 0.26882682292802557,
+"energy_kj": 57.51080863189697
+},
+"best place, random angle": {
+"bits_per_joule": 2836348.196720666,
+"delivered": 0.36394470049232486,
+"hard_delivered": 0.368136791707457,
+"energy_kj": 57.511680576324466
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 2912017.599974522,
+"delivered": 0.3736484045974593,
+"hard_delivered": 0.39712803591068263,
+"energy_kj": 57.51262135060628
+},
+"rule of thumb": {
+"bits_per_joule": 2912578.036079455,
+"delivered": 0.3738704052543133,
+"hard_delivered": 0.39023862120748315,
+"energy_kj": 57.5356046892802
+}
+}
+},
+{
+"scenario": "streets-2000167",
+"results": {
+"nothing": {
+"bits_per_joule": 5442.6488235300485,
+"delivered": 0.9424707811318017,
+"hard_delivered": NaN,
+"energy_kj": 64.27436902491252
+},
+"optimised": {
+"bits_per_joule": 5504.279061196657,
+"delivered": 0.9544242295578648,
+"hard_delivered": NaN,
+"energy_kj": 64.35762450154623
+},
+"random place, best angle": {
+"bits_per_joule": 5503.918873450163,
+"delivered": 0.9524268564385606,
+"hard_delivered": NaN,
+"energy_kj": 64.21905484771729
+},
+"best place, random angle": {
+"bits_per_joule": 5502.871778235298,
+"delivered": 0.9528995830947773,
+"hard_delivered": NaN,
+"energy_kj": 64.2669586499532
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 5499.617658937843,
+"delivered": 0.951465541957189,
+"hard_delivered": NaN,
+"energy_kj": 64.21798251597086
+},
+"rule of thumb": {
+"bits_per_joule": 5511.196597317183,
+"delivered": 0.954753838748525,
+"hard_delivered": NaN,
+"energy_kj": 64.28269650522867
+}
+}
+},
+{
+"scenario": "campus-2000168",
+"results": {
+"nothing": {
+"bits_per_joule": 5833.828902324835,
+"delivered": 0.844798685340067,
+"hard_delivered": 0.6290599153825109,
+"energy_kj": 21.893371053059894
+},
+"optimised": {
+"bits_per_joule": 6081.3635001002685,
+"delivered": 0.8784078828570622,
+"hard_delivered": 0.7693900639386632,
+"energy_kj": 21.835095799764
+},
+"random place, best angle": {
+"bits_per_joule": 5834.052861943126,
+"delivered": 0.8448300524792658,
+"hard_delivered": 0.6291655732454468,
+"energy_kj": 21.893371053059894
+},
+"best place, random angle": {
+"bits_per_joule": 6077.7070368469895,
+"delivered": 0.8781986664585544,
+"hard_delivered": 0.7515897666152695,
+"energy_kj": 21.84823052342733
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 6070.964548480276,
+"delivered": 0.8776757319457702,
+"hard_delivered": 0.7460183652939003,
+"energy_kj": 21.855953525543214
+},
+"rule of thumb": {
+"bits_per_joule": 6052.505827376923,
+"delivered": 0.875152887310069,
+"hard_delivered": 0.7557448613967265,
+"energy_kj": 21.865976627349852
+}
+}
+},
+{
+"scenario": "courtyard-2000171",
+"results": {
+"nothing": {
+"bits_per_joule": 10986.657949577659,
+"delivered": 0.3363653099790376,
+"hard_delivered": 0.2095533219369593,
+"energy_kj": 25.672826633453372
+},
+"optimised": {
+"bits_per_joule": 11271.875964863277,
+"delivered": 0.3442678541931889,
+"hard_delivered": 0.2580419619350231,
+"energy_kj": 25.672006515502932
+},
+"random place, best angle": {
+"bits_per_joule": 11021.5542450826,
+"delivered": 0.33715220574827076,
+"hard_delivered": 0.2131207593789507,
+"energy_kj": 25.64910146458944
+},
+"best place, random angle": {
+"bits_per_joule": 11017.242763978194,
+"delivered": 0.33799152551252565,
+"hard_delivered": 0.2148192356146983,
+"energy_kj": 25.713936216990152
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 11271.875964863277,
+"delivered": 0.3442678541931889,
+"hard_delivered": 0.2580419619350231,
+"energy_kj": 25.672006515502932
+},
+"rule of thumb": {
+"bits_per_joule": 11226.243494965303,
+"delivered": 0.3441736858757256,
+"hard_delivered": 0.26147335640750674,
+"energy_kj": 25.760462113698324
+}
+}
+},
+{
+"scenario": "streets-2000172",
+"results": {
+"nothing": {
+"bits_per_joule": 344944.010321878,
+"delivered": 0.8114391156855744,
+"hard_delivered": NaN,
+"energy_kj": 23.109269618988037
+},
+"optimised": {
+"bits_per_joule": 346100.68648463715,
+"delivered": 0.8126019106789064,
+"hard_delivered": NaN,
+"energy_kj": 23.067591253916422
+},
+"random place, best angle": {
+"bits_per_joule": 345051.20214337215,
+"delivered": 0.8108222215081407,
+"hard_delivered": NaN,
+"energy_kj": 23.08603917948405
+},
+"best place, random angle": {
+"bits_per_joule": 344986.5513970985,
+"delivered": 0.8107575170889145,
+"hard_delivered": NaN,
+"energy_kj": 23.08971732076009
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 346375.65387929406,
+"delivered": 0.8137223205449514,
+"hard_delivered": NaN,
+"energy_kj": 23.081481351216638
+},
+"rule of thumb": {
+"bits_per_joule": 345095.6242975939,
+"delivered": 0.8125613962832361,
+"hard_delivered": NaN,
+"energy_kj": 23.13090386835734
+}
+}
+},
+{
+"scenario": "campus-2000173",
+"results": {
+"nothing": {
+"bits_per_joule": 30263.27882923744,
+"delivered": 0.7686863137628254,
+"hard_delivered": 0.0115907991573338,
+"energy_kj": 90.78845907084148
+},
+"optimised": {
+"bits_per_joule": 31580.979788509067,
+"delivered": 0.8012229103246554,
+"hard_delivered": 0.28823860568230375,
+"energy_kj": 90.69701744333902
+},
+"random place, best angle": {
+"bits_per_joule": 30416.007703534546,
+"delivered": 0.7720880575642358,
+"hard_delivered": 0.012675408243683304,
+"energy_kj": 90.71895156987507
+},
+"best place, random angle": {
+"bits_per_joule": 30820.421065767336,
+"delivered": 0.7830470896099406,
+"hard_delivered": 0.10753301510008502,
+"energy_kj": 90.80437714385987
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 31637.353977448183,
+"delivered": 0.8023202517504507,
+"hard_delivered": 0.2860818105564942,
+"energy_kj": 90.6517097981771
+},
+"rule of thumb": {
+"bits_per_joule": 31464.602636096883,
+"delivered": 0.7985808117877614,
+"hard_delivered": 0.25956500859963727,
+"energy_kj": 90.74403574879962
+}
+}
+},
+{
+"scenario": "towers-2000174",
+"results": {
+"nothing": {
+"bits_per_joule": 6629.13238415534,
+"delivered": 0.8322771843810662,
+"hard_delivered": NaN,
+"energy_kj": 105.44945947519938
+},
+"optimised": {
+"bits_per_joule": 6686.908451721633,
+"delivered": 0.8399057547810423,
+"hard_delivered": NaN,
+"energy_kj": 105.48604507827758
+},
+"random place, best angle": {
+"bits_per_joule": 6656.318619530993,
+"delivered": 0.8352245462923428,
+"hard_delivered": NaN,
+"energy_kj": 105.38379178619384
+},
+"best place, random angle": {
+"bits_per_joule": 6653.545974963398,
+"delivered": 0.836014279818535,
+"hard_delivered": NaN,
+"energy_kj": 105.54168550618488
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 6689.805197529682,
+"delivered": 0.8397005325717295,
+"hard_delivered": NaN,
+"energy_kj": 105.40529349390665
+},
+"rule of thumb": {
+"bits_per_joule": 6682.627667127361,
+"delivered": 0.8389470928188342,
+"hard_delivered": NaN,
+"energy_kj": 105.4492661336263
+}
+}
+},
+{
+"scenario": "courtyard-2000176",
+"results": {
+"nothing": {
+"bits_per_joule": 2751304.3280499172,
+"delivered": 0.7194662976577768,
+"hard_delivered": 0.8024108563929288,
+"energy_kj": 43.06106047566732
+},
+"optimised": {
+"bits_per_joule": 2903842.1047045677,
+"delivered": 0.7595403297914695,
+"hard_delivered": 0.9338617670275738,
+"energy_kj": 43.092879969278975
+},
+"random place, best angle": {
+"bits_per_joule": 2753298.970623364,
+"delivered": 0.7200584538794091,
+"hard_delivered": 0.8024284329172268,
+"energy_kj": 43.06273803329467
+},
+"best place, random angle": {
+"bits_per_joule": 2776333.554978975,
+"delivered": 0.7261844114279051,
+"hard_delivered": 0.8447916846374852,
+"energy_kj": 43.081570348103845
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 2933172.0793662174,
+"delivered": 0.7660541022153491,
+"hard_delivered": 0.9495169975534647,
+"energy_kj": 43.00678750737509
+},
+"rule of thumb": {
+"bits_per_joule": 2797770.707071029,
+"delivered": 0.7314837313818598,
+"hard_delivered": 0.8444020695160607,
+"energy_kj": 43.027744340260824
+}
+}
+},
+{
+"scenario": "streets-2000177",
+"results": {
+"nothing": {
+"bits_per_joule": 3399186.6902480847,
+"delivered": 0.6431803420184371,
+"hard_delivered": NaN,
+"energy_kj": 87.52621005503336
+},
+"optimised": {
+"bits_per_joule": 3704853.335260426,
+"delivered": 0.7014160376633379,
+"hard_delivered": NaN,
+"energy_kj": 87.58950243759155
+},
+"random place, best angle": {
+"bits_per_joule": 3563586.1342463526,
+"delivered": 0.6746023730655537,
+"hard_delivered": NaN,
+"energy_kj": 87.5220550104777
+},
+"best place, random angle": {
+"bits_per_joule": 3643469.929476541,
+"delivered": 0.6898910200375455,
+"hard_delivered": NaN,
+"energy_kj": 87.59773892211912
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 3724508.3360648663,
+"delivered": 0.7048894626283952,
+"hard_delivered": NaN,
+"energy_kj": 87.53281534322103
+},
+"rule of thumb": {
+"bits_per_joule": 3641193.5157414908,
+"delivered": 0.6891520924681657,
+"hard_delivered": NaN,
+"energy_kj": 87.5272483507792
+}
+}
+},
+{
+"scenario": "campus-2000178",
+"results": {
+"nothing": {
+"bits_per_joule": 6291.932886471581,
+"delivered": 0.8152759762880963,
+"hard_delivered": 0.4408180762074428,
+"energy_kj": 87.41365500259398
+},
+"optimised": {
+"bits_per_joule": 6461.854412703017,
+"delivered": 0.8378119578806112,
+"hard_delivered": 0.5233776115979217,
+"energy_kj": 87.47234006118775
+},
+"random place, best angle": {
+"bits_per_joule": 6369.577092074226,
+"delivered": 0.8245179274560606,
+"hard_delivered": 0.4710065323744386,
+"energy_kj": 87.32958350372314
+},
+"best place, random angle": {
+"bits_per_joule": 6453.157069431961,
+"delivered": 0.8371246233724948,
+"hard_delivered": 0.5234136182134002,
+"energy_kj": 87.52921214421589
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 6476.800487398591,
+"delivered": 0.839182932104903,
+"hard_delivered": 0.5330896848287688,
+"energy_kj": 87.41482255808512
+},
+"rule of thumb": {
+"bits_per_joule": 6481.353852086654,
+"delivered": 0.8396586828764582,
+"hard_delivered": 0.5331352366628175,
+"energy_kj": 87.40316991806031
+}
+}
+},
+{
+"scenario": "courtyard-2000181",
+"results": {
+"nothing": {
+"bits_per_joule": 1714762.363368205,
+"delivered": 0.534132769151042,
+"hard_delivered": 0.2752722490643911,
+"energy_kj": 24.739683475494388
+},
+"optimised": {
+"bits_per_joule": 1928944.6371430855,
+"delivered": 0.6060572068286947,
+"hard_delivered": 0.8597486762643526,
+"energy_kj": 25.022126871744792
+},
+"random place, best angle": {
+"bits_per_joule": 1719758.70885408,
+"delivered": 0.5355951806637481,
+"hard_delivered": 0.2752722493711667,
+"energy_kj": 24.739683475494388
+},
+"best place, random angle": {
+"bits_per_joule": 1707444.0646229112,
+"delivered": 0.5352038261062816,
+"hard_delivered": 0.3020103414513822,
+"energy_kj": 24.916304748535154
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 1961870.8770488591,
+"delivered": 0.6134128070707573,
+"hard_delivered": 0.8109468456723535,
+"energy_kj": 24.860883768717446
+},
+"rule of thumb": {
+"bits_per_joule": 2005217.7766901804,
+"delivered": 0.6297167264052148,
+"hard_delivered": 0.866403271477223,
+"energy_kj": 25.031527787526453
+}
+}
+},
+{
+"scenario": "campus-2000183",
+"results": {
+"nothing": {
+"bits_per_joule": 1642194.8826506468,
+"delivered": 0.3404264515752116,
+"hard_delivered": 9.297669042837981e-07,
+"energy_kj": 21.44442964553833
+},
+"optimised": {
+"bits_per_joule": 2656950.640280734,
+"delivered": 0.54858158703697,
+"hard_delivered": 0.4032004686901433,
+"energy_kj": 21.435404519399004
+},
+"random place, best angle": {
+"bits_per_joule": 2398385.1383659933,
+"delivered": 0.4991854453370208,
+"hard_delivered": 0.2507328370385489,
+"energy_kj": 21.440258825937907
+},
+"best place, random angle": {
+"bits_per_joule": 2553315.5318423687,
+"delivered": 0.5272473672845734,
+"hard_delivered": 0.29825346702716343,
+"energy_kj": 21.435598350524902
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 2336977.1871441705,
+"delivered": 0.48200505336070726,
+"hard_delivered": 0.3269893994475879,
+"energy_kj": 21.416755231221515
+},
+"rule of thumb": {
+"bits_per_joule": 2381226.9145864123,
+"delivered": 0.49056658431230443,
+"hard_delivered": 0.32294026554945887,
+"energy_kj": 21.38022662480672
+}
+}
+},
+{
+"scenario": "towers-2000184",
+"results": {
+"nothing": {
+"bits_per_joule": 3967.4582010423314,
+"delivered": 0.9942789086622433,
+"hard_delivered": NaN,
+"energy_kj": 72.38002206420899
+},
+"optimised": {
+"bits_per_joule": 3976.766260087629,
+"delivered": 0.9964954228814628,
+"hard_delivered": NaN,
+"energy_kj": 72.37311503219604
+},
+"random place, best angle": {
+"bits_per_joule": 3969.0243505690532,
+"delivered": 0.9945569529360471,
+"hard_delivered": NaN,
+"energy_kj": 72.37190690104165
+},
+"best place, random angle": {
+"bits_per_joule": 3979.0213582184374,
+"delivered": 0.9963626648123466,
+"hard_delivered": NaN,
+"energy_kj": 72.32284944152832
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 3978.3431740488177,
+"delivered": 0.9963334621102162,
+"hard_delivered": NaN,
+"energy_kj": 72.33169943873088
+},
+"rule of thumb": {
+"bits_per_joule": 3978.215016418984,
+"delivered": 0.9959928619708349,
+"hard_delivered": NaN,
+"energy_kj": 72.30952202224732
+}
+}
+},
+{
+"scenario": "courtyard-2000186",
+"results": {
+"nothing": {
+"bits_per_joule": 75829.35224536943,
+"delivered": 0.5453257295184509,
+"hard_delivered": 0.4292501141959604,
+"energy_kj": 11.09899984741211
+},
+"optimised": {
+"bits_per_joule": 79014.30571254327,
+"delivered": 0.5742059192216525,
+"hard_delivered": 0.66343021898567,
+"energy_kj": 11.224617453257244
+},
+"random place, best angle": {
+"bits_per_joule": 75840.4547550493,
+"delivered": 0.5460962567903794,
+"hard_delivered": 0.4293210097824933,
+"energy_kj": 11.111016726175945
+},
+"best place, random angle": {
+"bits_per_joule": 78089.46840073823,
+"delivered": 0.5655283379895418,
+"hard_delivered": 0.6535155291647163,
+"energy_kj": 11.162500581105549
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 77491.92290758394,
+"delivered": 0.5588484964013355,
+"hard_delivered": 0.5373250302285516,
+"energy_kj": 11.130044381459555
+},
+"rule of thumb": {
+"bits_per_joule": 77656.38236092182,
+"delivered": 0.5582108697875366,
+"hard_delivered": 0.6334833617445571,
+"energy_kj": 11.099445521036783
+}
+}
+},
+{
+"scenario": "streets-2000187",
+"results": {
+"nothing": {
+"bits_per_joule": 9717.762756827558,
+"delivered": 0.9603702982622201,
+"hard_delivered": NaN,
+"energy_kj": 14.769891034444171
+},
+"optimised": {
+"bits_per_joule": 9843.349561524596,
+"delivered": 0.9695826958961881,
+"hard_delivered": NaN,
+"energy_kj": 14.721113736470542
+},
+"random place, best angle": {
+"bits_per_joule": 9724.308727038015,
+"delivered": 0.9600594968199712,
+"hard_delivered": NaN,
+"energy_kj": 14.754867188771565
+},
+"best place, random angle": {
+"bits_per_joule": 9769.41232315625,
+"delivered": 0.9633058477688929,
+"hard_delivered": NaN,
+"energy_kj": 14.737506373087564
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 9777.477662408823,
+"delivered": 0.9660438903910126,
+"hard_delivered": NaN,
+"energy_kj": 14.76729148228963
+},
+"rule of thumb": {
+"bits_per_joule": 9707.823785642724,
+"delivered": 0.9593238659306844,
+"hard_delivered": NaN,
+"energy_kj": 14.767438327789307
+}
+}
+},
+{
+"scenario": "towers-2000189",
+"results": {
+"nothing": {
+"bits_per_joule": 6287.053544545478,
+"delivered": 0.625817234235018,
+"hard_delivered": NaN,
+"energy_kj": 107.18623826980591
+},
+"optimised": {
+"bits_per_joule": 6295.589945465759,
+"delivered": 0.6267626153889435,
+"hard_delivered": NaN,
+"energy_kj": 107.2051338526408
+},
+"random place, best angle": {
+"bits_per_joule": 6289.03118002602,
+"delivered": 0.6260120376672538,
+"hard_delivered": NaN,
+"energy_kj": 107.18703172556559
+},
+"best place, random angle": {
+"bits_per_joule": 6290.49289949445,
+"delivered": 0.6263225682247132,
+"hard_delivered": NaN,
+"energy_kj": 107.21640431467692
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 6290.532910462437,
+"delivered": 0.6261879300463696,
+"hard_delivered": NaN,
+"energy_kj": 107.19625111516318
+},
+"rule of thumb": {
+"bits_per_joule": 6291.224279960101,
+"delivered": 0.6259481799097673,
+"hard_delivered": NaN,
+"energy_kj": 107.14630544281006
+}
+}
+},
+{
+"scenario": "courtyard-2000191",
+"results": {
+"nothing": {
+"bits_per_joule": 23849.799599001344,
+"delivered": 0.5906103573616497,
+"hard_delivered": 0.3747581935006455,
+"energy_kj": 75.70778972625733
+},
+"optimised": {
+"bits_per_joule": 24662.488781513443,
+"delivered": 0.6108755973760093,
+"hard_delivered": 0.468281077243037,
+"energy_kj": 75.75531400426229
+},
+"random place, best angle": {
+"bits_per_joule": 23904.488687955523,
+"delivered": 0.5919489486294223,
+"hard_delivered": 0.3739822557893337,
+"energy_kj": 75.70778972625733
+},
+"best place, random angle": {
+"bits_per_joule": 24139.389308161037,
+"delivered": 0.5980776593190799,
+"hard_delivered": 0.4000019699040016,
+"energy_kj": 75.7658231747945
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 24564.79973353337,
+"delivered": 0.6088768842545308,
+"hard_delivered": 0.46451135464214105,
+"energy_kj": 75.8003539390564
+},
+"rule of thumb": {
+"bits_per_joule": 24446.312608494205,
+"delivered": 0.6060436802332674,
+"hard_delivered": 0.4511936925286762,
+"energy_kj": 75.80596650822957
+}
+}
+},
+{
+"scenario": "courtyard-2000196",
+"results": {
+"nothing": {
+"bits_per_joule": 4592.013698951532,
+"delivered": 0.916606127848385,
+"hard_delivered": 0.8084377363793472,
+"energy_kj": 90.94286192321778
+},
+"optimised": {
+"bits_per_joule": 4829.693394212481,
+"delivered": 0.9624103275809711,
+"hard_delivered": 0.9789113561708103,
+"energy_kj": 90.81394766489666
+},
+"random place, best angle": {
+"bits_per_joule": 4578.377664715106,
+"delivered": 0.9134922666839728,
+"hard_delivered": 0.7935906969413024,
+"energy_kj": 90.9085124499003
+},
+"best place, random angle": {
+"bits_per_joule": 4590.9013478700135,
+"delivered": 0.9166656637880685,
+"hard_delivered": 0.8061598055251261,
+"energy_kj": 90.96979477310181
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 4832.041362544282,
+"delivered": 0.9640942221948076,
+"hard_delivered": 0.9746843918565156,
+"energy_kj": 90.93311877187092
+},
+"rule of thumb": {
+"bits_per_joule": 4776.03675941388,
+"delivered": 0.9532533623989288,
+"hard_delivered": 0.9410743333344819,
+"energy_kj": 90.95196012369792
+}
+}
+},
+{
+"scenario": "streets-2000197",
+"results": {
+"nothing": {
+"bits_per_joule": 26539.411668309844,
+"delivered": 0.6653033873477155,
+"hard_delivered": NaN,
+"energy_kj": 19.725758374532063
+},
+"optimised": {
+"bits_per_joule": 26976.69062358308,
+"delivered": 0.6767164061059562,
+"hard_delivered": NaN,
+"energy_kj": 19.72608301671346
+},
+"random place, best angle": {
+"bits_per_joule": 26572.838405761562,
+"delivered": 0.665907404813734,
+"hard_delivered": NaN,
+"energy_kj": 19.718168351491293
+},
+"best place, random angle": {
+"bits_per_joule": 26952.77922125805,
+"delivered": 0.6740292516522195,
+"hard_delivered": NaN,
+"energy_kj": 19.678923319498697
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 26997.956258710867,
+"delivered": 0.6724023647117129,
+"hard_delivered": NaN,
+"energy_kj": 19.603886363983154
+},
+"rule of thumb": {
+"bits_per_joule": 27089.878801367187,
+"delivered": 0.6769857634930284,
+"hard_delivered": NaN,
+"energy_kj": 19.6679673576355
+}
+}
+},
+{
+"scenario": "campus-2000198",
+"results": {
+"nothing": {
+"bits_per_joule": 22000.87403928789,
+"delivered": 0.426049972446047,
+"hard_delivered": 0.1252170807320535,
+"energy_kj": 87.65744239425658
+},
+"optimised": {
+"bits_per_joule": 26624.142820288893,
+"delivered": 0.5172127786055057,
+"hard_delivered": 0.32474535092780227,
+"energy_kj": 87.80110370127362
+},
+"random place, best angle": {
+"bits_per_joule": 23868.403441187857,
+"delivered": 0.4626402709225748,
+"hard_delivered": 0.18885435060284225,
+"energy_kj": 87.72204904301962
+},
+"best place, random angle": {
+"bits_per_joule": 24712.20385571114,
+"delivered": 0.4802741794565728,
+"hard_delivered": 0.22413387108552527,
+"energy_kj": 87.69294186401368
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 26927.145523981744,
+"delivered": 0.5228512045696695,
+"hard_delivered": 0.32490603308814925,
+"energy_kj": 87.83420206960041
+},
+"rule of thumb": {
+"bits_per_joule": 25993.637222597565,
+"delivered": 0.5053742857399682,
+"hard_delivered": 0.28286454618974916,
+"energy_kj": 87.93647089767455
+}
+}
+},
+{
+"scenario": "towers-2000199",
+"results": {
+"nothing": {
+"bits_per_joule": 89583.54217054936,
+"delivered": 0.8928410768617652,
+"hard_delivered": NaN,
+"energy_kj": 57.023730874379474
+},
+"optimised": {
+"bits_per_joule": 91194.46458604989,
+"delivered": 0.8996492863786271,
+"hard_delivered": NaN,
+"energy_kj": 56.483343109130864
+},
+"random place, best angle": {
+"bits_per_joule": 89844.89928622382,
+"delivered": 0.8961178149471355,
+"hard_delivered": NaN,
+"energy_kj": 57.091147593180345
+},
+"best place, random angle": {
+"bits_per_joule": 91095.54766821279,
+"delivered": 0.8902388534751405,
+"hard_delivered": NaN,
+"energy_kj": 55.93058978144328
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 93012.10861922309,
+"delivered": 0.8966026575271903,
+"hard_delivered": NaN,
+"energy_kj": 55.224578081766765
+},
+"rule of thumb": {
+"bits_per_joule": 91431.75485177292,
+"delivered": 0.902324319230359,
+"hard_delivered": NaN,
+"energy_kj": 56.629091906229654
+}
+}
+},
+{
+"scenario": "courtyard-2000201",
+"results": {
+"nothing": {
+"bits_per_joule": 168604.3942366504,
+"delivered": 0.9479435410313289,
+"hard_delivered": 0.9739333228734738,
+"energy_kj": 107.39162904230754
+},
+"optimised": {
+"bits_per_joule": 168345.5840192515,
+"delivered": 0.9478382020611917,
+"hard_delivered": 0.9776115013053056,
+"energy_kj": 107.52671538670859
+},
+"random place, best angle": {
+"bits_per_joule": 168897.32257423096,
+"delivered": 0.9508238249499232,
+"hard_delivered": 0.9741277752134057,
+"energy_kj": 107.53588383229574
+},
+"best place, random angle": {
+"bits_per_joule": 168723.38395568109,
+"delivered": 0.9497518825476995,
+"hard_delivered": 0.9787651445996635,
+"energy_kj": 107.50161366907757
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 168555.57555294153,
+"delivered": 0.94894716096251,
+"hard_delivered": 0.9797456322257342,
+"energy_kj": 107.51366370900473
+},
+"rule of thumb": {
+"bits_per_joule": 168756.16688771863,
+"delivered": 0.9497965285832572,
+"hard_delivered": 0.9816145384236418,
+"energy_kj": 107.49757600275676
+}
+}
+},
+{
+"scenario": "streets-2000202",
+"results": {
+"nothing": {
+"bits_per_joule": 17612.366281845247,
+"delivered": 0.6259843953081393,
+"hard_delivered": 0.5665603239526454,
+"energy_kj": 79.13646395365397
+},
+"optimised": {
+"bits_per_joule": 17573.67780614427,
+"delivered": 0.625269729714426,
+"hard_delivered": 0.5717792908931779,
+"energy_kj": 79.21724676895141
+},
+"random place, best angle": {
+"bits_per_joule": 17608.771386355937,
+"delivered": 0.6266699442505483,
+"hard_delivered": 0.5647957843808392,
+"energy_kj": 79.25469096374512
+},
+"best place, random angle": {
+"bits_per_joule": 17573.67780614427,
+"delivered": 0.625269729714426,
+"hard_delivered": 0.5717792908931779,
+"energy_kj": 79.21724676895141
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 17625.034796898333,
+"delivered": 0.6234123810002612,
+"hard_delivered": 0.5623450837681934,
+"energy_kj": 78.74749043655396
+},
+"rule of thumb": {
+"bits_per_joule": 17520.993051220375,
+"delivered": 0.6243023853974662,
+"hard_delivered": 0.5612614307980147,
+"energy_kj": 79.26662076568603
+}
+}
+},
+{
+"scenario": "campus-2000203",
+"results": {
+"nothing": {
+"bits_per_joule": 80198.54577354621,
+"delivered": 0.677390218578089,
+"hard_delivered": 0.4696131869864372,
+"energy_kj": 81.63868391545613
+},
+"optimised": {
+"bits_per_joule": 80631.916698048,
+"delivered": 0.679804127181091,
+"hard_delivered": 0.496900601698192,
+"energy_kj": 81.48965956497192
+},
+"random place, best angle": {
+"bits_per_joule": 80383.25652144002,
+"delivered": 0.6790183731583207,
+"hard_delivered": 0.476043332500997,
+"energy_kj": 81.63066482162475
+},
+"best place, random angle": {
+"bits_per_joule": 80389.03775412081,
+"delivered": 0.6786130549675725,
+"hard_delivered": 0.4627577635051907,
+"energy_kj": 81.60200354131062
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 80277.60531533469,
+"delivered": 0.6782847062684207,
+"hard_delivered": 0.4822503520356776,
+"energy_kj": 81.66438076782227
+},
+"rule of thumb": {
+"bits_per_joule": 80533.9290866302,
+"delivered": 0.6787758475373703,
+"hard_delivered": 0.5133962031626713,
+"energy_kj": 81.4854289334615
+}
+}
+},
+{
+"scenario": "towers-2000204",
+"results": {
+"nothing": {
+"bits_per_joule": 4461219.953432666,
+"delivered": 0.4420680192317848,
+"hard_delivered": NaN,
+"energy_kj": 61.01527964782715
+},
+"optimised": {
+"bits_per_joule": 4527537.558142472,
+"delivered": 0.44812723399841764,
+"hard_delivered": NaN,
+"energy_kj": 60.99259148661296
+},
+"random place, best angle": {
+"bits_per_joule": 4461322.362512565,
+"delivered": 0.44207781173344335,
+"hard_delivered": NaN,
+"energy_kj": 61.01527964782715
+},
+"best place, random angle": {
+"bits_per_joule": 4492836.239078303,
+"delivered": 0.44492603761564214,
+"hard_delivered": NaN,
+"energy_kj": 61.00948901748657
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 4503181.504553727,
+"delivered": 0.4457904587192932,
+"hard_delivered": NaN,
+"energy_kj": 61.008810534159345
+},
+"rule of thumb": {
+"bits_per_joule": 4543169.373862556,
+"delivered": 0.4490626673155984,
+"hard_delivered": NaN,
+"energy_kj": 60.9047728805542
+}
+}
+},
+{
+"scenario": "streets-2000207",
+"results": {
+"nothing": {
+"bits_per_joule": 3073830.8886343013,
+"delivered": 0.7254156706307868,
+"hard_delivered": NaN,
+"energy_kj": 36.290702442169184
+},
+"optimised": {
+"bits_per_joule": 3312231.3643407733,
+"delivered": 0.780077368733951,
+"hard_delivered": NaN,
+"energy_kj": 36.27058024978638
+},
+"random place, best angle": {
+"bits_per_joule": 3255009.882453766,
+"delivered": 0.7684199127296069,
+"hard_delivered": NaN,
+"energy_kj": 36.294747962951654
+},
+"best place, random angle": {
+"bits_per_joule": 3312231.3643407733,
+"delivered": 0.780077368733951,
+"hard_delivered": NaN,
+"energy_kj": 36.27058024978638
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 3281078.2061151294,
+"delivered": 0.774466027083122,
+"hard_delivered": NaN,
+"energy_kj": 36.31874422709147
+},
+"rule of thumb": {
+"bits_per_joule": 3235919.617834955,
+"delivered": 0.7623568643525361,
+"hard_delivered": NaN,
+"energy_kj": 36.24811039479574
+}
+}
+},
+{
+"scenario": "campus-2000208",
+"results": {
+"nothing": {
+"bits_per_joule": 2419017.926929205,
+"delivered": 0.43694157632506264,
+"hard_delivered": 0.00970730400836603,
+"energy_kj": 107.86654019292196
+},
+"optimised": {
+"bits_per_joule": 2942367.958833877,
+"delivered": 0.5307105673687975,
+"hard_delivered": 0.1598045681486232,
+"energy_kj": 107.92443393834431
+},
+"random place, best angle": {
+"bits_per_joule": 2727220.191878913,
+"delivered": 0.49262674126685524,
+"hard_delivered": 0.10003325086462599,
+"energy_kj": 107.88612220255533
+},
+"best place, random angle": {
+"bits_per_joule": 2805146.715196226,
+"delivered": 0.5055679221149393,
+"hard_delivered": 0.134294252413707,
+"energy_kj": 107.88296292622884
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 3067740.285275102,
+"delivered": 0.5552514196348665,
+"hard_delivered": 0.2732610488934657,
+"energy_kj": 108.16957082494099
+},
+"rule of thumb": {
+"bits_per_joule": 3195192.854102782,
+"delivered": 0.5772512049920419,
+"hard_delivered": 0.33560924243396945,
+"energy_kj": 107.9620891494751
+}
+}
+},
+{
+"scenario": "towers-2000209",
+"results": {
+"nothing": {
+"bits_per_joule": 97658.25378561493,
+"delivered": 0.7415001372200677,
+"hard_delivered": NaN,
+"energy_kj": 22.653203048706057
+},
+"optimised": {
+"bits_per_joule": 100644.00287157946,
+"delivered": 0.7650362195647208,
+"hard_delivered": NaN,
+"energy_kj": 22.674294211069746
+},
+"random place, best angle": {
+"bits_per_joule": 100600.43602327796,
+"delivered": 0.7643611354223602,
+"hard_delivered": NaN,
+"energy_kj": 22.66752191925049
+},
+"best place, random angle": {
+"bits_per_joule": 98919.76014215522,
+"delivered": 0.7515503336908576,
+"hard_delivered": NaN,
+"energy_kj": 22.669900222778324
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 100700.6190155038,
+"delivered": 0.7651351500405897,
+"hard_delivered": NaN,
+"energy_kj": 22.665275188446042
+},
+"rule of thumb": {
+"bits_per_joule": 99385.40599856507,
+"delivered": 0.7553175283047177,
+"hard_delivered": NaN,
+"energy_kj": 22.673401668548582
+}
+}
+},
+{
+"scenario": "courtyard-2000211",
+"results": {
+"nothing": {
+"bits_per_joule": 6484.544493973886,
+"delivered": 0.8063496515054114,
+"hard_delivered": 0.7515470015146072,
+"energy_kj": 15.206325491587322
+},
+"optimised": {
+"bits_per_joule": 6507.804725665311,
+"delivered": 0.8120087893557947,
+"hard_delivered": 0.7853367396024119,
+"energy_kj": 15.26405150604248
+},
+"random place, best angle": {
+"bits_per_joule": 6484.544492448086,
+"delivered": 0.8063496512983902,
+"hard_delivered": 0.751547002088835,
+"energy_kj": 15.206325491587322
+},
+"best place, random angle": {
+"bits_per_joule": 6461.966935868698,
+"delivered": 0.8042418271663442,
+"hard_delivered": 0.7277777677792295,
+"energy_kj": 15.220907353719076
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 6539.451661985885,
+"delivered": 0.813707162917917,
+"hard_delivered": 0.7706790436342977,
+"energy_kj": 15.221929155985514
+},
+"rule of thumb": {
+"bits_per_joule": 6549.129993997966,
+"delivered": 0.8140451361150834,
+"hard_delivered": 0.7932460475581968,
+"energy_kj": 15.205671201070151
+}
+}
+},
+{
+"scenario": "streets-2000212",
+"results": {
+"nothing": {
+"bits_per_joule": 4359528.468162329,
+"delivered": 0.3835137984828603,
+"hard_delivered": NaN,
+"energy_kj": 84.43990740712484
+},
+"optimised": {
+"bits_per_joule": 5289418.873445724,
+"delivered": 0.4658897600085088,
+"hard_delivered": NaN,
+"energy_kj": 84.47868432744345
+},
+"random place, best angle": {
+"bits_per_joule": 4593701.535429332,
+"delivered": 0.403948711743545,
+"hard_delivered": NaN,
+"energy_kj": 84.34351669311523
+},
+"best place, random angle": {
+"bits_per_joule": 4960140.184279328,
+"delivered": 0.43704070225507435,
+"hard_delivered": NaN,
+"energy_kj": 84.41772627003986
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 5267695.877385403,
+"delivered": 0.464208804546262,
+"hard_delivered": NaN,
+"energy_kj": 84.50698311360678
+},
+"rule of thumb": {
+"bits_per_joule": 5087950.474889781,
+"delivered": 0.4482633568421246,
+"hard_delivered": NaN,
+"energy_kj": 84.49580655288696
+}
+}
+},
+{
+"scenario": "towers-2000214",
+"results": {
+"nothing": {
+"bits_per_joule": 285905.06116828823,
+"delivered": 0.7806547053731844,
+"hard_delivered": NaN,
+"energy_kj": 28.91747426605225
+},
+"optimised": {
+"bits_per_joule": 287934.905377335,
+"delivered": 0.7854987812085636,
+"hard_delivered": NaN,
+"energy_kj": 28.894840019226077
+},
+"random place, best angle": {
+"bits_per_joule": 289059.003936473,
+"delivered": 0.7888710879417863,
+"hard_delivered": NaN,
+"energy_kj": 28.908392450968424
+},
+"best place, random angle": {
+"bits_per_joule": 287322.10391207406,
+"delivered": 0.7843488785330962,
+"hard_delivered": NaN,
+"energy_kj": 28.910318665822345
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 287000.0932943145,
+"delivered": 0.7831974315445093,
+"hard_delivered": NaN,
+"energy_kj": 28.906865301767983
+},
+"rule of thumb": {
+"bits_per_joule": 287293.9055032915,
+"delivered": 0.7837234004931805,
+"hard_delivered": NaN,
+"energy_kj": 28.895115812937416
+}
+}
+},
+{
+"scenario": "streets-2000217",
+"results": {
+"nothing": {
+"bits_per_joule": 6338.2960290435785,
+"delivered": 0.6456425671900383,
+"hard_delivered": NaN,
+"energy_kj": 126.59824070485433
+},
+"optimised": {
+"bits_per_joule": 6402.925908164017,
+"delivered": 0.6520916831831073,
+"hard_delivered": NaN,
+"energy_kj": 126.56563251876828
+},
+"random place, best angle": {
+"bits_per_joule": 6341.33416506219,
+"delivered": 0.645828392635832,
+"hard_delivered": NaN,
+"energy_kj": 126.57070096333821
+},
+"best place, random angle": {
+"bits_per_joule": 6382.072155232053,
+"delivered": 0.6496457077484663,
+"hard_delivered": NaN,
+"energy_kj": 126.49543447621663
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 6399.974911243226,
+"delivered": 0.6513508067748094,
+"hard_delivered": NaN,
+"energy_kj": 126.4663563817342
+},
+"rule of thumb": {
+"bits_per_joule": 6354.754684369123,
+"delivered": 0.647450538336655,
+"hard_delivered": NaN,
+"energy_kj": 126.61189399337768
+}
+}
+},
+{
+"scenario": "towers-2000219",
+"results": {
+"nothing": {
+"bits_per_joule": 40781.68706488086,
+"delivered": 0.9838458853543542,
+"hard_delivered": NaN,
+"energy_kj": 30.219382761637373
+},
+"optimised": {
+"bits_per_joule": 41017.16153820155,
+"delivered": 0.9901590002112521,
+"hard_delivered": NaN,
+"energy_kj": 30.244556471506755
+},
+"random place, best angle": {
+"bits_per_joule": 40849.848327672196,
+"delivered": 0.9865176350328193,
+"hard_delivered": NaN,
+"energy_kj": 30.256062465667725
+},
+"best place, random angle": {
+"bits_per_joule": 40789.030339091936,
+"delivered": 0.9853992347906116,
+"hard_delivered": NaN,
+"energy_kj": 30.262438121795654
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 41027.34465129513,
+"delivered": 0.9901483421821576,
+"hard_delivered": NaN,
+"energy_kj": 30.23674614842733
+},
+"rule of thumb": {
+"bits_per_joule": 40850.63343158071,
+"delivered": 0.9868651490036541,
+"hard_delivered": NaN,
+"energy_kj": 30.26805676396688
+}
+}
+},
+{
+"scenario": "courtyard-2000221",
+"results": {
+"nothing": {
+"bits_per_joule": 5590641.903353641,
+"delivered": 0.9471327275859306,
+"hard_delivered": 0.9055555987256266,
+"energy_kj": 101.44591821670532
+},
+"optimised": {
+"bits_per_joule": 5620553.16104797,
+"delivered": 0.9557843568410017,
+"hard_delivered": 0.9922014577845766,
+"energy_kj": 101.83865951410928
+},
+"random place, best angle": {
+"bits_per_joule": 5610743.540963627,
+"delivered": 0.9486535844053744,
+"hard_delivered": 0.915322819357059,
+"energy_kj": 101.2506953201294
+},
+"best place, random angle": {
+"bits_per_joule": 5612846.878059761,
+"delivered": 0.9544291330513168,
+"hard_delivered": 0.9950458936150227,
+"energy_kj": 101.82489861424763
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 5622642.071763388,
+"delivered": 0.9541578076463114,
+"hard_delivered": 0.9817074826664083,
+"energy_kj": 101.62108498509726
+},
+"rule of thumb": {
+"bits_per_joule": 5585548.373280812,
+"delivered": 0.9504617408790814,
+"hard_delivered": 0.9944636099717391,
+"energy_kj": 101.8925148671468
+}
+}
+},
+{
+"scenario": "streets-2000222",
+"results": {
+"nothing": {
+"bits_per_joule": 2723667.346057591,
+"delivered": 0.812492272898806,
+"hard_delivered": NaN,
+"energy_kj": 29.364513142903643
+},
+"optimised": {
+"bits_per_joule": 2847592.799750416,
+"delivered": 0.8480305320355995,
+"hard_delivered": NaN,
+"energy_kj": 29.324741305033367
+},
+"random place, best angle": {
+"bits_per_joule": 2789951.754355516,
+"delivered": 0.8324615266219206,
+"hard_delivered": NaN,
+"energy_kj": 29.373190016428634
+},
+"best place, random angle": {
+"bits_per_joule": 2731727.012759225,
+"delivered": 0.814039433599834,
+"hard_delivered": NaN,
+"energy_kj": 29.351989549001058
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 2795298.407202009,
+"delivered": 0.8313477118534075,
+"hard_delivered": NaN,
+"energy_kj": 29.298288108825684
+},
+"rule of thumb": {
+"bits_per_joule": 2791435.689373778,
+"delivered": 0.8314208978515453,
+"hard_delivered": NaN,
+"energy_kj": 29.34222852452596
+}
+}
+},
+{
+"scenario": "campus-2000223",
+"results": {
+"nothing": {
+"bits_per_joule": 5637.990804125461,
+"delivered": 0.6968166996897748,
+"hard_delivered": 0.22929259559012571,
+"energy_kj": 62.346909228007
+},
+"optimised": {
+"bits_per_joule": 5741.5425957116195,
+"delivered": 0.7099851306779547,
+"hard_delivered": 0.26078495418972625,
+"energy_kj": 62.38814357248942
+},
+"random place, best angle": {
+"bits_per_joule": 5717.320276117465,
+"delivered": 0.706844281761485,
+"hard_delivered": 0.2442569110233973,
+"energy_kj": 62.35357894134521
+},
+"best place, random angle": {
+"bits_per_joule": 5709.314195463338,
+"delivered": 0.7056605823987527,
+"hard_delivered": 0.2614399210499456,
+"energy_kj": 62.33915729649862
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 5748.890536347262,
+"delivered": 0.7108228772557981,
+"hard_delivered": 0.27362516528866676,
+"energy_kj": 62.353324357350665
+},
+"rule of thumb": {
+"bits_per_joule": 5747.4646247407345,
+"delivered": 0.7110264141752062,
+"hard_delivered": 0.25620433552716665,
+"energy_kj": 62.382594797770174
+}
+}
+},
+{
+"scenario": "towers-2000224",
+"results": {
+"nothing": {
+"bits_per_joule": 40286.29486750209,
+"delivered": 0.6098857877568001,
+"hard_delivered": NaN,
+"energy_kj": 34.020492457071946
+},
+"optimised": {
+"bits_per_joule": 41176.67226123616,
+"delivered": 0.622908277918658,
+"hard_delivered": NaN,
+"energy_kj": 34.01244317245483
+},
+"random place, best angle": {
+"bits_per_joule": 40574.81384924566,
+"delivered": 0.6144181520176489,
+"hard_delivered": NaN,
+"energy_kj": 34.02888163757324
+},
+"best place, random angle": {
+"bits_per_joule": 40963.41176616323,
+"delivered": 0.6196501382039497,
+"hard_delivered": NaN,
+"energy_kj": 34.00275329462687
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 41137.694439923274,
+"delivered": 0.6224895191338097,
+"hard_delivered": NaN,
+"energy_kj": 34.019476812998455
+},
+"rule of thumb": {
+"bits_per_joule": 41179.05878319388,
+"delivered": 0.6225078101086583,
+"hard_delivered": NaN,
+"energy_kj": 33.99484702428182
+}
+}
+},
+{
+"scenario": "courtyard-2000226",
+"results": {
+"nothing": {
+"bits_per_joule": 231901.79912787423,
+"delivered": 0.49662094312739963,
+"hard_delivered": 0.31762221391118955,
+"energy_kj": 85.70710025405884
+},
+"optimised": {
+"bits_per_joule": 237290.91943763033,
+"delivered": 0.5087432349077486,
+"hard_delivered": 0.36673247893839694,
+"energy_kj": 85.78946824391683
+},
+"random place, best angle": {
+"bits_per_joule": 233279.47871909593,
+"delivered": 0.5001396789276785,
+"hard_delivered": 0.3252552611445372,
+"energy_kj": 85.79033929061889
+},
+"best place, random angle": {
+"bits_per_joule": 234354.58114546115,
+"delivered": 0.5017362309477167,
+"hard_delivered": 0.3379112111140696,
+"energy_kj": 85.68304192860921
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 236617.5105476014,
+"delivered": 0.5070413874582952,
+"hard_delivered": 0.352918257850449,
+"energy_kj": 85.73394995498658
+},
+"rule of thumb": {
+"bits_per_joule": 234063.06499563012,
+"delivered": 0.5018164703694367,
+"hard_delivered": 0.3356731759850655,
+"energy_kj": 85.80236806360881
+}
+}
+},
+{
+"scenario": "streets-2000227",
+"results": {
+"nothing": {
+"bits_per_joule": 13391.57325467343,
+"delivered": 0.7352113163135024,
+"hard_delivered": NaN,
+"energy_kj": 62.88400598017375
+},
+"optimised": {
+"bits_per_joule": 13466.026750025116,
+"delivered": 0.7391138770907211,
+"hard_delivered": NaN,
+"energy_kj": 62.85841227213541
+},
+"random place, best angle": {
+"bits_per_joule": 13401.586598847773,
+"delivered": 0.7359959779395485,
+"hard_delivered": NaN,
+"energy_kj": 62.90162144851684
+},
+"best place, random angle": {
+"bits_per_joule": 13421.650657227843,
+"delivered": 0.7365344364181232,
+"hard_delivered": NaN,
+"energy_kj": 62.85096806335449
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 13425.709015571434,
+"delivered": 0.7369184345035018,
+"hard_delivered": NaN,
+"energy_kj": 62.86769064203898
+},
+"rule of thumb": {
+"bits_per_joule": 13457.426633142213,
+"delivered": 0.73969515929519,
+"hard_delivered": NaN,
+"energy_kj": 62.959767229715986
+}
+}
+},
+{
+"scenario": "campus-2000228",
+"results": {
+"nothing": {
+"bits_per_joule": 2349200.5739403106,
+"delivered": 0.7350954361675952,
+"hard_delivered": 0.0004673903044762468,
+"energy_kj": 90.23627031453451
+},
+"optimised": {
+"bits_per_joule": 2528544.2023444953,
+"delivered": 0.7909457139918171,
+"hard_delivered": 0.3226318104982903,
+"energy_kj": 90.17968178304035
+},
+"random place, best angle": {
+"bits_per_joule": 2393652.6334384186,
+"delivered": 0.7481674299033388,
+"hard_delivered": 0.0003850319407056048,
+"energy_kj": 90.16061154556274
+},
+"best place, random angle": {
+"bits_per_joule": 2474701.9199822927,
+"delivered": 0.7737867803179822,
+"hard_delivered": 0.2528866876282814,
+"energy_kj": 90.16957735697429
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 2409604.949975626,
+"delivered": 0.753655974230638,
+"hard_delivered": 0.09603595419909751,
+"energy_kj": 90.20733423487344
+},
+"rule of thumb": {
+"bits_per_joule": 2528034.874968701,
+"delivered": 0.7906305154541272,
+"hard_delivered": 0.4285290282363389,
+"energy_kj": 90.20758296203614
+}
+}
+},
+{
+"scenario": "streets-2000232",
+"results": {
+"nothing": {
+"bits_per_joule": 2514447.552646755,
+"delivered": 0.850952865679278,
+"hard_delivered": NaN,
+"energy_kj": 93.0999110171
+},
+"optimised": {
+"bits_per_joule": 2597954.1649314677,
+"delivered": 0.8761247611698195,
+"hard_delivered": NaN,
+"energy_kj": 92.8680109799703
+},
+"random place, best angle": {
+"bits_per_joule": 2562008.9207293424,
+"delivered": 0.8649556339594996,
+"hard_delivered": NaN,
+"energy_kj": 92.99140006637572
+},
+"best place, random angle": {
+"bits_per_joule": 2577685.1434534597,
+"delivered": 0.8706057982265069,
+"hard_delivered": NaN,
+"energy_kj": 92.92893385187786
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 2606411.5843200176,
+"delivered": 0.8799514459438095,
+"hard_delivered": NaN,
+"energy_kj": 92.93533470153808
+},
+"rule of thumb": {
+"bits_per_joule": 2608415.2757784207,
+"delivered": 0.8807514165139526,
+"hard_delivered": NaN,
+"energy_kj": 92.95630349858602
+}
+}
+},
+{
+"scenario": "campus-2000233",
+"results": {
+"nothing": {
+"bits_per_joule": 2661589.11772087,
+"delivered": 0.44821934121790624,
+"hard_delivered": 0.003525871796332731,
+"energy_kj": 95.85181108347575
+},
+"optimised": {
+"bits_per_joule": 2763854.2031185157,
+"delivered": 0.4642606224637378,
+"hard_delivered": 0.003527902935173369,
+"energy_kj": 95.668932858785
+},
+"random place, best angle": {
+"bits_per_joule": 2756753.563162469,
+"delivered": 0.46463878435424927,
+"hard_delivered": 0.05809979602597449,
+"energy_kj": 96.00286993281047
+},
+"best place, random angle": {
+"bits_per_joule": 2685128.315318656,
+"delivered": 0.45180526086963463,
+"hard_delivered": 0.003544094043987892,
+"energy_kj": 95.76894734700518
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 2787058.200573681,
+"delivered": 0.4656162703026782,
+"hard_delivered": 0.0035516422059882116,
+"energy_kj": 95.1962066637675
+},
+"rule of thumb": {
+"bits_per_joule": 2799569.9675228703,
+"delivered": 0.46854013428896885,
+"hard_delivered": 0.05186950273997457,
+"energy_kj": 95.22973768615724
+}
+}
+},
+{
+"scenario": "towers-2000234",
+"results": {
+"nothing": {
+"bits_per_joule": 3410783.5218995786,
+"delivered": 0.8680447785640797,
+"hard_delivered": NaN,
+"energy_kj": 86.38857597859702
+},
+"optimised": {
+"bits_per_joule": 3512859.6009157104,
+"delivered": 0.8945835542744579,
+"hard_delivered": NaN,
+"energy_kj": 86.45275354894001
+},
+"random place, best angle": {
+"bits_per_joule": 3512490.640515987,
+"delivered": 0.8941192452269006,
+"hard_delivered": NaN,
+"energy_kj": 86.43837667338055
+},
+"best place, random angle": {
+"bits_per_joule": 3491433.6398213576,
+"delivered": 0.889423081070022,
+"hard_delivered": NaN,
+"energy_kj": 86.49517251841228
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 3553128.538587948,
+"delivered": 0.9049090707061006,
+"hard_delivered": NaN,
+"energy_kj": 86.44940778223675
+},
+"rule of thumb": {
+"bits_per_joule": 3514285.416631048,
+"delivered": 0.8946310938922449,
+"hard_delivered": NaN,
+"energy_kj": 86.44007988611857
+}
+}
+},
+{
+"scenario": "courtyard-2000236",
+"results": {
+"nothing": {
+"bits_per_joule": 4870859.566443555,
+"delivered": 0.7983727258739594,
+"hard_delivered": 0.8219719605004373,
+"energy_kj": 59.303353336334226
+},
+"optimised": {
+"bits_per_joule": 5042564.621354787,
+"delivered": 0.8269625424228342,
+"hard_delivered": 0.8175066440338883,
+"energy_kj": 59.374048278808594
+},
+"random place, best angle": {
+"bits_per_joule": 4941966.413941216,
+"delivered": 0.811814315605619,
+"hard_delivered": 0.8335120637402721,
+"energy_kj": 59.461218822479246
+},
+"best place, random angle": {
+"bits_per_joule": 4877495.704551275,
+"delivered": 0.8002370242265248,
+"hard_delivered": 0.8186685110322426,
+"energy_kj": 59.36737642542521
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 5032701.332725567,
+"delivered": 0.8239665398234147,
+"hard_delivered": 0.8381998226009458,
+"energy_kj": 59.26136974716186
+},
+"rule of thumb": {
+"bits_per_joule": 4891652.10088521,
+"delivered": 0.8023498722668263,
+"hard_delivered": 0.8310845242526265,
+"energy_kj": 59.342365893046065
+}
+}
+},
+{
+"scenario": "streets-2000237",
+"results": {
+"nothing": {
+"bits_per_joule": 2779008.884993043,
+"delivered": 0.6764716930999475,
+"hard_delivered": NaN,
+"energy_kj": 18.096002943674726
+},
+"optimised": {
+"bits_per_joule": 3080561.4861026774,
+"delivered": 0.7494247752851145,
+"hard_delivered": NaN,
+"energy_kj": 18.109104239145914
+},
+"random place, best angle": {
+"bits_per_joule": 2829192.40461134,
+"delivered": 0.6873512488946335,
+"hard_delivered": NaN,
+"energy_kj": 18.06955725733439
+},
+"best place, random angle": {
+"bits_per_joule": 2867322.706345611,
+"delivered": 0.6963774118316773,
+"hard_delivered": NaN,
+"energy_kj": 18.061300938924152
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 2959563.657153009,
+"delivered": 0.7177250754091133,
+"hard_delivered": NaN,
+"energy_kj": 18.047346219380696
+},
+"rule of thumb": {
+"bits_per_joule": 3037824.707346517,
+"delivered": 0.7382340412457821,
+"hard_delivered": NaN,
+"energy_kj": 18.089817220052083
+}
+}
+},
+{
+"scenario": "campus-2000238",
+"results": {
+"nothing": {
+"bits_per_joule": 2812465.33150746,
+"delivered": 0.5777509003925693,
+"hard_delivered": 0.01716896965554561,
+"energy_kj": 53.26538277816773
+},
+"optimised": {
+"bits_per_joule": 3341974.4179770886,
+"delivered": 0.6880322712346468,
+"hard_delivered": 0.34549645587361694,
+"energy_kj": 53.43116511535644
+},
+"random place, best angle": {
+"bits_per_joule": 3106261.8656938486,
+"delivered": 0.638251564868053,
+"hard_delivered": 0.18703187882181613,
+"energy_kj": 53.284577757517496
+},
+"best place, random angle": {
+"bits_per_joule": 3334364.728367833,
+"delivered": 0.6872373892105723,
+"hard_delivered": 0.32569746382314796,
+"energy_kj": 53.48299897766113
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 3267559.033546626,
+"delivered": 0.6726341537971132,
+"hard_delivered": 0.28069563206314446,
+"energy_kj": 53.39454193878174
+},
+"rule of thumb": {
+"bits_per_joule": 3361539.7780484627,
+"delivered": 0.6907954622328538,
+"hard_delivered": 0.36022662090077723,
+"energy_kj": 53.28822432835897
+}
+}
+},
+{
+"scenario": "towers-2000239",
+"results": {
+"nothing": {
+"bits_per_joule": 101313.08153969425,
+"delivered": 0.43354419624240026,
+"hard_delivered": NaN,
+"energy_kj": 10.811673100789386
+},
+"optimised": {
+"bits_per_joule": 103419.18791762773,
+"delivered": 0.4356584553687872,
+"hard_delivered": NaN,
+"energy_kj": 10.698598999023439
+},
+"random place, best angle": {
+"bits_per_joule": 102733.06514367659,
+"delivered": 0.44299867594753367,
+"hard_delivered": NaN,
+"energy_kj": 10.91128089650472
+},
+"best place, random angle": {
+"bits_per_joule": 103038.4419092225,
+"delivered": 0.4378737035724007,
+"hard_delivered": NaN,
+"energy_kj": 10.750078351338706
+},
+"optimised, flat on the wall": {
+"bits_per_joule": 103830.49064663581,
+"delivered": 0.44133344079721515,
+"hard_delivered": NaN,
+"energy_kj": 10.757032433827717
+},
+"rule of thumb": {
+"bits_per_joule": 101356.77384547042,
+"delivered": 0.4252721333890332,
+"hard_delivered": NaN,
+"energy_kj": 10.595932998657226
+}
+}
+}
+]
+}

@@ -23,6 +23,10 @@ sensors. Building outlines can be imported from map files.
 - Fly real cities. The import has only been tested with small made-up files.
 - Keep L-shaped and curved buildings instead of turning them into rectangles; add terrain.
 
+- Choose what to install, not only where. A panel is one option; storage boxes and receivers often do better
+  ([`ris_panel.md`](ris_panel.md)). Give the search a budget with real prices and power draws, and let it mix them.
+- Include panel placement in training, so that the flight policy and the installation suit each other.
+
 ## 3. A policy that handles any team size
 
 **Today (v10):** one policy for any number of drones, sensors and panels. It starts from the rule-based

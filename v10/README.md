@@ -29,6 +29,7 @@ python -m v10 view campus-5g --policy look-ahead
 | `view` | Writes one mission as a 3D replay, a single HTML file that works offline |
 | `new` | Makes a random scenario file to edit |
 | `map` | Makes a scenario from an OpenStreetMap or GeoJSON file |
+| `place` | Finds the best walls or roofs and angles for a scenario's panels |
 | `check` | Checks scenario files and says what is wrong |
 | `tune`, `train`, `test` | Repeat the tuning, training and full test |
 
@@ -95,6 +96,11 @@ hold 95 % confidence intervals over scenarios. "Data collected" refers to the 24
 
 Shadowed sensors deliver 9.1 points [5.4, 13.1] more of their data.
 
+**Where to hang a panel, and is it the right tool?** Choosing walls and angles with `place` raises the gain
+from +4.5 % to +5.5 %. A battery box that stores data for the drones does better still if it has 64 antennas (+17.7 %), and a
+receiver with a network cable does best (+28.8 %). [`docs/ris_panel.md`](../docs/ris_panel.md) has the physics, the
+method and all comparisons.
+
 **Does federated learning help?** Eight areas with different layouts and 1 to 6 drones each keep their own
 12,000 what-if flights and share only network weights. "Explained" is how much of the effect of a change
 the network predicts on flights it has not seen; the best network above, with far more data, reaches 0.16.
@@ -130,8 +136,8 @@ All numbers are in `results_v10/`. They can't be compared with v9's: scenarios, 
 
 ## Limits
 
-- Panel phases are ideal: no channel-estimation errors and no beam search. At 28 GHz, where a 0.5 m panel
-  has thousands of elements, that is optimistic.
+- Panel phases are ideal: no channel-estimation errors and no beam search. At 28 GHz that is optimistic: if the
+  drone's position is off by 3 m, the panel's gain falls from +11.3 % to +6.2 %.
 - Channels don't interfere, and movement causes no Doppler loss.
 - A look-ahead decision takes up to 1.3 s on one CPU core for 8 drones and 80 sensors. That fits the 2.5 s slot
   here, but we have not tried a drone's own computer.

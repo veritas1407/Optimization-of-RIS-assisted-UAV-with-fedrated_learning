@@ -76,6 +76,22 @@ def cmd_check(a):
         print(f"{f}: ok")
 
 
+def cmd_place(a):
+    from .library import load
+    from .placement import place, with_panels
+    s = load(a.scenario)
+    panels, value = place(s, a.sizes, turn=not a.flat, shortlist=a.shortlist)
+    if not panels:
+        raise SystemExit("this scenario has no panels: say how many and how large, for example --sizes 1.0 1.0")
+    for p, v in zip(panels, value[1:]):
+        print(f"{p.size:g} m panel ({'in the wall' if p.mode == 'transmit' else 'reflecting'}) at "
+              f"x {p.x:.0f}, y {p.y:.0f}, height {p.z:.0f} m, facing {p.facing:.0f}, tilt {p.tilt:+.0f}; link value {v:.3f}")
+    print(f"link value without panels {value[0]:.3f}")
+    if a.out:
+        with_panels(s, panels).save(a.out)
+        print(f"{a.out}: saved")
+
+
 def cmd_tune(a):
     from .generate import split
     from .planner import TUNED, tune
@@ -142,6 +158,12 @@ def main(argv=None):
     p.add_argument("--ghz", type=float, default=3.5)
     p.add_argument("--drones", type=int, default=3)
     p.add_argument("--sensors", type=int, default=24)
+    p = add("place", cmd_place, "find the best walls or roofs and angles for a scenario's panels")
+    p.add_argument("scenario", help="library name or path of a scenario file")
+    p.add_argument("out", nargs="?", help="write the scenario with the new panels to this file")
+    p.add_argument("--sizes", nargs="+", type=float, metavar="M", help="side of each panel (default: as now)")
+    p.add_argument("--flat", action="store_true", help="mount panels flat on walls instead of turning them")
+    p.add_argument("--shortlist", type=int, default=6, help="places compared in flight per panel; 1 = no flights")
     p = add("check", cmd_check, "check scenario files")
     p.add_argument("files", nargs="+")
     p = add("tune", cmd_tune, "tune the planner on validation scenarios")

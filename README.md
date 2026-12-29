@@ -24,6 +24,9 @@ JSON file: 1 to 10 drones, up to 80 sensors, any number of panels and buildings,
 - **It works beyond its training.** With 7 to 10 drones, after training on 1 to 6, it stays 1.7 % ahead [1.2, 2.2].
 - **Panels help most where sensors are indoors:** +10.8 % [7.4, 14.7] on campuses with panels in the
   walls, +4.9 % [3.6, 6.4] over all kinds of place.
+- **Where a panel hangs is now computed, not guessed.** `python -m v10 place` searches walls, roofs and angles.
+  Tested against alternatives, a storage box with a small antenna array helps the drones more than a panel does.
+  [`docs/ris_panel.md`](docs/ris_panel.md) explains how panels work, how to place them and when to use something else.
 - **Federated learning matters less here than in v9.** Eight areas with different team sizes can share one
   network, but it flies only about 0.5 % better than learning alone, because every area starts from a good planner.
 
