@@ -1,0 +1,232 @@
+{
+ "flights_per_mission": 16,
+ "nothing": {
+  "planner": {
+   "bits_per_joule_vs_planner_percent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "more_collected_points": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "collected_percent": 62.3204543625261,
+   "energy_kj": 84.36320720580021,
+   "all_home_percent": 100.0
+  },
+  "straight": {
+   "bits_per_joule_vs_planner_percent": [
+    -43.65747751688556,
+    -49.29292298671146,
+    -37.67800987369328
+   ],
+   "more_collected_points": [
+    -24.86966485280502,
+    -29.460151478999435,
+    -20.357520737567402
+   ],
+   "collected_percent": 37.45078950972109,
+   "energy_kj": 86.78782368433356,
+   "all_home_percent": 100.0
+  },
+  "v10-planner": {
+   "bits_per_joule_vs_planner_percent": [
+    -2.0125164768339143,
+    -3.2711490288598433,
+    -0.6477534295083576
+   ],
+   "more_collected_points": [
+    0.5556564967652501,
+    -0.07496638252284799,
+    1.2313171659588662
+   ],
+   "collected_percent": 62.876110859291344,
+   "energy_kj": 86.47692890717957,
+   "all_home_percent": 100.0
+  },
+  "v10-look-ahead": {
+   "bits_per_joule_vs_planner_percent": [
+    2.4235500757015638,
+    0.6897381641240541,
+    4.244092434127822
+   ],
+   "more_collected_points": [
+    2.9439489028273007,
+    2.204977564346991,
+    3.7223472281943506
+   ],
+   "collected_percent": 65.2644032653534,
+   "energy_kj": 85.99711071764025,
+   "all_home_percent": 100.0
+  },
+  "rules": {
+   "bits_per_joule_vs_planner_percent": [
+    4.753973652399357,
+    3.865280890131362,
+    5.744470158014003
+   ],
+   "more_collected_points": [
+    2.4403484581737107,
+    2.042150843657694,
+    2.8582312397065635
+   ],
+   "collected_percent": 64.76080282069981,
+   "energy_kj": 83.81695943597347,
+   "all_home_percent": 99.39903846153845
+  },
+  "network:seed0.pt": {
+   "bits_per_joule_vs_planner_percent": [
+    1.5600122108455183,
+    0.8285498210954811,
+    2.306364968386587
+   ],
+   "more_collected_points": [
+    1.2875622277115855,
+    0.947684936999466,
+    1.6528610084353594
+   ],
+   "collected_percent": 63.60801659023768,
+   "energy_kj": 84.90493250633683,
+   "all_home_percent": 100.0
+  },
+  "network:seed1.pt": {
+   "bits_per_joule_vs_planner_percent": [
+    0.9207578194429855,
+    0.23100873833001856,
+    1.61310132158341
+   ],
+   "more_collected_points": [
+    0.7086407116315084,
+    0.41722307634645417,
+    1.047611139228559
+   ],
+   "collected_percent": 63.0290950741576,
+   "energy_kj": 84.576251366991,
+   "all_home_percent": 99.8798076923077
+  },
+  "network:seed2.pt": {
+   "bits_per_joule_vs_planner_percent": [
+    0.492143822059532,
+    -0.2551320286588221,
+    1.298649217632608
+   ],
+   "more_collected_points": [
+    1.0514834086809834,
+    0.7920060017391336,
+    1.3234517052987125
+   ],
+   "collected_percent": 63.37193777120709,
+   "energy_kj": 85.2509835767026,
+   "all_home_percent": 99.8798076923077
+  },
+  "look-ahead:seed0.pt": {
+   "bits_per_joule_vs_planner_percent": [
+    6.295435597116805,
+    5.24802883917872,
+    7.427554871320852
+   ],
+   "more_collected_points": [
+    3.1126189422119994,
+    2.6080220401509444,
+    3.6472561276217403
+   ],
+   "collected_percent": 65.43307330473812,
+   "energy_kj": 83.50880693658489,
+   "all_home_percent": 99.63942307692307
+  },
+  "look-ahead:seed1.pt": {
+   "bits_per_joule_vs_planner_percent": [
+    6.185351630782776,
+    5.147282224207306,
+    7.3138012695388
+   ],
+   "more_collected_points": [
+    3.094388169522721,
+    2.606675237450085,
+    3.605249400081832
+   ],
+   "collected_percent": 65.41484253204881,
+   "energy_kj": 83.6152251689816,
+   "all_home_percent": 99.8798076923077
+  },
+  "look-ahead:seed2.pt": {
+   "bits_per_joule_vs_planner_percent": [
+    6.026600681640493,
+    5.004456624327203,
+    7.094738707960335
+   ],
+   "more_collected_points": [
+    3.1651510472651387,
+    2.669070479041495,
+    3.6859696830410718
+   ],
+   "collected_percent": 65.48560540979125,
+   "energy_kj": 83.65671297751585,
+   "all_home_percent": 99.8798076923077
+  },
+  "network": {
+   "bits_per_joule_vs_planner_percent": [
+    0.9900187615205613,
+    0.31097041637648815,
+    1.6475896561079617
+   ],
+   "more_collected_points": [
+    1.015895449341358,
+    0.7533224559644841,
+    1.3037172946428117
+   ],
+   "collected_percent": 63.33634981186746,
+   "energy_kj": 84.91072248334346,
+   "all_home_percent": 99.9198717948718
+  },
+  "look-ahead": {
+   "bits_per_joule_vs_planner_percent": [
+    6.1690719475671285,
+    5.128937689378987,
+    7.284756881950205
+   ],
+   "more_collected_points": [
+    3.124052719666619,
+    2.632450947709333,
+    3.644916894578817
+   ],
+   "collected_percent": 65.44450708219273,
+   "energy_kj": 83.5935816943608,
+   "all_home_percent": 99.79967948717949
+  }
+ },
+ "best mix": {
+  "planner": {
+   "bits_per_joule_vs_planner_percent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "more_collected_points": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "collected_percent": 81.46424162090977,
+   "energy_kj": 84.00442035971982,
+   "all_home_percent": 99.8798076923077
+  },
+  "look-ahead:seed0.pt": {
+   "bits_per_joule_vs_planner_percent": [
+    3.5955724514733722,
+    2.9604369104008432,
+    4.342658291718315
+   ],
+   "more_collected_points": [
+    1.4449344519205494,
+    1.0622471779970397,
+    1.8553480639551758
+   ],
+   "collected_percent": 82.9091760728303,
+   "energy_kj": 82.64267214908922,
+   "all_home_percent": 100.0
+  }
+ }
+}

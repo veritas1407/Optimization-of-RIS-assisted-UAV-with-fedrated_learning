@@ -2,3 +2,4 @@
 pyarrow>=17        # building outlines from Overture Maps
 shapely>=2
 requests>=2
+matplotlib>=3.8    # only for v11.figures

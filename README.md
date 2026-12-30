@@ -10,7 +10,32 @@ trains it across many city areas with federated learning so raw flight data neve
 
 *Click for the 52 s film. Drone paths, links and counters replay one recorded mission.*
 
-## New: any scenario, any team size
+## New: real cities, checked by a ray tracer
+
+[`v11/`](v11/README.md) flies the drones in 26 real neighbourhoods, from Manhattan to Nairobi, and lets a ray tracer decide what they
+receive. It also asks a wider question than where the panel goes: what should you install at all?
+
+[![Two drones and three storage boxes between the towers of Hong Kong](media/v11/hong-kong.jpg)](v11/README.md)
+
+- **Panels are rarely the best buy.** For the price of one more drone, panels add 1.3 points of collected data, boxes that store data for
+  the drones 7.8, and the best mix of equipment **19.1** [16.7, 21.4]. Prices are our assumptions. Sensors stand outdoors.
+- **Our earlier radio model flattered the panel.** Compared with a ray tracer it made blocked links 27 dB too weak. The new one is within
+  3 dB there, averaged over many links. On the same test scenes the panel's gain falls from 4.9 % to 1.7 % ([check](docs/radio_check.md)).
+- **Look-ahead flying beats the planner by 6.2 %** bits per joule [5.1, 7.3], in cities and with radio it was not trained on.
+- **No collisions in the model.** 1,280 audited flights without a crossing or a breach of the separation ([what v10 got wrong](docs/audit_v10.md)).
+
+```bash
+pip install -r requirements_v11.txt
+```
+
+```bash
+python -m v11 design chicago-loop 8
+```
+
+The second command chooses what to install in Chicago for a budget of 8, where, and at what angle. `python -m v11 city LAT LON out.json` prepares
+any other place on the map.
+
+## Any scenario, any team size (v10)
 
 [`v10/`](v10/README.md) generalises the project from one city block to almost any situation. A scenario is one
 JSON file: 1 to 10 drones, up to 80 sensors, any number of panels and buildings, concrete to coated glass,
@@ -23,7 +48,8 @@ JSON file: 1 to 10 drones, up to 80 sensors, any number of panels and buildings,
   choosing one. Most of the gain comes from that look-ahead; the network adds 1.4 %.
 - **It works beyond its training.** With 7 to 10 drones, after training on 1 to 6, it stays 1.7 % ahead [1.2, 2.2].
 - **Panels help most where sensors are indoors:** +10.8 % [7.4, 14.7] on campuses with panels in the
-  walls, +4.9 % [3.6, 6.4] over all kinds of place.
+  walls, +4.9 % [3.6, 6.4] over all kinds of place. v11's
+  corrected radio lowers these gains.
 - **Where a panel hangs is now computed, not guessed.** `python -m v10 place` searches walls, roofs and angles.
   Tested against alternatives, a storage box with a small antenna array helps the drones more than a panel does.
   [`docs/ris_panel.md`](docs/ris_panel.md) explains how panels work, how to place them and when to use something else.
@@ -39,7 +65,7 @@ python -m v10 view campus-5g --policy look-ahead
 ```
 
 The second command writes a 3D replay you can open in any browser. The rest of this page describes v9, the
-detailed study of one city block, whose numbers can't be compared with v10's.
+detailed study of one city block, whose numbers can't be compared with v10's or v11's.
 
 ## What we found (v9)
 
@@ -110,6 +136,9 @@ in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 | Path | Contents |
 |---|---|
+| [`v11/`](v11/README.md) | Real cities, ray-traced radio, what to install for a budget |
+| `results_v11/` | Its test results |
+| [`docs/audit_v10.md`](docs/audit_v10.md), [`docs/radio_check.md`](docs/radio_check.md) | What v10 got wrong, and how the radio was checked |
 | [`v10/`](v10/README.md) | The general version: any scenario, any team size |
 | `results_v10/` | Its test results |
 | `v9/` | Simulator, training code and tests for one city block |
