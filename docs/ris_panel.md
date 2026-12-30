@@ -3,6 +3,11 @@
 Three questions, answered with physics and with simulated flights on the 151 unseen v10 scenarios that have
 panels. Every comparison flies the same missions with the same tuned planner. Brackets are 95 % intervals over scenarios.
 
+> **Update from v11.** These numbers come from v10's radio model, which a ray tracer later showed to be far too pessimistic about
+> blocked links: it had no reflections off other buildings. A weak direct link flatters a panel. In the corrected world the
+> same panels gain +1.7 % [1.0, 2.6] bits per joule, compared with +4.9 % before. The method for location and angle still holds, and so does the ranking:
+> boxes and wired receivers beat panels, now also on real streets judged by the ray tracer. See [v11](../v11/README.md) and [the radio check](radio_check.md).
+
 **Short answers**
 
 1. **Location and angle.** Until now a rule of thumb placed our panels: on the wall facing the map centre, slightly tilted.

@@ -150,11 +150,13 @@ def fit_seed(folder, data, out, seed=0, epochs=6, start=None):
 if __name__ == "__main__":
     D, OUT = sys.argv[1], Path(sys.argv[2])
     OUT.mkdir(parents=True, exist_ok=True)
-    MODELS.joinpath("planner.json").write_text(json.dumps(tune(D), indent=1))
-    print(collect(D, OUT / "whatif.npz", *map(float, sys.argv[3:4])), "labels", flush=True)
+    if not (OUT / "whatif.npz").exists():                        # otherwise go on from the finished data
+        MODELS.mkdir(exist_ok=True)
+        MODELS.joinpath("planner.json").write_text(json.dumps(tune(D), indent=1))
+        print(collect(D, OUT / "whatif.npz", *map(float, sys.argv[3:4])), "labels", flush=True)
     V10 = Path(__file__).parent.parent / "v10" / "models"
     jobs = [(i, start) for i in range(3) for start in (None, V10 / f"seed{i}.pt")]      # from scratch and from v10
-    with ProcessPoolExecutor(4) as ex:
+    with ProcessPoolExecutor(3) as ex:                           # each holds all the data in memory
         R = list(ex.map(fit_seed, [D] * 6, [OUT / "whatif.npz"] * 6, [OUT / f"{i}-{'v10' if s else 'new'}.pt" for i, s in jobs],
                         [i for i, _ in jobs], [6] * 6, [s for _, s in jobs]))
     for i in range(3):                                           # the better of the two on validation places

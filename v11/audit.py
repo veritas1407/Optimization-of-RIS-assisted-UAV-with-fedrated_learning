@@ -1,6 +1,7 @@
 """Fly missions and check every stretch of every flight, in v10's world and in v11's.
 
-    python -m v11.audit [out.json]
+    python -m v11.audit [out.json]            v10's 240 test scenarios
+    python -m v11.audit out.json FOLDER       the 52 missions in real cities, 20 flights each
 
 Between two slots the check follows the drones' actual motion: constant acceleration, or for a v11 drone
 that brakes at once, full braking. Distances are taken at 41 moments per slot.
@@ -70,21 +71,33 @@ def _job(a):
     return audit((World10 if kind == "v10" else World)(s), Planner(), np.arange(240)[i::8])
 
 
-def main(out=None):
+def _city(f):
+    from .evaluate import make
+    from .study import load
+    d = load(f)
+    return audit(World([d["scenario"]] * 20, maps=[d["maps"]] * 20), make("planner"), np.arange(900, 920))
+
+
+def summary(R):
+    c = lambda k: np.concatenate([r[k] for r in R])                                 # noqa: E731
+    return {"missions": len(c("gap")), "flown_slots": sum(r["flown_slots"] for r in R),
+            "missions_through_a_building": int((c("crossings") > 0).sum()),
+            "missions_closer_than_the_separation": int((c("gap") < .99).sum()),
+            "missions_closer_than_a_quarter_of_it": int((c("gap") < .25).sum()),
+            "slots_over_the_acceleration_limit": sum(r["too_hard"] for r in R),
+            "hardest_acceleration": float(c("acceleration").max()),
+            "energy_with_nothing_left_to_do_percent": float(100 * c("idle").sum() / c("energy").sum()),
+            "all_home_percent": float(100 * c("home").mean())}
+
+
+def main(out=None, folder=None):
     res = {}
     with ProcessPoolExecutor(4) as ex:
-        for kind in ("v10", "v11"):
-            R = list(ex.map(_job, [(kind, i) for i in range(8)]))
-            c = lambda k: np.concatenate([r[k] for r in R])                         # noqa: E731
-            res[kind] = {"missions": len(c("gap")), "flown_slots": sum(r["flown_slots"] for r in R),
-                         "missions_through_a_building": int((c("crossings") > 0).sum()),
-                         "missions_closer_than_the_separation": int((c("gap") < .99).sum()),
-                         "missions_closer_than_a_quarter_of_it": int((c("gap") < .25).sum()),
-                         "slots_over_the_acceleration_limit": sum(r["too_hard"] for r in R),
-                         "hardest_acceleration": float(c("acceleration").max()),
-                         "energy_with_nothing_left_to_do_percent": float(100 * c("idle").sum() / c("energy").sum()),
-                         "all_home_percent": float(100 * c("home").mean())}
-            print(kind, res[kind], flush=True)
+        if folder:
+            res["cities"] = summary(list(ex.map(_city, sorted(Path(folder).glob("*.pkl")))))
+        else:
+            res = {kind: summary(list(ex.map(_job, [(kind, i) for i in range(8)]))) for kind in ("v10", "v11")}
+    print(json.dumps(res, indent=1))
     if out:
         Path(out).write_text(json.dumps(res, indent=1))
 

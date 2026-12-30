@@ -1,0 +1,13 @@
+{
+ "cities": {
+  "missions": 1040,
+  "flown_slots": 199096,
+  "missions_through_a_building": 0,
+  "missions_closer_than_the_separation": 0,
+  "missions_closer_than_a_quarter_of_it": 0,
+  "slots_over_the_acceleration_limit": 0,
+  "hardest_acceleration": 1.0000000000000004,
+  "energy_with_nothing_left_to_do_percent": 0.6291618667084579,
+  "all_home_percent": 100.0
+ }
+}

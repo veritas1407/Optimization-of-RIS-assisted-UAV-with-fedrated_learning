@@ -1,5 +1,5 @@
 numpy>=1.26
 torch>=2.1
 scipy>=1.11
-numba>=0.60        # optional: compiled link model, about 10x faster
+numba>=0.60        # optional for v10 (compiled link model, about 10x faster), needed for v11
 pytest>=8

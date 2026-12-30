@@ -90,5 +90,30 @@ def test(folder, policies, design="nothing", flights=16, world="traced", workers
     return city, out
 
 
+NAMES = ("planner", "straight", "v10-planner", "v10-look-ahead", "rules", *(f"{k}:{MODELS / f'seed{i}.pt'}" for k in
+                                                                           ("network", "look-ahead") for i in range(3)))
+
+
+def main(folder, out, flights="16"):
+    """Every policy, and the best mix of installations with the planner and the look-ahead."""
+    res = {"flights_per_mission": int(flights)}
+    for design in ("nothing", "best mix"):
+        city, r = test(folder, NAMES if design == "nothing" else ("planner", NAMES[-3]), design, int(flights))
+        ref = r["planner"]
+        for name in ("network", "look-ahead"):                   # the three networks as one: average over the seeds
+            k = [p for p in r if p.startswith(name + ":")]
+            if len(k) > 1:
+                r[name] = {q: np.concatenate([r[p][q] for p in k], 1) for q in KEYS}
+        res[design] = {}
+        for p, x in r.items():
+            lg = np.log(x["bits_per_joule"]).mean(1) - np.log(ref["bits_per_joule"]).mean(1)
+            res[design][p.replace(str(MODELS) + "/", "")] = {
+                "bits_per_joule_vs_planner_percent": ratio(np.exp(lg), city),
+                "more_collected_points": mean(100 * (x["delivered"].mean(1) - ref["delivered"].mean(1)), city),
+                "collected_percent": 100 * float(x["delivered"].mean()), "energy_kj": float(x["energy_kj"].mean()),
+                "all_home_percent": 100 * float(x["home"].mean())}
+    Path(out).write_text(json.dumps(res, indent=1))
+
+
 if __name__ == "__main__":
-    test(sys.argv[1], sys.argv[2:])
+    main(*sys.argv[1:])

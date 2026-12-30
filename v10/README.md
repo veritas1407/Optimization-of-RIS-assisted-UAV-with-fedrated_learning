@@ -1,5 +1,8 @@
 # v10: any scenario, any team size
 
+> [v11](../v11/README.md) checked this version and found loopholes in flight and radio ([list](../docs/audit_v10.md)). The simulator here is unchanged so that
+> its numbers can be reproduced, but take v11's for conclusions about panels.
+
 One simulator and one flight policy for many situations: 1 to 10 drones, up to 80 sensors, any number of
 buildings and panels, 0.7 to 28 GHz. A scenario is one JSON file.
 

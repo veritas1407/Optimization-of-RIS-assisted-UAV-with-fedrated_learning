@@ -1,0 +1,4 @@
+-r requirements_v10.txt
+pyarrow>=17        # building outlines from Overture Maps
+shapely>=2
+requests>=2
