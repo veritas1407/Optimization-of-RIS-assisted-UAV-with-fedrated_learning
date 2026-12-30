@@ -1,0 +1,24 @@
+{
+ "v10": {
+  "missions": 240,
+  "flown_slots": 35628,
+  "missions_through_a_building": 2,
+  "missions_closer_than_the_separation": 158,
+  "missions_closer_than_a_quarter_of_it": 34,
+  "slots_over_the_acceleration_limit": 161,
+  "hardest_acceleration": 1.8478622330931782,
+  "energy_with_nothing_left_to_do_percent": 5.064611787172427,
+  "all_home_percent": 100.0
+ },
+ "v11": {
+  "missions": 240,
+  "flown_slots": 31569,
+  "missions_through_a_building": 0,
+  "missions_closer_than_the_separation": 0,
+  "missions_closer_than_a_quarter_of_it": 0,
+  "slots_over_the_acceleration_limit": 0,
+  "hardest_acceleration": 1.0000000000000004,
+  "energy_with_nothing_left_to_do_percent": 1.5234281418854052,
+  "all_home_percent": 100.0
+ }
+}

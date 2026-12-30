@@ -82,7 +82,7 @@ def tune(folder, n=64, rounds=3, workers=4):
     rng, base = np.random.default_rng(0), PlannerParams.tuned()
     draw = lambda: PlannerParams(**{k: float(rng.uniform(*r)) for k, r in GRID.items()} |        # noqa: E731
                                  {"reach": float(np.exp(rng.uniform(np.log(20), np.log(1000))))})
-    C, tried, val = [base] + [draw() for _ in range(n - 1)], [], []
+    C, tried, val, ref = [base] + [draw() for _ in range(n - 1)], [], [], None
     with ProcessPoolExecutor(workers) as ex:
         for r in range(rounds + 1):
             v = np.array(list(ex.map(_score, [(folder, c) for c in C])))
@@ -152,6 +152,13 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     MODELS.joinpath("planner.json").write_text(json.dumps(tune(D), indent=1))
     print(collect(D, OUT / "whatif.npz", *map(float, sys.argv[3:4])), "labels", flush=True)
-    with ProcessPoolExecutor(3) as pool_:
-        for r in pool_.map(fit_seed, [D] * 3, [OUT / "whatif.npz"] * 3, [MODELS / f"seed{i}.pt" for i in range(3)], range(3)):
-            print(r, flush=True)
+    V10 = Path(__file__).parent.parent / "v10" / "models"
+    jobs = [(i, start) for i in range(3) for start in (None, V10 / f"seed{i}.pt")]      # from scratch and from v10
+    with ProcessPoolExecutor(4) as ex:
+        R = list(ex.map(fit_seed, [D] * 6, [OUT / "whatif.npz"] * 6, [OUT / f"{i}-{'v10' if s else 'new'}.pt" for i, s in jobs],
+                        [i for i, _ in jobs], [6] * 6, [s for _, s in jobs]))
+    for i in range(3):                                           # the better of the two on validation places
+        best = max((r for r in R if r["seed"] == i), key=lambda r: max(r["validation_gain"].values()))
+        for end in (".pt", ".json"):
+            MODELS.joinpath(f"seed{i}{end}").write_bytes((OUT / f"{i}-{best['start'] if best['start'] == 'v10' else 'new'}{end}").read_bytes())
+    print(json.dumps(R, indent=1))

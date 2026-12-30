@@ -19,6 +19,7 @@ scene.background = new THREE.Color(0xe9edf0);
 scene.fog = new THREE.Fog(0xe9edf0, 2.2 * R, 4.5 * R);
 const cam = new THREE.PerspectiveCamera(42, 1, 1, 8 * R);
 cam.position.set(-0.8 * R, 0.9 * R, 1.08 * R);
+if (M.outlines) cam.position.set(-.62 * R, 1.3 * R, .85 * R);
 const orbit = new OrbitControls(cam, canvas);
 orbit.target.set(-.04 * R, 0, .1 * R); orbit.maxPolarAngle = 1.5; orbit.enableDamping = true; orbit.maxDistance = 3 * R; orbit.minDistance = 30;
 scene.add(new THREE.HemisphereLight(0xffffff, 0xaab4bb, 1.7));
@@ -40,10 +41,16 @@ const block = (b, h, mat) => {
   m.position.copy(v(b.x, b.y, h / 2)); m.rotation.y = b.angle * Math.PI / 180;
   scene.add(m); return m;
 };
-for (const b of M.buildings) {
-  const m = block(b, b.h, new THREE.MeshStandardMaterial({ color: WALL[b.material], roughness: .8, transparent: true, opacity: .82 }));
+// real outlines, where the mission has them, look better than the boxes the simulator uses
+const solid = o => {
+  const f = new THREE.Shape(o.polygon.map(([x, y]) => new THREE.Vector2(x - W / 2, y - H / 2)));
+  const m = new THREE.Mesh(new THREE.ExtrudeGeometry(f, { depth: o.h, bevelEnabled: false }), new THREE.MeshStandardMaterial({ color: 0xb4babd, roughness: .85, transparent: true, opacity: .42, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; scene.add(m); return m;
+};
+for (const b of M.outlines || M.buildings) {
+  const m = b.polygon ? solid(b) : block(b, b.h, new THREE.MeshStandardMaterial({ color: WALL[b.material], roughness: .8, transparent: true, opacity: .82 }));
   m.castShadow = m.receiveShadow = true;
-  const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineBasicMaterial({ color: 0x4d565e }));
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineBasicMaterial({ color: 0x4d565e, transparent: true, opacity: M.outlines ? .4 : 1 }));
   e.position.copy(m.position); e.rotation.copy(m.rotation); scene.add(e);
 }
 for (const z of M.no_fly) block(z, M.altitude[1], new THREE.MeshBasicMaterial({ color: 0xc43d2f, transparent: true, opacity: .13, depthWrite: false }));
@@ -54,6 +61,10 @@ const panels = M.panels.map(p => {
   const a = p.facing * Math.PI / 180, t = p.tilt * Math.PI / 180;
   m.lookAt(m.position.clone().add(new THREE.Vector3(Math.cos(a) * Math.cos(t), Math.sin(t), -Math.sin(a) * Math.cos(t))));
   scene.add(m); return m;
+});
+const devices = (M.devices || []).map(d => {   // storage boxes and wired receivers, drawn larger than life
+  const m = new THREE.Mesh(new THREE.BoxGeometry(9, 9, 9), new THREE.MeshStandardMaterial({ color: 0x6a4fc0, emissive: 0x6a4fc0, emissiveIntensity: .25 }));
+  m.position.copy(v(d.x, d.y, d.z)); scene.add(m); return m;
 });
 const pad = new THREE.Mesh(new THREE.RingGeometry(M.home_radius - 2, M.home_radius, 64), new THREE.MeshBasicMaterial({ color: 0x4d565e, side: THREE.DoubleSide }));
 pad.rotation.x = -Math.PI / 2; pad.position.copy(v(...M.home, .6)); scene.add(pad);
@@ -79,7 +90,7 @@ const trails = drones.map((_, k) => {
   M.t.forEach((f, i) => { const q = v(...f.pos[k]); p.setXYZ(i, q.x, q.y, q.z); }); return l;
 });
 const tube = new THREE.CylinderGeometry(1, 1, 1, 8, 1, true);
-const beams = [...Array(2 * S)].map(() => {
+const beams = [...Array(2 * S + devices.length)].map(() => {
   const m = new THREE.Mesh(tube, new THREE.MeshBasicMaterial({ transparent: true, opacity: .55, depthWrite: false })); m.visible = false; scene.add(m); return m;
 });
 const beam = (m, a, b, col) => {
@@ -105,10 +116,12 @@ function draw() {
   panels.forEach(p => p.material.emissiveIntensity = .25);
   for (const [s, k, p] of B.link) {
     const c = COL[k % COL.length];
+    if (s >= S) { beam(beams[n++], devices[s - S].position, at[k], c); continue; }              // a box empties itself
+    if (k >= D) { beam(beams[n++], sp[s], devices[k - D].position, 0x6a4fc0); continue; }
     if (p < 0) beam(beams[n++], sp[s], at[k], c);
     else { panels[p].material.emissiveIntensity = 1.4; beam(beams[n++], sp[s], panels[p].position, 0x0e9f8e); beam(beams[n++], panels[p].position, at[k], 0x0e9f8e); }
   }
-  const got = 1 - A.left.reduce((a, b) => a + b, 0) / total;
+  const got = A.got !== undefined ? A.got : 1 - A.left.reduce((a, b) => a + b, 0) / total;
   $("time").textContent = `${Math.round(i * M.slot_s)} s`;
   $("got").textContent = `${Math.round(100 * got)} %`;
   $("kj").textContent = `${A.kj.toFixed(1)} kJ`;

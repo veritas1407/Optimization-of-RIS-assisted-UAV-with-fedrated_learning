@@ -72,6 +72,10 @@ def trace(f):
     out.write_bytes(pickle.dumps({"base": b.base, "known": b.known}))
 
 
+def _mean(x):
+    return float(np.nanmean(x)) if np.isfinite(x).any() else None
+
+
 def score(job):
     """Every design, flown in the fast model and in the ray-traced world: {design: {world: results}}."""
     f, policy = job
@@ -85,7 +89,7 @@ def score(job):
     for world, truth in (("model", None), ("traced", real)):
         r = mine.fly(list(D.values()), seeds, make(policy), truth)
         for i, k in enumerate(D):
-            out.setdefault(k, {})[world] = {q: float(np.nanmean(r[q][i])) for q in
+            out.setdefault(k, {})[world] = {q: _mean(r[q][i]) for q in
                                             ("delivered", "energy_kj", "bits_per_joule", "home", "panel_share", "hard_delivered")}
     return {"file": Path(f).stem, "ghz": s.radio.ghz, "drones": s.fleet.count, "designs": D, "results": out}
 

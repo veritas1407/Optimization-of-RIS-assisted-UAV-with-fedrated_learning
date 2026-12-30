@@ -33,11 +33,14 @@ def replay(scenario, policy, seed=0) -> tuple[dict, dict]:
 
 
 def write(path, scenario, policy, seed=0) -> dict:
-    m, res = replay(scenario, policy, seed)
+    return page(path, *replay(scenario, policy, seed), scenario, policy)
+
+
+def page(path, m, res, scenario, policy, key="") -> dict:
     data = json.dumps(m, separators=(",", ":")).replace("</", "<\\/")
-    page = (HERE / "page.html").read_text()
+    text = (HERE / "page.html").read_text()
     for k, v in (("__TITLE__", html.escape(f"{scenario.name}, {getattr(policy, 'name', 'policy')}")),
-                 ("__NOTES__", html.escape(scenario.notes)), ("__CODE__", (HERE / "viewer.js").read_text()), ("__DATA__", data)):
-        page = page.replace(k, v)
-    Path(path).write_text(page)
+                 ("__NOTES__", html.escape(scenario.notes)), ("__KEY__", key), ("__CODE__", (HERE / "viewer.js").read_text()), ("__DATA__", data)):
+        text = text.replace(k, v)
+    Path(path).write_text(text)
     return res

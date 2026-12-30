@@ -24,7 +24,7 @@ from scipy.optimize import linear_sum_assignment
 from scipy.special import exp1
 
 from v10 import physics as ph
-from v10.env import MOVES, PANEL_MIN_GAIN, World as World10, _pad, _rect, in_rects
+from v10.env import GRID, MOVES, PANEL_MIN_GAIN, World as World10, _dijkstra, _rect, in_rects
 from v10.scenario import CLEARANCE, MATERIALS, SensorGroup
 
 from . import radio
@@ -198,6 +198,108 @@ def _fly(pos, vel, cmd, fly, floor, area, alt, dt, a_max, climb, v_max, sep, win
             energy[e, k] = tot * h / 3
 
 
+WAY = 3                              # height-map cells per cell of the way-home maps
+_ways = {}                           # finished maps, because studies fly the same place many times
+
+
+def ways_home(floor, top, pads):
+    """Shortest distance to every pad around everything too high to fly over: (pads, nx, ny)."""
+    n = [k // WAY for k in floor.shape]
+    f = floor[:n[0] * WAY, :n[1] * WAY]
+    wall = (f > top).reshape(n[0], WAY, n[1], WAY).any((1, 3))
+    key = hash((wall.tobytes(), pads.tobytes()))
+    if key not in _ways:
+        if len(_ways) > 500:
+            _ways.clear()
+        out = np.zeros((len(pads), *n))
+        c = np.stack(np.meshgrid(*[np.arange(k) for k in n], indexing="ij"), -1)
+        for i, p in enumerate(pads):                              # start at the free cell nearest to the pad
+            d = np.where(wall, np.inf, ((c + .5 - np.asarray(p) / (WAY * FLOOR)) ** 2).sum(-1))
+            j = np.unravel_index(d.argmin(), d.shape)
+            out[i] = _dijkstra(wall, int(j[0]), int(j[1])) * WAY * FLOOR / GRID
+        _ways[key] = out
+    return _ways[key]
+
+
+@njit(cache=True)
+def _line(floor, top, x, y, u, v):
+    """(free of anything above ``top``, highest floor) on the straight line from (x, y) to (u, v)."""
+    a, b, a1, b1 = int(x / FLOOR), int(y / FLOOR), int(u / FLOOR), int(v / FLOOR)
+    dx, dy = u - x, v - y
+    sa, sb = (1 if dx > 0 else -1), (1 if dy > 0 else -1)
+    ta = ((a + (dx > 0)) * FLOOR - x) / dx if dx != 0 else np.inf           # when it enters the next cell
+    tb = ((b + (dy > 0)) * FLOOR - y) / dy if dy != 0 else np.inf
+    da, db = (FLOOR / abs(dx) if dx != 0 else np.inf), (FLOOR / abs(dy) if dy != 0 else np.inf)
+    high = 0.0
+    for _ in range(abs(a1 - a) + abs(b1 - b) + 1):
+        f = floor[min(max(a, 0), floor.shape[0] - 1), min(max(b, 0), floor.shape[1] - 1)]
+        if f > top:
+            return False, high
+        high = max(high, f)
+        if ta < tb:
+            a, ta = a + sa, ta + da
+        else:
+            b, tb = b + sb, tb + db
+    return True, high
+
+
+@njit(cache=True)
+def _around(pos, home, pad, floor, top, field, size, use, d, unit, far, high):
+    """Way home for every drone: length, direction, distance to the next turn, height needed on it."""
+    c = WAY * FLOOR
+    for e in range(len(pos)):
+        for k in range(pos.shape[1]):
+            if not use[e, k]:
+                continue
+            x, y = pos[e, k, 0], pos[e, k, 1]
+            ok, h = _line(floor[e], top[e], x, y, home[e, k, 0], home[e, k, 1])
+            high[e, k] = h
+            if ok or size[e, 0] == 0:
+                continue
+            nx, ny, f = size[e, 0], size[e, 1], field[e, pad[e, k]]
+            i, j = min(int(x / c), nx - 1), min(int(y / c), ny - 1)
+            if not np.isfinite(f[i, j]):                         # at the edge of a wall: nearest free cell
+                best = np.inf
+                for a in range(max(i - 3, 0), min(i + 4, nx)):
+                    for b in range(max(j - 3, 0), min(j + 4, ny)):
+                        q = (a - i) ** 2 + (b - j) ** 2
+                        if np.isfinite(f[a, b]) and q < best:
+                            best, i2, j2 = q, a, b
+                if not np.isfinite(best):
+                    continue
+                i, j = i2, j2
+            d[e, k] = max(d[e, k], 1.25 * f[i, j])               # turns cost time
+            wx, wy, wh, seen, i0, j0 = (i + .5) * c, (j + .5) * c, 0.0, False, i, j
+            for step in range(30):
+                a0, b0 = i, j
+                for a in range(max(i - 1, 0), min(i + 2, nx)):
+                    for b in range(max(j - 1, 0), min(j + 2, ny)):
+                        if f[a, b] < f[a0, b0]:
+                            a0, b0 = a, b
+                if a0 == i and b0 == j:
+                    break
+                i, j = a0, b0
+                ok, h = _line(floor[e], top[e], x, y, (i + .5) * c, (j + .5) * c)
+                if ok:
+                    wx, wy, wh, seen = (i + .5) * c, (j + .5) * c, h, True
+                elif step > 2:
+                    break
+            if not seen:                                         # in a corner: best free cell nearby in clear view
+                best = np.inf
+                for a in range(max(i0 - 3, 0), min(i0 + 4, nx)):
+                    for b in range(max(j0 - 3, 0), min(j0 + 4, ny)):
+                        u, w = (a + .5) * c, (b + .5) * c
+                        q = math.sqrt((u - x) ** 2 + (w - y) ** 2)
+                        if q > 2 and f[a, b] + q < best:
+                            ok, h = _line(floor[e], top[e], x, y, u, w)
+                            if ok:
+                                best, wx, wy, wh = f[a, b] + q, u, w, h
+            q = math.sqrt((wx - x) ** 2 + (wy - y) ** 2)
+            if q > .5:
+                unit[e, k, 0], unit[e, k, 1] = (wx - x) / q, (wy - y) / q
+            far[e, k], high[e, k] = q, wh
+
+
 @njit(cache=True)
 def _look(maps, pos, size, lo, hi, out):
     """Gain of every source at drone positions: nearest cell, linear in height."""
@@ -285,6 +387,14 @@ class World(World10):
         hover = ph.flight_power(0.0)
         self.pad_energy = (t * (2 * hover + ph.WEIGHT * self.climb)) if self.ground_energy else 0 * t
         self.roofs = (self.rbox[..., 6] + CLEARANCE > self.alt[:, :1]).any(1)
+        tall = [(np.isfinite(self.floor[e]) & (self.floor[e] > self.alt[e, 1])).any() or bool(x.no_fly) for e, x in enumerate(s0)]
+        W = {e: ways_home(floor_map(s0[e], s0[e].area), self.alt[e, 1], self.home[e, :self.nd[e]]) for e in np.flatnonzero(tall)}
+        self.field_n = np.array([W[e].shape[1:] if e in W else (0, 0) for e in range(self.E)])
+        self.fields = np.full((self.E, self.D, *np.maximum(self.field_n.max(0), 1)), np.inf)
+        for e, f in W.items():
+            self.fields[e, :f.shape[0], :f.shape[1], :f.shape[2]] = f
+        self.routes = dict.fromkeys(range(self.E))                # v10 asks for a way home only if this is not empty
+        self.corners = np.array(tall)
         self.pads, self.ready = self.home.copy(), True
 
     def _pack(self, atlases):
@@ -311,6 +421,7 @@ class World(World10):
         if not hasattr(self, "ready"):
             self._setup()
         self.home = self.pads.copy()
+        self.pad_of = np.broadcast_to(np.arange(self.D), (self.E, self.D)).copy()
         self.is_box = np.arange(self.S) >= self.real_s[:, None]
         self.kept = None
         super().reset(seeds)
@@ -452,14 +563,32 @@ class World(World10):
         if self.overridden.any():                                # swap pads so that ways home do not cross
             for e in np.flatnonzero((self.overridden & fly).any(1)):
                 k = np.flatnonzero(fly[e])
-                pads = self.home[e, k].copy()
-                d = np.linalg.norm(self.pos[e, k, None, :2] - pads[None], axis=-1)
-                self.home[e, k] = pads[linear_sum_assignment(d)[1]]
-        # big teams queue to land and roofs cost time to climb: start home earlier
-        self.queue = (np.where(self.nd >= 5, 2, 0) + np.where(self.roofs, 2, 0)) * self.dt
+                pads = self.pad_of[e, k].copy()
+                d = np.linalg.norm(self.pos[e, k, None, :2] - self.pads[e, pads][None], axis=-1)
+                self.pad_of[e, k] = pads[linear_sum_assignment(d)[1]]
+                self.home[e, k] = self.pads[e, self.pad_of[e, k]]
+        self.turn, self.high = np.full(fly.shape, np.inf), np.zeros(fly.shape)
+        # big teams queue to land, roofs cost time to climb and corners time to round: start home earlier
+        self.queue = 2 * ((self.nd >= 5) + self.roofs.astype(int) + self.corners) * self.dt
         cmd = super()._return_home(cmd, fly)
         self.queue = 0.0
+        go = self.overridden
+        # no faster than the next turn allows, and high enough for the roofs on the way
+        a, T = self.a_max[:, None], self.dt[:, None]
+        v = np.maximum(a * (np.sqrt(T ** 2 + 2 * (np.minimum(self.turn, 1e4) + 10) / a) - T), 4.0)
+        now = np.linalg.norm(cmd[..., :2], axis=-1)
+        cmd[..., :2] *= np.where(go, np.minimum(1, v / np.maximum(now, 1e-6)), 1)[..., None]
+        climb = (self.high + 1 - self.pos[..., 2]) / T
+        cmd[..., 2] = np.where(go & (self.high > 0), np.maximum(climb, 0), cmd[..., 2])
         return cmd
+
+    def _detours(self, d, unit):
+        """Way home around towers and no-fly zones, by the height map instead of v10's coarse map."""
+        d, unit = d.astype(np.float64), unit.astype(np.float64)
+        f = lambda x: x.astype(np.float64)                                          # noqa: E731
+        _around(f(self.pos), f(self.home), self.pad_of, self.floor, f(self.alt[:, 1]), self.fields, self.field_n,
+                self.dmask & ~self.landed, d, unit, self.turn, self.high)
+        return d, unit
 
     queue = 0.0
 
@@ -532,7 +661,7 @@ class World(World10):
         self.stats["panel_bits"] += (bits * (used >= 0)).sum(1)
         return bits, served, used
 
-    STATE = World10.STATE + ("data", "home")
+    STATE = World10.STATE + ("data", "home", "pad_of")
 
     def results(self):
         r = super().results()

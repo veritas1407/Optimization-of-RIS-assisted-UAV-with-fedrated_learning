@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from v10.planner import Planner, PlannerParams, Straight, fly
+from v10.planner import Planner, PlannerParams, Straight
 
 MODELS = Path(__file__).parent / "models"
 OLD = Path(__file__).parent.parent / "v10" / "models" / "seed0.pt"

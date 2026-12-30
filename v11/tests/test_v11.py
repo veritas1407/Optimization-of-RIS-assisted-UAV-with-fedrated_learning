@@ -10,6 +10,7 @@ from v10.env import in_rects
 from v10.generate import LARGE, split
 from v10.planner import Planner, fly
 from v10.scenario import MATERIALS, Building, Fleet, Scenario, SensorGroup
+from v11.audit import audit
 from v11 import atlas, cities, design, radio, shapes
 from v11.world import World
 
@@ -95,44 +96,20 @@ def test_shipped_neighbourhoods():
 
 # ---------------------------------------------------------------- flight
 
-def audit(w, policy, seeds):
-    """Fly and check every metre: buildings, distances between drones, acceleration."""
-    w.reset(seeds)
-    gap, acc = np.inf, 0.0
-    u = np.linspace(0, 1, 41)[:, None, None, None]
-    for _ in range(w.M):
-        x0, v0 = w.pos.astype(float), w.vel.copy()
-        fly_ = w.dmask & ~w.landed & (w.slot < w.slots)[:, None]
-        w.step(policy(w))
-        x1, v1, T = w.pos, w.v_end, w.dt[:, None, None]
-        P = x0 + (v0 * u + (v1 - v0) * u * u / 2) * T
-        s = np.linalg.norm(v0[..., :2], axis=-1, keepdims=True)
-        t = np.minimum(u * T, s / w.a_max[:, None, None])
-        brake = x0 + v0 * (t - w.a_max[:, None, None] * t * t / 2 / np.maximum(s, 1e-9))
-        off = np.linalg.norm(P[-1, ..., :2] - x1[..., :2], axis=-1) > .02       # braked at once, or landed after the slot
-        P = np.where(off[None, ..., None], brake, P)
-        P[..., 2] = (x0 + u * (x1 - x0))[..., 2]
-        assert np.abs((P[-1] - x1)[fly_]).max(initial=0) < .05
-        for Q in P[::2]:
-            hit = in_rects(Q[..., :2].astype(np.float32), w.box, 0.0) & (Q[..., 2:3] < w.box[:, None, :, 6])
-            assert not (hit.any(-1) & fly_).any()
-        d = np.linalg.norm(P[:, :, :, None] - P[:, :, None], axis=-1)
-        both = fly_[:, :, None] & fly_[:, None] & ~np.eye(w.D, dtype=bool)
-        gap = min(gap, float((np.where(both, d, np.inf) / w.sep[:, None, None]).min()))
-        a = np.linalg.norm(v1[..., :2] - v0[..., :2], axis=-1) / w.dt[:, None] / w.a_max[:, None]
-        acc = max(acc, float(a[fly_ & ~w.landed].max(initial=0)))
-    assert gap > .995 and acc < 1.001
+def check(w, policy):
+    r = audit(w, policy, np.arange(w.E))
+    assert r["crossings"].sum() == 0 and r["gap"].min() > .995 and r["acceleration"].max() < 1.001
     return w.results()
 
 
 @pytest.mark.parametrize("seed", [0, 1])
 def test_flights_are_safe_and_all_come_home(seed):
-    r = audit(World(split("test", 12, 5000 + 12 * seed)), Planner(), np.arange(12))
+    r = check(World(split("test", 12, 5000 + 12 * seed)), Planner())
     assert (r["home"] == 1).all() and (r["battery_ok"] == 1).all()
 
 
 def test_big_teams_are_safe():
-    r = audit(World(split("test", 4, 7000, sizes=LARGE)), Planner(), np.arange(4))
+    r = check(World(split("test", 4, 7000, sizes=LARGE)), Planner())
     assert r["home"].mean() == 1
 
 
@@ -143,7 +120,7 @@ def test_even_a_mad_pilot_cannot_crash():
         v = rng.uniform(-30, 30, (w.E, w.D, 3))
         v[..., :2] += 3 * (w.pos[:, ::-1, :2] - w.pos[..., :2])                 # and they aim at each other
         return v
-    audit(World(split("test", 10, 6000)), mad, np.arange(10))
+    check(World(split("test", 10, 6000)), mad)
 
 
 def small(**kw):
@@ -231,3 +208,14 @@ def test_scenarios_survive_a_round_trip(tmp_path):
     s = cities.mission(cities.raw("cairo"), 0)
     s.save(tmp_path / "s.json")
     assert Scenario.load(tmp_path / "s.json").to_dict() == json.loads(json.dumps(copy.deepcopy(s).to_dict()))
+
+
+@pytest.mark.parametrize("name", ["new-york-midtown", "san-francisco", "hong-kong"])
+def test_flights_between_skyscrapers(name):
+    """Real streets with towers higher than drones may fly; the radio is made up, the flying is not."""
+    s = cities.mission(cities.raw(name), 5, drones=4)
+    rng = np.random.default_rng(1)
+    fake = {"sen_air": (10 ** rng.uniform(-13, -9, (20, 3, 48, 48))).astype(np.float32), "pan_air": np.zeros((0, 3, 48, 48)),
+            "dev_air": np.zeros((0, 3, 48, 48)), "sen_pan": np.zeros((20, 0)), "sen_dev": np.zeros((20, 0))}
+    r = check(World([s] * 6, maps=[fake] * 6), Planner())
+    assert (r["home"] == 1).all()
