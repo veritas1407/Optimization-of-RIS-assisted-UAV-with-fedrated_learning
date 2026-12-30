@@ -1,0 +1,3 @@
+sionna-rt>=2.2     # needs LLVM on a computer without an NVIDIA card
+trimesh
+mapbox_earcut

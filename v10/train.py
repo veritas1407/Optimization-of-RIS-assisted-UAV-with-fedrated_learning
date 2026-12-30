@@ -35,8 +35,10 @@ def finish(w, pol):
 
 
 def what_if(scenarios, seeds, pol, rng, passes=12):
-    """Labels from ``passes`` changed flights of every mission around policy ``pol``."""
-    w = World(scenarios)
+    """Labels from ``passes`` changed flights of every mission around policy ``pol``.
+
+    ``scenarios`` may be a ready World instead of a list."""
+    w = scenarios if isinstance(scenarios, World) else World(scenarios)
     w.reset(seeds)
     ar, snaps = np.arange(w.E), []
     while w.slot < w.M:
