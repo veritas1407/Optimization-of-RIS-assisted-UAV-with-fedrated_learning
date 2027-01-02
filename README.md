@@ -6,9 +6,11 @@ of 256 tiny reflectors, bounces that signal over the roofs to the drones. This r
 whole system, trains the drones' flight policy with multi-agent reinforcement learning (MAPPO), and
 trains it across many city areas with federated learning so raw flight data never leaves an area.
 
-[![Still from the film: the rooftop panel reflects a signal to a drone](media/film/cover.png)](media/film/ris-uav-film.mp4)
+[![Still from the film: drones over a flooded neighbourhood at night](media/film_v11/cover.jpg)](media/film_v11/flood-film.mp4)
 
-*Click for the 52 s film. Drone paths, links and counters replay one recorded mission.*
+*Click for the 54 s film: a flood has taken down the mobile network and drones fetch what the street sensors stored. Paths, links and
+counters replay one simulated flight over real Mumbai buildings ([how it was tested](v11/README.md#a-use-case-after-a-flood)). The
+[first film](media/film/ris-uav-film.mp4) shows the panel in the original city block.*
 
 ## New: real cities, checked by a ray tracer
 
@@ -145,7 +147,7 @@ in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 | `results_v9/` | Every checkpoint, log and figure behind the results |
 | [`docs/v9_explained.md`](docs/v9_explained.md) | The system explained from the ground up |
 | [`docs/v9_results.md`](docs/v9_results.md) | Full results and limitations |
-| `media/` | The film, its source, stills, and a 3D replay from v10 |
+| `media/` | Both films, their sources, stills, and a 3D replay from v10 |
 | `video3d/` | Source of an earlier 146 s explainer. Its numbers use the original scheduler |
 | `ris_uav_mappo_v4.py` to `v8.py` | Earlier versions, kept for history. Their results are **not valid**; [the audit](docs/analysis/01-technical-audit.md) says why. The old README is [here](docs/README_v8_legacy.md) |
 

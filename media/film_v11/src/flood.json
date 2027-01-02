@@ -1,0 +1,113 @@
+{
+ "layouts": 8,
+ "flights_per_layout": 20,
+ "boxes": 3,
+ "straight, drones only": {
+  "collected_percent": [
+   66.6,
+   64.7,
+   68.7
+  ],
+  "per_layout": [
+   71.5,
+   65.5,
+   64.0,
+   63.4,
+   64.4,
+   65.3,
+   67.6,
+   70.7
+  ],
+  "all_home_percent": 100.0
+ },
+ "straight, with battery boxes": {
+  "collected_percent": [
+   78.4,
+   75.1,
+   81.6
+  ],
+  "per_layout": [
+   81.1,
+   73.4,
+   74.2,
+   82.8,
+   72.0,
+   76.5,
+   83.5,
+   84.1
+  ],
+  "all_home_percent": 100.0
+ },
+ "planner, drones only": {
+  "collected_percent": [
+   86.9,
+   86.3,
+   87.5
+  ],
+  "per_layout": [
+   87.5,
+   86.6,
+   87.2,
+   86.4,
+   85.8,
+   88.1,
+   85.7,
+   88.2
+  ],
+  "all_home_percent": 100.0
+ },
+ "planner, with battery boxes": {
+  "collected_percent": [
+   92.1,
+   90.7,
+   93.3
+  ],
+  "per_layout": [
+   91.6,
+   90.6,
+   93.4,
+   94.4,
+   90.2,
+   88.7,
+   94.1,
+   93.5
+  ],
+  "all_home_percent": 100.0
+ },
+ "look-ahead, drones only": {
+  "collected_percent": [
+   89.6,
+   89.1,
+   90.0
+  ],
+  "per_layout": [
+   90.5,
+   89.3,
+   89.8,
+   89.1,
+   88.6,
+   90.6,
+   89.2,
+   89.3
+  ],
+  "all_home_percent": 100.0
+ },
+ "look-ahead, with battery boxes": {
+  "collected_percent": [
+   92.9,
+   91.3,
+   94.4
+  ],
+  "per_layout": [
+   93.2,
+   92.1,
+   94.2,
+   96.0,
+   90.3,
+   88.9,
+   93.6,
+   95.1
+  ],
+  "all_home_percent": 100.0
+ }
+}

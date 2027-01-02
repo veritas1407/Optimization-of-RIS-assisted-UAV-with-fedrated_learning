@@ -9,5 +9,6 @@
 | `installations.json` | Gain from every installation, ray traced and fast model | `v11.summary` |
 | `installations_raw.json` | The same per mission, with the position and angle of every item | `v11.study` |
 | `policies.json` | Planner, networks and look-ahead in the ray-traced world | `v11.evaluate` |
+| `flood.json` | Drones after a flood in Mumbai, with and without battery boxes | `v11.flood` |
 
 Brackets and triples are the mean and a 95 % interval over neighbourhoods. Commands are in [`v11/README.md`](../v11/README.md).

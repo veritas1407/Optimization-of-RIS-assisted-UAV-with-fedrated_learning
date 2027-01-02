@@ -1,32 +1,38 @@
 # LinkedIn post
 
-Attach `media/film/ris-uav-film.mp4`. Tag Pratyaksh Agrawal by typing @ in LinkedIn.
+Attach `media/film_v11/flood-film.mp4`. Tag Pratyaksh Agrawal by typing @ in LinkedIn.
 
 ---
 
-A drone can fly right over a sensor and still not hear it, because a building is in the way.
+A flood takes down the mobile network. The street sensors keep recording, but nobody can reach them.
 
-For our B.Tech project, Pratyaksh Agrawal and I simulated a fix: a 1 metre panel on a rooftop that bounces the signal around the building. It is called a reconfigurable intelligent surface, or RIS.
+What if drones went and fetched the data?
 
-Three drones collect data from 24 sensors in a 500 m city area. Six of those sensors are stuck in a walled courtyard. The drones learned their flight paths with multi-agent reinforcement learning.
+For our B.Tech project, Pratyaksh Agrawal and I simulated exactly that on the real buildings of a Mumbai neighbourhood: 3 drones, 24 sensors, 200 seconds in the air.
 
-What we found in simulation:
+Share of the data collected:
 
-• A drone can serve a courtyard sensor from 90% of the area with the panel. Without it, 3%.
-• The panel raises the share of courtyard data we collect from 70% to 81%.
-• At 3.5 GHz, a common 5G band, walls decide how much it helps. The gain is about 18 points for concrete, but within noise for plain glass.
-• 12 city areas trained together with federated learning, without sharing raw flight data. The shared policy did 7% better on new areas than policies trained alone.
+• Flying straight from sensor to sensor: 67%
+• Planning ahead: 90%
+• Planning ahead, plus 3 battery boxes that store data until a drone flies by: 93%
 
-And what didn't work:
+Now the part that hurt.
 
-• We first measured a 13% energy efficiency gain from the panel. Most of it came from a flaw in how our drones chose which sensor to listen to. After the fix it is about 4%, and the whole system collects 15% more data per joule.
-• The policy we trained for this one city block ended 6% behind a well-tuned rule-based planner.
+This project began with a different idea: a smart panel on a roof that bounces the signal around buildings (a RIS, one of the big 6G topics). Our early results looked good.
 
-So we built a general version. It takes any layout as one file: 1 to 10 drones, several panels, indoor and moving sensors, wind, no-fly zones, 0.7 to 28 GHz. Here the drones simulate a few changes of plan, suggested by a neural network, before choosing one. On 240 scenarios they had never seen, that beat the rule-based planner by 6%.
+Then we checked our radio model against a ray tracer. It made blocked signals 27 dB too weak, because it ignored bounces off other buildings. The city was already doing part of the panel's job.
 
-The code, trained models and tests are all public, including an audit of the mistakes in our earlier versions:
+So we retested in 26 real neighbourhoods, from Manhattan to Nairobi. For the price of one extra drone (the prices are our assumptions):
+
+• Panels only: +1.3 points of data collected
+• Storage boxes only: +7.8
+• The best mix, mostly boxes and wired receivers: +19.1
+
+Our favourite idea came last. Finding that out taught us more than the good early numbers did.
+
+It is all simulation, and no real drone has flown yet. The code, trained models and tests are public, along with a list of what our older versions got wrong. You can run it on your own city:
 github.com/veritas1407/Optimization-of-RIS-assisted-UAV-with-fedrated_learning
 
-If you work on drones, 5G/6G or reinforcement learning, tell us what you would test next.
+If you work in disaster response, drones or 5G/6G: what would stop this from working in a real flood?
 
-#6G #ReinforcementLearning #FederatedLearning #UAV #OpenSource
+#Drones #DisasterResponse #6G #ReinforcementLearning #OpenSource

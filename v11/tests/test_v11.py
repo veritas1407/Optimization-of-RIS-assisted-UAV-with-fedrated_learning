@@ -11,7 +11,7 @@ from v10.generate import LARGE, split
 from v10.planner import Planner, fly
 from v10.scenario import MATERIALS, Building, Fleet, Scenario, SensorGroup
 from v11.audit import audit
-from v11 import atlas, cities, design, radio, shapes
+from v11 import atlas, cities, design, flood, radio, shapes
 from v11.world import World
 
 
@@ -219,3 +219,10 @@ def test_flights_between_skyscrapers(name):
             "dev_air": np.zeros((0, 3, 48, 48)), "sen_pan": np.zeros((20, 0)), "sen_dev": np.zeros((20, 0))}
     r = check(World([s] * 6, maps=[fake] * 6), Planner())
     assert (r["home"] == 1).all()
+
+
+def test_flood_scenario_uses_only_equipment_that_needs_no_power_or_network():
+    s = flood.scenario(0)
+    assert s.fleet.count == 3 and s.n_sensors == 24 and not s.panels
+    sc, dev = design.equipped(s, [{"kind": "box", "x": 300.0, "y": 300.0, "z": 20.0}])
+    assert sc.fleet.count == 3 and len(dev) == 1 and dev[0]["kind"] == "box"

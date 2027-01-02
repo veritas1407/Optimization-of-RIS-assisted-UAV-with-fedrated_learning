@@ -42,6 +42,26 @@ A single blocked link is still off by about 10 dB. [How we checked](../docs/radi
 **4. No collisions in the model.** 1,280 audited flights, 1,040 of them in real cities, have no crossing of a building and no breach of the
 separation. v10 had 158 breaches in 240 missions. [All loopholes](../docs/audit_v10.md).
 
+## A use case: after a flood
+
+The mobile network is down and 24 street sensors in the Fort district of Mumbai hold 10 to 30 MB each. Three drones have 200 seconds. Only
+equipment that needs no outside power or network is allowed, so panels and wired receivers are out and three battery boxes are in.
+
+| Collected, judged by the ray tracer | Drones only | With 3 boxes |
+|---|---|---|
+| Straight lines | 66.6 % [64.7, 68.7] | 78.4 % [75.1, 81.6] |
+| Planner | 86.9 % [86.3, 87.5] | 92.1 % [90.7, 93.3] |
+| Look-ahead | 89.6 % [89.1, 90.0] | 92.9 % [91.3, 94.4] |
+
+Means over 8 sensor layouts with 20 flights each; intervals resample layouts. All drones got home. With 3 to 9 MB per sensor the fast model
+says that the drones alone collect everything, so boxes only pay off when there is a lot of data. In one of the 8 layouts the boxes did not help the
+look-ahead. The flood itself is an assumption: no data from a real one is used, and water is not in the radio model. Most buildings here have no height
+on the map and get the usual height of their neighbours.
+
+```bash
+python -m v11.flood plan data/flood && python -m v11.flood trace data/flood && python -m v11.flood fly data/flood flood.json
+```
+
 ## How it is tested
 
 1. **Places.** 66 neighbourhoods of 600 x 600 m from Overture Maps: 40 for training, 26 for testing. Nothing was fitted or trained on the 26.
@@ -88,6 +108,7 @@ python -m v11 city 48.8606 2.3376 louvre.json
 | `world.py` | The simulator: flight that always keeps a clear braking path, storage boxes, wired receivers, limited spectrum |
 | `design.py` | Buys the item with the most extra data per unit of money until the budget is spent |
 | `train.py`, `evaluate.py` | Tuning, what-if training and the paired tests |
+| `flood.py` | The flood use case, from planning the boxes to the flights |
 | `check_radio.py`, `audit.py`, `recheck.py`, `study.py`, `summary.py`, `figures.py` | Every number on this page |
 
 What v10 got wrong: [docs/audit_v10.md](../docs/audit_v10.md). The radio check: [docs/radio_check.md](../docs/radio_check.md).
